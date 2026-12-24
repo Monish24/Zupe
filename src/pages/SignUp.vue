@@ -1,16 +1,16 @@
 <template>
     <div>
-    <div class="bg">
+    <div class="form-page">
         <div class="signup-info-container">
             <div class="inputboxes-container">
                 <div class="create-text">
-                    CREATE ACCOUNT
+                    Create account
                 </div>
                 <div class="fn-container">
                     <div class="title">
-                        FIRST NAME
+                        First name
                     </div>
-                    <input v-bind:style="{ color : textColor1, background : bgColor1, border : borderColor1  }" class="inp" v-model="fname" type="text" placeholder="Your FIRST NAME">
+                    <input v-bind:style="{ color : textColor1, background : bgColor1, border : borderColor1  }" class="inp" v-model="fname" type="text" placeholder="Your first name">
                     <div class="error-text">
                         <span v-for="error in fnameerrors" :key="error">
                             {{ error }}
@@ -59,7 +59,7 @@
                      <div class="title">
                         E-mail
                     </div>
-                    <input v-bind:style="{ color : textColor5, background : bgColor5, border : borderColor5  }" class="inp" v-model="uemail" type="text" placeholder="Your Email">
+                    <input v-bind:style="{ color : textColor5, background : bgColor5, border : borderColor5  }" class="inp" v-model="uemail" type="email" autocomplete="email" placeholder="Your Email">
                     <div v-if="emailerrors" class="error-text">
                         <span v-for="error in emailerrors" :key="error">
                             {{ error }}
@@ -70,7 +70,7 @@
                      <div class="title">
                         Password
                     </div>
-                    <input v-bind:style="{ color : textColor6, background : bgColor6, border : borderColor6  }" class="inp" v-model="upassword" type="password" placeholder="At least 8 characters and 1 number">
+                    <input v-bind:style="{ color : textColor6, background : bgColor6, border : borderColor6  }" class="inp" v-model="upassword" type="password" autocomplete="new-password" placeholder="At least 8 characters and 1 number">
                     <div v-if="passerrors" class="error-text">
                         <span v-for="error in passerrors" :key="error">
                             {{ error }}
@@ -81,7 +81,7 @@
                      <div class="title">
                         Confirm password
                     </div>
-                    <input v-bind:style="{ color : textColor7, background : bgColor7, border : borderColor7  }" class="inp" v-model="cnfrmupass" type="password" placeholder="Your password again">
+                    <input v-bind:style="{ color : textColor7, background : bgColor7, border : borderColor7  }" class="inp" v-model="cnfrmupass" type="password" autocomplete="new-password" placeholder="Your password again">
                     <div v-if="confirmpasserrors.length" class="error-text">
                         <span v-for="error in confirmpasserrors" :key="error">
                             {{ error }}
@@ -89,8 +89,7 @@
                     </div>
                 </div>
                 <div>
-                    <button class="create-btn" @click="submitAction">CREATE ACCOUNT</button>
-                    <div class="cbtn-shadow"></div>
+                    <button class="press-btn" @click="submitAction">Create account</button>
                     <div v-if="error" class="error-text" role="alert">{{ error }}</div>
                 </div>
             </div>
@@ -103,14 +102,16 @@
                 </div>
                 <input v-model="otpinput" type="text" inputmode="numeric" class="inp2" placeholder="Enter OTP Here">
                 <div v-if="InvalidOTP" class="err-txt">Invalid OTP</div>
-                <div class="otp-btn" @click="sendOTP">
+                <div class="otp-actions">
+                <button type="button" class="otp-btn" @click="sendOTP">
                     Resend OTP
-                </div>
-                <div class="otp-btn2" @click="verifyOTP">
+                </button>
+                <button type="button" class="otp-btn" @click="verifyOTP">
                     Submit
+                </button>
                 </div>
                 <div @click="hideOTPbox" class="close-otp-box">
-                    <img src="@/assets/img/closeicon.png" height="24px" width="24px" alt="">
+                    <img src="@/assets/img/closeicon.png" height="24px" width="24px" alt="Close">
                 </div>
             </div>
         </div>
@@ -329,284 +330,150 @@ export default class SignUp extends Vue {
 }
 </script>
 
-<style scoped>
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
+<style scoped lang="scss">
+.signup-info-container {
+  display: flex;
+  justify-content: center;
+  width: min(680px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 36px 24px 48px;
+  background: white;
 }
 
-input{
-    color: #000;
+.inputboxes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: min(377px, 100%);
 }
 
-.bg{
-    font-family: "spoof";
-    background: linear-gradient(to bottom, #D6E1ED, #DEE0F1);
-    z-index: 1;
-    display: flex;
-    @media screen and (0px <= width <= 1520px){
-        background-color: black;
-    }
-}
-
-.signup-info-container{
-    margin: 0px auto !important;
-    display: flex;
-    overflow: auto;
-    background: white;
-    width: 680px;
-    height: 979px;
-}
-
-.inputboxes-container{
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    position: relative;
-    top: 30px;
-    left: 150px;
-    width: 380px;
-    height: 929px;
-}
-
-.create-text{
-    font-family: "spoof";
-    font-size: 48px;
-    width: 377px;
-    height: 60px;
-}
-
-.fn-container{
-    width: 377px;
-    height: 84px;
-}
-
-.ln-container{
-    width: 377px;
-    height: 84px;
-}
-
-.dob-container{
-    width: 377px;
-    height: 84px;
-}
-
-.gen-container{
-    width: 377px;
-    height: 84px;
-}
-
-.eml-container{
-    width: 377px;
-    height: 84px;
-}
-
-.pss-container{
-    width: 377px;
-    height: 84px;
-}
-
-.pss-confirm-container{
-    width: 377px;
-    height: 84px;
-}
-
-.title{
-    font-size: 14px;
-    font-family: "spoof";
-    padding-bottom: 7px;
-    padding-left: 2px;
-}
-
-.inp{
-    padding-left: 10px;
-    width: 370px;
-    height: 48px;
-    border-radius: 4px;
-    border: none;
-  border-radius: 0.27vw;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-color: rgb(230, 230, 230);
-  font-family: "Segoe UI";
-  font-size: 24px;
-  outline: none;
-  margin: auto;
+.title {
   display: block;
-  z-index: 1;
+  padding: 0 0 8px 2px;
+  font-size: 14px;
 }
 
-.inp::placeholder{
-    opacity: 0.6;
-    color: grey;
-    font-size: 20px;
-    font-family: "spoof";
-}
-
-.create-btn{
-    padding-bottom: 5px;
-    color: white;
-    width: 373px;
-    height: 49px;
-    border-radius: 4px;
-    border: none;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-color: rgb(29, 29, 29);
-  font-family: "Segoe UI";
-  font-size: 24px;
-  outline: none;
-  margin: auto;
+.inp {
   display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  background: #e6e6e6;
+  color: black;
+  font-size: 18px;
+  appearance: none;
+
+  &::placeholder {
+    color: #6f6f6f;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 2px #1d1d1d;
+  }
+}
+
+.create-text {
+  padding-bottom: 6px;
+  font-size: 46px;
+  line-height: 1.15;
+}
+
+.press-btn {
+  margin-top: 10px;
+}
+
+.error-text,
+.err-txt {
+  color: #c8372f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.email-verification {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(46, 42, 58, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.otp-box {
   position: relative;
-  top: 20px;
-  z-index: 1;
-  transition: 0.1s linear;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(500px, 100%);
+  padding: 48px clamp(20px, 6vw, 70px) 40px;
+  border-radius: 8px;
+  background: white;
 }
 
-.create-btn:hover{
-    left: 4px;
-    top: 24px;
+.otp-sent-text {
+  font-size: 20px;
+  text-align: center;
 }
 
-.cbtn-shadow{
-    border-radius: 4px;
-    position: relative;
-    top: -26px;
-    left: 6px;
-    border: 2px rgb(29, 29, 29) solid;
-    width: 369px;
-    height: 47px;
-    z-index: 0;
-}
-
-::-webkit-scrollbar{
-    width: 5px;
-}
-::-webkit-scrollbar-track{
-    background: transparent;
-}
-::-webkit-scrollbar-thumb{
-    background: #ffeea9;
-    border-radius: 100vw;
-}
-
-.error-text{
-    font-family: "spoof";
-    color: #f57972;
-}
-
-.email-verification{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(128, 128, 128, 0.466);
-    z-index: 10;
-    backdrop-filter: blur(3px);
-}
-
-.otp-box{
-    border: 1px rgba(128, 128, 128, 0.61) solid;
-    position: relative;
-    top: 35%;
-    left: calc(50% - 250px);
-    border-radius: 8px;
-    background: white;
-    width: 500px;
-    height: 270px;
-}
-
-.otp-sent-text{
-    position: relative;
-    font-size: 20px;
-    top: 50px;
-    text-align: center;
-}
-
-.inp2{
-    position: relative;
-    top: 80px;
-    left: 70px;
-    padding-left: 10px;
-    width: 347px;
-    height: 48px;
-    border-radius: 4px;
-    border: none;
-  border-radius: 0.27vw;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-color: rgb(230, 230, 230);
-  font-family: "Segoe UI";
-  font-size: 24px;
+.inp2 {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 4px;
   outline: none;
-  margin: auto;
-  display: block;
-  z-index: 1;
+  background: #e6e6e6;
+  font-size: 20px;
+
+  &:focus {
+    box-shadow: 0 0 0 2px #1d1d1d;
+  }
 }
 
-.inp2::placeholder{
-    opacity: 0.6;
-    color: grey;
-    font-size: 20px;
-    font-family: "spoof";
+.otp-actions {
+  display: flex;
+  gap: 20px;
 }
 
-.otp-btn{
-    color: white;
-    display: table-cell;
-    vertical-align: middle;
-    text-align: center;
-    position: relative;
-    top: 100px;
-    left: 70px;
-    border-radius: 4px;
-    width: 160px;
-    height: 50px;
-    background: rgb(29, 29, 29);
+.otp-btn {
+  flex: 1;
+  height: 50px;
+  border: none;
+  border-radius: 4px;
+  background: #1d1d1d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    background: #3a3a3a;
+  }
 }
 
-.otp-btn2{
-    color: white;
-    display: table-cell;
-    vertical-align: middle;
-    text-align: center;
-    position: relative;
-    top: 100px;
-    left: 110px;
-    border-radius: 4px;
-    width: 160px;
-    height: 50px;
-    background: rgb(29, 29, 29);
+.close-otp-box {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  height: 24px;
+  cursor: pointer;
 }
 
-.close-otp-box{
-    width: 24px;
-    height: 24px;
-    position: relative;
-    top: -120px;
-    left: 469px;
-}
-
-.fade-enter-active, .fade-leave-active {
+.fade-enter-active,
+.fade-leave-active {
   transition: opacity 0.1s linear;
 }
-.fade-enter, .fade-leave-to /* .fade-leave-active in <2.1.8 */ {
-  opacity: 0
-}
 
-.err-txt{
-    position: relative;
-    left: 80px;
-    top: 85px;
-    color: #f57972;
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>

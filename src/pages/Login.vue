@@ -1,5 +1,5 @@
 <template>
-    <div class="bg">
+    <div class="form-page">
         <div class="content-container">
             <div class="inputboxes-container">
                 <div class="welcome-text">
@@ -9,19 +9,18 @@
                     <label class="title">
                         Email-id
                     </label>
-                    <input class="inp" v-model="uemail" type="text" placeholder="Your email-id">
+                    <input class="inp" v-model="uemail" type="email" autocomplete="email" aria-label="Email" placeholder="Your email-id">
                 </div>
                 <div class="upass-container">
                     <label class="title">
                         Password
                     </label>
-                    <input class="inp" v-model="upass" type="password" placeholder="Your password" @keyup.enter="submitAction">
+                    <input class="inp" v-model="upass" type="password" autocomplete="current-password" aria-label="Password" placeholder="Your password" @keyup.enter="submitAction">
                 </div>
                 <div class="forgot-pass" role="alert">
                     {{ error }}
                 </div>
-                <button @click="submitAction" class="sign-in-btn">Sign in</button>
-                <div class="sgninbtn-shadow"></div>
+                <button @click="submitAction" class="press-btn">Sign in</button>
             </div>
         </div>
     </div>
@@ -54,130 +53,63 @@ export default class Login extends Vue {
 }
 </script>
 
-<style scoped>
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
+<style scoped lang="scss">
+.content-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(680px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 24px;
+  background: white;
 }
 
-.bg{
-    background: linear-gradient(to bottom, #D6E1ED, #DEE0F1);
-}
-.content-container{
-    background-color: white;
-    width: 680px;
-    height: 100vh;
-    margin: 0px auto !important;
-    display: flex;
-    justify-content: center;
-    align-content: center;
-    flex-wrap: wrap;
+.inputboxes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: min(377px, 100%);
 }
 
-.inputboxes-container{
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    width: 380px;
-    height: 493px;
-}
-
-.welcome-text{
-    text-align: center;
-    font-family: "spoof";
-    font-size: 48px;
-    width: 377px;
-    height: 60px;
-}
-
-.title{
-    font-size: 14px;
-    font-family: "spoof";
-    padding-bottom: 10px;
-    padding-left: 2px;
-}
-
-.eml-container{
-    width: 377px;
-    height: 84px;
-}
-
-.upass-container{
-    width: 377px;
-    height: 84px;
-}
-
-.inp{
-    padding-left: 10px;
-    width: 370px;
-    height: 48px;
-    border-radius: 4px;
-    border: none;
-  border-radius: 0.27vw;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-color: rgb(230, 230, 230);
-  font-family: "Segoe UI";
-  font-size: 24px;
-  outline: none;
-  margin: auto;
+.title {
   display: block;
-  z-index: 1;
+  padding: 0 0 8px 2px;
+  font-size: 14px;
 }
 
-.inp::placeholder{
-    opacity: 0.6;
-    color: grey;
-    font-size: 20px;
-    font-family: "spoof";
-}
-
-.forgot-pass{
-    font-family: "spoof";
-    color: rgb(124, 124, 124);
-    position: relative;
-    top: -20px;
-}
-
-.sign-in-btn{
-    padding-bottom: 5px;
-    color: white;
-    border-radius: 4px;
-    border: none;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-color: rgb(29, 29, 29);
-  font-family: "Segoe UI";
-  font-size: 24px;
-  outline: none;
-  margin: auto;
+.inp {
   display: block;
-    font-size: 24px;
-    position: relative;
-    width: 373px;
-    height: 49px;
-    outline: none;
-    z-index: 1;
-    transition: 0.1s linear;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  background: #e6e6e6;
+  color: black;
+  font-size: 18px;
+  appearance: none;
+
+  &::placeholder {
+    color: #6f6f6f;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 2px #1d1d1d;
+  }
 }
 
-.sign-in-btn:hover{
-    top: 2px;
-    left: 4px;
+.welcome-text {
+  padding-bottom: 14px;
+  font-size: 48px;
+  text-align: center;
 }
 
-.sgninbtn-shadow{
-    border-radius: 3px;
-    border: 2px rgb(29, 29, 29) solid;
-    width: 369px;
-    height: 47px;
-    position: relative;
-    top: -76px;
-    left: 4px;
+.forgot-pass {
+  min-height: 20px;
+  margin-top: -10px;
+  color: #a12820;
+  font-size: 14px;
 }
 </style>

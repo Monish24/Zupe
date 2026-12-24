@@ -1,21 +1,20 @@
 <template>
-<div class="wrapp">
+<div class="form-page">
     <div class="content-container">
             <div class="slct-art-container">
                 <div class="slct-3-art-text">
                     Select 3 of your favorite genres
                 </div>
                 <div class="slct-genre-card-container">
-                    <div class="sgenre-card" :style="[ selectedgenre.indexOf(genre) !== -1 ? { 'background' : 'yellow', 'border' : '2px black solid'}  : {  }]" v-for="genre in results.genres" :key="genre">  
+                    <div class="sgenre-card" :style="[ selectedgenre.indexOf(genre) !== -1 ? { 'background' : '#ffeea9', 'border' : '2px #1d1d1d solid'}  : {  }]" v-for="genre in results.genres" :key="genre">  
                        <label class="sgenre-text">
                            {{ genre }}
                        </label>
-                        <input class="cbgenre" v-bind:value="genre" :disabled="selectedgenre.length > 2 && selectedgenre.indexOf(genre) === -1" v-model="selectedgenre" type="checkbox" :refs="genre">             
+                        <input class="cbgenre" :aria-label="genre" v-bind:value="genre" :disabled="selectedgenre.length > 2 && selectedgenre.indexOf(genre) === -1" v-model="selectedgenre" type="checkbox" :refs="genre">             
                     </div>
                 </div>
             </div>
-            <button class="next-btn" @click="next" v-if="selectedgenre.length > 2">Next</button>
-            <div class="nbtn-shadow" v-if="selectedgenre.length > 2"></div>
+            <button class="press-btn" @click="next" v-if="selectedgenre.length > 2">Next</button>
         </div>
         </div>
 </template>
@@ -164,193 +163,79 @@ export default class genreselect extends Vue{
 }
 </script>
 
-<style scoped>
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
+<style scoped lang="scss">
+.content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1000px, 100%);
+  height: 100vh;
+  margin: 0 auto;
+  padding: 32px 0 28px;
+  background: white;
 }
 
-
-.wrapp{
-    background: linear-gradient(to bottom, #D6E1ED, #DEE0F1);
+.slct-art-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
 }
 
-.content-container{
-    overflow: hidden;
-    margin: 0px auto !important;
-    background: white;
-    width: 1000px;
-    height: 969px;
+.slct-3-art-text {
+  padding: 0 16px 20px;
+  font-size: clamp(22px, 5vw, 30px);
+  text-align: center;
 }
 
-.slct-art-container{
-    width: 998px;
-    height: 860px;
-    position: relative;
-    top: 103px;
+.slct-genre-card-container {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 40%), 1fr));
+  grid-auto-rows: 80px;
+  gap: 20px clamp(12px, 3vw, 32px);
+  overflow-y: auto;
+  min-height: 0;
+  padding: 8px 24px 20px;
 }
 
-.slct-3-art-text{
-    overflow-x: hidden;
-    font-family: "spoof";
-    font-size: 30px;
-    color: black;
-    text-align: center;
+.sgenre-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: #e0e0e0;
+  transition: background 0.1s linear;
+
+  &:hover {
+    background: #c9c9c9;
+  }
 }
 
-.slct-genre-card-container{
-    margin-top: 10px !important;
-    overflow-y: scroll;
-    overflow-x: hidden !important;
-    display: grid;
-    grid-auto-flow: row;
-    row-gap: 20px   ;
-    grid-template-columns: auto auto auto;
-    grid-column-gap: 37px;
-    width: 970px;
-    height: 650px;
-    padding-top: 24px;
-    padding-left: 24px;
+.sgenre-text {
+  font-size: 20px;
 }
 
-.sgenre-card{
-    text-align: center;
-    border-radius: 4px;
-    background-color: rgb(214, 214, 214);
-    padding-top: 30px;
-    width: 270px;
-    height: 50px;
-    z-index: 1;
-}
-
-.sgenre-card:hover{
-    background-color: rgb(168, 168, 168);
-}
-
-.cbgenre{
-    position: relative;
-    top: -55px;
-    width: 270px;
-    height: 80px;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    z-index: 2; 
-}
-
-.sgenre-text{
-    font-size: 20px;
-    text-align: center;
-    font-family: "spoof";
-    color: black;
-    z-index: 0;
-}
-
-.searchinput{
-    font-size: 16px;
-    font-family: "spoof";
-    color: white;
-    background-color: rgb(180, 180, 180);
-    width: 464px;
-    height: 40px;
-    border-radius: 500px;
-    border: none;
-    padding-left: 26px;
-    z-index: 0;
-    caret-color: white;
-    position: relative;
-    top: 50px;
-    left: 260px;
-}
-
-.searchinput::placeholder{
-    color: white;
-    font-family: "spoof";
-    font-size: 16px;
-}
-
-input:focus{
-    outline: none;
-}
-
-input:focus::placeholder {
-  color: transparent;
-}
-
-.searchbtn{
-    width: 30px;
-    height: 30px;
-    position: relative;
-    top: 59px;
-    left: 218px;
-    background: inherit;
-	color: inherit;
-	border: none;
-	padding: 0;
-	font: inherit;
-	cursor: pointer;
-	outline: none;
-    z-index: 2;
-}
-
-.sboximg{
-    position: relative;
-    top: 57px;
-    left: 190px;
-    z-index: 1;
-}
-
-::-webkit-scrollbar{
-    width: 5px;
-}
-::-webkit-scrollbar-track{
-    background: transparent;
-}
-::-webkit-scrollbar-thumb{
-    background: #ffeea9;
-    border-radius: 100vw;
-}
-
-.next-btn{
-    padding-bottom: 5px;
-    color: white;
-    border-radius: 4px;
-    border: none;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
+.cbgenre {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   appearance: none;
-  background-color: rgb(29, 29, 29);
-  font-family: "Segoe UI";
-  font-size: 24px;
-  outline: none;
-  margin: auto;
-  display: block;
-    font-size: 24px;
-    position: relative;
-    top: -15px;
-    left: 300px;
-    width: 373px;
-    height: 49px;
-    outline: none;
-    z-index: 1;
-    transition: 0.1s linear;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
 }
 
-.next-btn:hover{
-    top: -12px;
-    left: 303px;
-}
-
-.nbtn-shadow{
-    border-radius: 3px;
-    position: relative;
-    top: -61.20px;
-    left: 305px;
-    border: 2px rgb(29, 29, 29) solid;
-    width: 368px;
-    height: 47px;
-    z-index: 0;
+.press-btn {
+  flex: none;
+  width: calc(100% - 48px);
+  margin-top: 16px;
 }
 </style>

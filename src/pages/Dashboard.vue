@@ -1,20 +1,6 @@
 <template>
     <div class="dashboard">
         <div class="content-container">
-            <div class="partitions">
-                <div class="partition-mp-profile"></div>
-                <div class="partition-top"></div>
-                <div v-if="rows.length > 1" class="partition-1-2"></div>
-                <div v-if="rows.length > 2" class="partition-2-3"></div>
-                <div v-if="rows.length > 3" class="partition-3-4"></div>
-                <div v-if="rows.length > 4" class="partition-4-5"></div>
-                <div v-if="rows.length > 5" class="partition-5-6"></div>
-                <div v-if="rows.length > 6" class="partition-6-7"></div>
-                <div v-if="rows.length > 7" class="partition-7-8"></div>
-                <div v-if="rows.length > 8" class="partition-8-9"></div>
-                <div v-if="rows.length > 9" class="partition-9-10"></div>
-                <div v-if="rows.length > 10" class="partition-10-11"></div>
-            </div>
             <div class="mp-profile-container">
                 <div class="monthly-playlist-container">
                     <div class="mp-label">
@@ -22,14 +8,14 @@
                             YOUR MONTHLY PLAYLIST
                         </div>
                         <div class="mpl-sub-text">
-                            This is your monthly playlist that is made <br>
-                            especially for you by <span class="Zupe-word">Zupe</span>, made of songs that <br>
-                            We think you might love to listen! 
+                            This is your monthly playlist that is made
+                            especially for you by <span class="Zupe-word">Zupe</span>, made of songs that
+                            we think you might love to listen! 
                         </div>
                     </div>
                     <div class="mp-card">
                         <span class="mp-img">
-                            <img src="@/assets/img/placeholder.png" height="187px" width="187px">
+                            <img src="@/assets/img/placeholder.png" height="187px" width="187px" alt="">
                         </span>
                         <div class="mp-text-container">    
                             <span class="mp-main-text">
@@ -58,7 +44,7 @@
                       <button class="opBtn" @click="profileopn">Open Profile</button>
                     </div>
                     <div class="profile-picture">
-                      <img src="@/assets/img/placeholder.png" height="200px" width="200px" alt="PP">
+                      <img src="@/assets/img/placeholder.png" height="200px" width="200px" alt="">
                     </div>
                 </div>
             </div>
@@ -139,662 +125,331 @@ export default class Dashboard extends Vue{
 }
 </script>
 
-<style scoped>
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
+<style scoped lang="scss">
+.dashboard,
+.content-container {
+  height: 100%;
 }
 
-img{
-    user-select: none;
+.content-container {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 clamp(14px, 1.4vw, 26px) var(--video-space);
 }
 
-.dashboard{
-    overflow-x: hidden;
-    width: 1900px;
-    height: 896px;
-    background: #2e2a3a !important;
+.Zupe-word {
+  color: var(--cream);
 }
 
-.content-container{
-    background-color: #2e2a3a !important;
-    overflow-x: hidden;
-    overflow-y: scroll;
-    display: block;
-    width: 1859px;
-    height: 896px;
-    position: fixed;
-    top: 0px;
-    left: 30px;
+.mp-profile-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.Zupe-word{
-    color: #ffeea9;
+.monthly-playlist-container,
+.profile-container {
+  display: flex;
+  gap: clamp(20px, 2.4vw, 46px);
+  padding: 0 clamp(4px, 1.3vw, 25px);
 }
 
-.partition-mp-profile{
-    -webkit-transform: rotate(90deg);
-    -moz-transform: rotate(90deg);
-    -o-transform: rotate(90deg);
-    -ms-transform: rotate(90deg);
-    transform: rotate(90deg);
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 275px;
-    height: 0px;
-    position: relative;
-    top: 156px;
-    left: 900px;
-    z-index: 0;
-}
-
-.partition-top{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 310px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-1-2{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 682px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-2-3{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 1073px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-3-4{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 1460px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-4-5{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 1849px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-5-6{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 2243px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-6-7{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 2629px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-7-8{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 3027px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-8-9{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 3413px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-9-10{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 3809px;
-    left: 25px;
-    z-index: 0;
-}
-
-.partition-10-11{
-    padding-right: 20px;
-    border-top: 1px solid #453f57;
-    background: white;
-    width: 1808px;
-    height: 0px;
-    position: relative;
-    top: 4199px;
-    left: 25px;
-    z-index: 0;
-}
-
-.mp-profile-container{
-    display: flex;
-    position: relative;
-    top: 0px;
-    left: 0px;
-    width: 1859px;
-    height: 320px;
-}
-
-.cardsgrid-container{
-    display: flex;
-    position: relative;
-    top: 0px;
-    left: 0px;
-    width: 1859px;
-    height: 3000px;
-}
-
-.cardsgrid-labels{
-    align-items: center;
-    position: relative;
-    top: 0px;
-    left: -20px;
-    width: 300px;
-    height: 3000px;
-}
-
-.title-txt{
-    font-family: "spoof";
-    color: white;
-    font-size: 50px;
-    text-align: center;
-    align-self: center;
-    position: relative;
-    top: 30px;
-    left: 0px;
-}
-
-.cgt1{
-    text-align: center;
-    position: relative;
-    top: 70px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt2{
-    text-align: center;
-    position: relative;
-    top: 190px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt3{
-    text-align: center;
-    position: relative;
-    top: 336px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt4{
-    text-align: center;
-    position: relative;
-    top: 473px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt5{
-    text-align: center;
-    position: relative;
-    top: 618px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt6{
-    text-align: center;
-    position: relative;
-    top: 770px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt7{
-    text-align: center;
-    position: relative;
-    top: 907px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt8{
-    text-align: center;
-    position: relative;
-    top: 1013px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt9{
-    text-align: center;
-    position: relative;
-    top: 1200px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt10{
-    text-align: center;
-    position: relative;
-    top: 1360px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cgt11{
-    text-align: center;
-    position: relative;
-    top: 1500px;
-    left: 30px;
-    width: 297px;
-    height: 250px;
-}
-
-.cardsgrid{
-    position: relative;
-    margin-top: 24px;
-    margin-left: 60px;
-    top: 0px;
-    left: 0px;
-    width: 1605px;
-}
-
-.mp-label{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 727px;
-    height: 240px;
-    position: absolute;
-    top: 14px;
-    left: 280px;
-}
-
-.mpl-main-text{
-    font-family: "spoof";
-    font-size: 60px;
-    color: white;
-}
-
-.mpl-sub-text{
-    padding-left: 10px;
-    font-family: "spoof";
-    font-size: 16px;
-    color: white
-}
-
-.mp-card{
-    overflow: hidden;
-    background: #423F4D;
-    border-radius: 5px;
-    margin-top: 12.5px;
-    margin-left: 60px;
-    display: flex;
-    width: 187px;
-    height: 263px;
-    position: relative;
-    top: 10px;
-    left: 50px;
-}
-
-.mp-text-container{
-    padding-top: 9px;
-    text-align: center;
-    color: white;
-    font-family: "spoof";
-    align-items: center;
-    width: 187px;
-    height: 80px;
-    position: absolute;
-    top: 187px;
-    background: #817F88;
-}
-
-.mp-main-text{
-    vertical-align: middle;
-    position: relative;
-    font-size: 16px;
-    color: white;
-}
-
-.mp-sub-text{
-    vertical-align: middle;
-    position: relative;
-    font-size: 12px;
-    color: lightgray;
-}
-
-.user-info-container{
-    width: 377px;
-    height: 260px;
-    position: absolute;
-    top: 14px;
-    left: 1080px;
-}
-
-.usnc{
-    color: white;
-    display: flex;
-    font-size: 60px;
-    font-family: "spoof";
-}
-
-.secondary-info{
-  width: 360px;
-  height: 24px;
-  font-family: "spoof";
-  font-size: 14px;
-  color: white;
+.profile-container {
   position: relative;
-  top: 10px;
-  left: 5px;
+  justify-content: space-between;
+  padding-left: clamp(20px, 2.3vw, 44px);
+  border-left: 1px solid var(--line);
 }
 
-.opBtn{
-  position: relative;
-  top: 220px;
-  left: 893px;
-  background-color: grey;
-  border: none;
-  color: #2e2a3a;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
+.mp-label {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.mpl-main-text {
+  font-size: clamp(30px, 3.1vw, 60px);
+  line-height: 1.15;
+}
+
+.mpl-sub-text {
+  max-width: 390px;
   font-size: 16px;
-  font-family: "spoof";
-  border-radius: 3px;
-  width: 150px;
-  height: 30px;
-  transition: 0.1s linear;
+  line-height: 1.35;
 }
 
-.opBtn:hover{
-    background-color: #ffeea9;
-}
-
-.profile-picture{
-  width: 200px;
-  height: 200px;
-  position: absolute;
-  left: 1550px;
-  top: 44px;
-  border-radius: 50%;
+.mp-card {
+  flex: none;
   overflow: hidden;
+  width: 187px;
+  height: 263px;
+  border-radius: 5px;
+  background: #423f4d;
+
+  img {
+    display: block;
+  }
 }
 
-.cg-container{
-    overflow: hidden;
-    background: #423F4D;
-    border-radius: 5px;   
-    display: flex;
-    position: relative;
-    width: 260px;
-    height: 266px;
+.mp-text-container {
+  height: 76px;
+  padding-top: 12px;
+  background: #625e70;
+  text-align: center;
 }
 
-.openthisbtn{
-    background: none;
-	color: inherit;
-	border: none;
-	padding: 0;
-	font: inherit;
-	cursor: pointer;
-	outline: inherit;
-    position: absolute;
-    width: 260px;
-    height: 266px;
-    z-index: 2;
+.mp-main-text {
+  color: white;
+  font-size: 16px;
 }
 
-.songinfo-cg{
-    opacity: 0.8;
-    padding-top: 9px;
-    text-align: center;
-    color: white;
-    font-family: "spoof";
-    width: 260px;
-    height: 270px;
-    position: absolute;
-    top: 187px;
-    background: #00000057;
-    z-index: 2;
-    transition: 0.1s linear;
+.mp-sub-text {
+  color: lightgray;
+  font-size: 12px;
 }
 
-
-.cardsgrid-g1{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 24px;
-    left: 35px;
+.user-info-container {
+  flex: 1;
+  min-width: 0;
+  max-width: 377px;
+  padding-top: 12px;
 }
 
-.cardsgrid-g2{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 144px;
-    left: 35px;
+.usnc {
+  font-size: 60px;
 }
 
-.cardsgrid-g3{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 264px;
-    left: 35px;
+.secondary-info {
+  padding: 10px 0 0 4px;
+  font-size: 14px;
 }
 
-.cardsgrid-g4{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 384px;
-    left: 35px;
+.open-profile {
+  position: absolute;
+  bottom: 8px;
 }
 
-.cardsgrid-g5{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 504px;
-    left: 35px;
+.opBtn {
+  width: 150px;
+  height: 36px;
+  border: 1px solid var(--cream);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--cream);
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.1s linear;
+
+  &:hover {
+    background: var(--cream);
+    color: var(--bg);
+  }
 }
 
-.cardsgrid-g6{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 624px;
-    left: 35px;
+.profile-picture {
+  flex: none;
+  align-self: center;
+  overflow: hidden;
+  width: clamp(110px, 10.4vw, 200px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 }
 
-.cardsgrid-g7{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 744px;
-    left: 35px;
+// Titles and card rows sit in two separate lists in the template. Placing both
+// on one grid keeps every title level with its own row at any screen size.
+.cardsgrid-container {
+  display: grid;
+  grid-template-columns: clamp(170px, 16.5vw, 310px) minmax(0, 1fr);
 }
 
-.cardsgrid-g8{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 864px;
-    left: 35px;
+.cardsgrid-labels,
+.cardsgrid {
+  display: contents;
 }
 
-.cardsgrid-g9{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 984px;
-    left: 35px;
+.zupe-message {
+  grid-column: 1 / -1;
+  margin: 24px 0;
 }
 
-.cardsgrid-g10{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 1104px;
-    left: 35px;
+[class^="cgt"] {
+  display: flex;
+  grid-column: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
 }
 
-.cardsgrid-g11{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 69px;
-    width: 1253px;
-    height: 272px;
-    position: relative;
-    top: 1224px;
-    left: 35px;
+.title-txt {
+  min-width: 0;
+  font-size: clamp(24px, 2.6vw, 50px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
-.icg{
+[class^="cardsgrid-g"] {
+  display: flex;
+  grid-column: 2;
+  gap: clamp(20px, 3.6vw, 69px);
+  overflow-x: auto;
+  min-height: 370px;
+  padding: 52px clamp(8px, 1.8vw, 35px);
+  border-bottom: 1px solid var(--line);
+  scroll-snap-type: x proximity;
+  scroll-padding-left: clamp(8px, 1.8vw, 35px);
+}
+
+@for $i from 1 through 11 {
+  .cgt#{$i},
+  .cardsgrid-g#{$i} {
+    grid-row: $i;
+  }
+}
+
+.cg-container {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 260px;
+  height: 266px;
+  border-radius: 5px;
+  background: #423f4d;
+  cursor: pointer;
+  scroll-snap-align: start;
+
+  img {
+    display: block;
+    transition: filter 0.15s linear;
+  }
+
+  &:hover img {
+    filter: blur(6px) brightness(0.8);
+  }
+}
+
+.icg {
   position: relative;
   left: -47px;
-  transition: 0.1s linear;
-  z-index: 1;
+  display: block;
 }
 
-.icg:hover{
-  filter: blur(10px);
-  z-index: 1;
+.songinfo-cg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 79px;
+  padding: 12px 12px 0;
+  background: rgba(20, 17, 28, 0.55);
+  text-align: center;
+
+  span {
+    display: block;
+    overflow: hidden;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
-.icg:hover + .songinfo-cg{
-  color: black;
+@media (max-width: 1000px) {
+  .mp-profile-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .profile-container {
+    padding-top: 20px;
+    padding-left: clamp(4px, 1.3vw, 25px);
+    border-top: 1px solid var(--line);
+    border-left: none;
+  }
+
+  .user-info-container {
+    padding-bottom: 60px;
+  }
 }
 
-.icg1{
-  transition: 0.1s linear;
-  z-index: 1;
-}
+@media (max-width: 700px) {
+  .mp-card {
+    width: 120px;
+    height: 186px;
 
-.icg1:hover{
-  filter: blur(10px);
-  z-index: 1;
-}
+    img {
+      width: 120px;
+      height: 120px;
+    }
+  }
 
-.icg1:hover + .songinfo-cg{
-  color: black;
-}
+  .mp-text-container {
+    height: 66px;
+  }
 
-.mp-main-text{
-  color: white;
-  opacity: 1 !important;
+  .mpl-main-text {
+    font-size: 24px;
+  }
+
+  .mpl-sub-text {
+    font-size: 14px;
+  }
+
+  .cardsgrid-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @for $i from 1 through 11 {
+    .cgt#{$i} {
+      grid-row: $i * 2 - 1;
+    }
+
+    .cardsgrid-g#{$i} {
+      grid-row: $i * 2;
+      grid-column: 1;
+    }
+  }
+
+  [class^="cgt"] {
+    justify-content: flex-start;
+    padding: 24px 4px 0;
+    border-bottom: none;
+
+    br {
+      display: none;
+    }
+  }
+
+  [class^="cardsgrid-g"] {
+    min-height: 220px;
+    padding: 16px 4px 24px;
+  }
+
+  .cg-container {
+    zoom: 0.65;
+  }
+
+  .songinfo-cg {
+    height: 92px;
+    font-size: 20px;
+
+    .mp-main-text {
+      font-size: 21px;
+    }
+
+    .mp-sub-text {
+      font-size: 18px;
+    }
+  }
 }
 </style>

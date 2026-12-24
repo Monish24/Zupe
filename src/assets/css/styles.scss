@@ -1,27 +1,137 @@
-//Custom Styles here
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
+// Shared look of Zupe: font, colours and the few pieces used on several pages.
+@font-face {
+  font-family: "spoof";
+  src: url("../Spoof-Regular.woff2") format("woff2"),
+    url("../Spoof-Regular.ttf") format("truetype");
+  font-display: swap;
 }
 
-#nav {
-  padding: 30px;
+:root {
+  --bg: #2e2a3a;
+  --rail: #1c1924;
+  --panel: #221f2b;
+  --bar: #17151c;
+  --card: #453f58;
+  --line: #453f57;
+  --cream: #ffeea9;
+  --muted: #a8a0c0;
+  --rail-width: 30px;
+  --bar-height: 90px;
+  --video-space: 0px;
+}
 
-  a {
-    font-weight: bold;
-    color: #2c3e50;
+// Room at the end of each page for the YouTube video while it is showing.
+:root:has(.videobox.showvideo) {
+  --video-space: 216px;
+}
 
-    &.router-link-exact-active {
-      color: #42b983;
-    }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: white;
+  font-family: "spoof", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+img {
+  user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cream);
+  border-radius: 100vw;
+}
+
+// The white panel on a blue gradient behind log in, sign up and the pickers.
+.form-page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #d6e1ed, #dee0f1);
+  color: black;
+
+  :focus-visible {
+    outline-color: #1d1d1d;
+  }
+}
+
+// Black button with an offset outline that it presses into.
+.press-btn {
+  display: block;
+  width: 100%;
+  max-width: 373px;
+  height: 49px;
+  border: none;
+  border-radius: 4px;
+  background: #1d1d1d;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 -2px white, 5px 5px 0 0 #1d1d1d;
+  transition: transform 0.1s linear, box-shadow 0.1s linear;
+
+  &:hover,
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 -1px white, 1px 1px 0 0 #1d1d1d;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --bar-height: 112px;
   }
 }
 
 // Errors and "nothing here yet" notes
 .zupe-message {
-  color: #f57972;
-  font-family: "spoof";
+  padding: 12px 16px;
+  border: 1px solid #f57972;
+  border-radius: 4px;
+  background: #3b2c3a;
+  color: #ffc9c4;
+  font-size: 15px;
+  line-height: 1.4;
+
+  &:empty {
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  .form-page & {
+    background: #fdecea;
+    color: #a12820;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
