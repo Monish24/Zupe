@@ -451,7 +451,7 @@ export default class searchboard extends Vue{
   }
 
   .tr-card {
-    padding: 12px;
+    padding: 12px 56px 12px 12px;
   }
 
   .tr-inner-card {
