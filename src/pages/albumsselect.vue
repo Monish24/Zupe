@@ -2,7 +2,7 @@
     <div class="bg">
         <div class="cont-container">
             <div class="search-box">
-                <input class="searchinput" v-model="searchQuery" v-on:input="searchAlbum" type="text" placeholder="Search for albums...">
+                <input class="searchinput" v-model="searchQuery" v-on:input="searchSoon" type="text" placeholder="Search for albums...">
                 <button @click="searchAlbum" class="searchbtn"></button>
                 <img class="sboximg" src="@/assets/img/search.png" height="" alt="">
             </div>
@@ -10,39 +10,36 @@
             <div class="al-slct-container">
                 <div class="al-slct-text">
                     Drag and drop 3 of your favorite albums
+                    <div v-if="error" class="zupe-message" role="alert">{{ error }}</div>
                 </div>
                 <draggable class="selected-card-container" :list="resultsAlbums2" group="album">
-                 <div class="al-slct-card" v-for="res in resultsAlbums2" :key="res.uri">
+                 <div class="al-slct-card" v-for="res in resultsAlbums2" :key="res.id">
                         <div class="img-cont">
-                        <img v-if="res.images[0] && res.images[0].url" :src="res.images[0].url" width="200px" height="200px" alt="">
-                            <img v-else src="@/assets/img/placeholder-imgnotfound.jpg" width="200px" height="200px" alt="">
+                        <img :src="cover(res)" width="200px" height="200px" alt="">
                         </div>
                         <div class="al-name">
                             {{ res.name }}
                             <div class="al-art-name">
-                                {{ res.artists[0].name }}
+                                {{ res.artists[0] && res.artists[0].name }}
                             </div>
                         </div>
                     </div>
                 </draggable>
                     <draggable :move="checkdrag" class="al-slct-card-container" :list="resultsAlbums" group="album">
-                    <div class="al-slct-card" v-for="res in resultsAlbums" :key="res.uri">
+                    <div class="al-slct-card" v-for="res in resultsAlbums" :key="res.id">
                         <div class="img-cont">
-                        <img v-if="res.images[0] && res.images[0].url" :src="res.images[0].url" width="200px" height="200px" alt="">
-                            <img v-else src="@/assets/img/placeholder-imgnotfound.jpg" width="200px" height="200px" alt="">
+                        <img :src="cover(res)" width="200px" height="200px" alt="">
                         </div>
                         <div class="al-name">
                             {{ res.name }}
                             <div class="al-art-name">
-                                {{ res.artists[0].name }}
+                                {{ res.artists[0] && res.artists[0].name }}
                             </div>
                         </div>
                     </div>
                     </draggable>
                 
-                <router-link style="text-decoration: none; color: inherit;" to='/login'>
-                <button v-if="resultsAlbums2.length > 2" @click="finish" class="next-btn">finsih</button>
-                </router-link>
+                <button v-if="resultsAlbums2.length > 2" @click="finish" class="next-btn">Finish</button>
                 <div v-if="resultsAlbums2.length > 2" class="nbtn-shadow"></div>
             </div>
         </div>
@@ -50,66 +47,67 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue"
+import { Component, Vue } from "vue-property-decorator";
 import draggable from 'vuedraggable'
+import { vxm } from "@/store";
+import { api } from "@/api";
+import { cover, message } from "@/helpers";
+import type { Album } from "@/types";
 
-import { Component } from "vue-property-decorator";
 @Component({
-  components: {draggable}
+  components: { draggable }
 })
-
 export default class albumsselect extends Vue{
-    private uid=''
+    private resultsAlbums: Album[] = []
+    private resultsAlbums2: Album[] = []
+    private searchQuery = ""
+    private error = ""
+    private searchCount = 0
+    private timer = 0
+    private cover = cover
+
+    created(){
+        // After a page reload the earlier picks are gone, so start again
+        if (vxm.playerStore.favgenres.length < 3 || vxm.playerStore.favartists.length < 3) {
+            this.$router.replace('/genreselect')
+        }
+    }
     private checkdrag(){
         return this.resultsAlbums2.length < 3
     }
-
     private async finish(){
-        // this.$nextTick(() => {
-            try {
-            fetch('http://localhost:3000/api/albums', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                favalbum1: this.resultsAlbums2[0].id,
-                favalbum2: this.resultsAlbums2[1].id,
-                favalbum3: this.resultsAlbums2[2].id
-            })
-        })
-        } catch (e) {
-        console.log(e)
-        }
-        // })
-    }
-    private selectedalbums=["4LH4d3cOWNNsVw41Gqt2kv","0WizSRN8LuMWhliou9PFlg","20r762YmB5HeofjMCiPMLv"]
-    private resultsAlbums=[]
-    private resultsAlbums2:any=[]
-    private searchQuery=""
-    private async searchAlbum(){
-        if(this.searchQuery){
-        await fetch('http://localhost:3000/api/sendquery', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                searchQuery: this.searchQuery
-            })
-        })
-
+        this.error = ""
         try {
-            const tmp = await fetch('http://localhost:3000/api/searchAlbums', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
+            await api.savePreferences({
+                genres: vxm.playerStore.favgenres.slice(0, 3),
+                artists: vxm.playerStore.favartists.slice(0, 3),
+                albums: this.resultsAlbums2.slice(0, 3).map((album) => album.id),
             })
-
-            this.resultsAlbums = await tmp.json()
-            console.log(this.resultsAlbums)
-
+            this.$router.push('/dashboard')
         } catch (e) {
-            console.log(e)
+            this.error = message(e)
         }
-    }}
+    }
+    // Wait for a pause in the typing before searching
+    private searchSoon(){
+        clearTimeout(this.timer)
+        this.timer = window.setTimeout(this.searchAlbum, 350)
+    }
+    private async searchAlbum(){
+        const count = ++this.searchCount
+        if (!this.searchQuery.trim()) return
+        this.error = ""
+        try {
+            const found = await api.searchAlbums(this.searchQuery)
+            // Ignore the answer if a newer search has started
+            if (count !== this.searchCount) return
+            const picked = this.resultsAlbums2.map((album) => album.id)
+            this.resultsAlbums = found.filter((album) => !picked.includes(album.id))
+        } catch (e) {
+            this.error = message(e)
+        }
+    }
 }
-
 </script>
 
 <style scoped>
@@ -117,9 +115,6 @@ export default class albumsselect extends Vue{
   font-family: "spoof";
   src: url("../assets/Spoof-Regular.ttf");
   font-weight: 200;
-}
-body{
-    font-family: "spoof";
 }
 .bg{
     height: 1210px;

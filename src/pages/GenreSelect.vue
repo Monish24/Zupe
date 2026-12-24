@@ -21,77 +21,16 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue } from "vue-property-decorator";
 import { vxm } from "@/store";
-import Vue from "vue";
-import { Component } from "vue-property-decorator";
 
-@Component({
-})
-
+@Component
 export default class genreselect extends Vue{
-    private uid=''
-    private u = vxm.playerStore.umail
-    private p = vxm.playerStore.upass
-    async mounted(){
-        try {
-        const tmp = await fetch('http://localhost:3000/auth/login', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                username: this.u,
-                password: this.p
-            })
-        })
-
-        this.uid = await tmp.json()
-        console.log(this.uid)
-        } catch (e) {
-        console.log(e)
-        }
-        vxm.playerStore.uid = this.uid
-    }
-    private async next(){
-    this.uid = vxm.playerStore.uid
-    console.log(this.uid)
-    try {
-        const tmp = await fetch('http://localhost:3000/api/uidinit2', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                uid: this.uid
-            })
-        })
-        } catch (e) {
-        console.log(e)
-        }
-        try {
-        const tmp = await fetch('http://localhost:3000/lib/uidinit3', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                uid: this.uid
-            })
-        })
-        } catch (e) {
-        console.log(e)
-        }
-        this.$nextTick(() => {
-            try {
-            fetch('http://localhost:3000/api/genre', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                favgenres: this.selectedgenre,
-                uid: "30d09554-b785-483c-a253-223474c994a7"
-            })
-        })
-        } catch (e) {
-        console.log(e)
-        }
-        })
+    private next(){
+        vxm.playerStore.favgenres = this.selectedgenre
         this.$router.push('/artistsselect')
     }
-    private selectedgenre=[]
+    private selectedgenre: string[] = []
     private results ={
     "genres": [
         "acoustic",
@@ -222,13 +161,7 @@ export default class genreselect extends Vue{
         "world-music"
     ]
 }
-    private options={
-        minSize: 1,
-        maxSize: 30,
-    }
 }
-
-
 </script>
 
 <style scoped>
@@ -238,9 +171,6 @@ export default class genreselect extends Vue{
   font-weight: 200;
 }
 
-body{
-    background: linear-gradient(to bottom, #D6E1ED, #DEE0F1);
-}
 
 .wrapp{
     background: linear-gradient(to bottom, #D6E1ED, #DEE0F1);

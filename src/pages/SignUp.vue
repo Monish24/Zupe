@@ -70,7 +70,7 @@
                      <div class="title">
                         Password
                     </div>
-                    <input v-bind:style="{ color : textColor6, background : bgColor6, border : borderColor6  }" class="inp" v-model="upassword" type="text" placeholder="At least 8 letters and 1 number">
+                    <input v-bind:style="{ color : textColor6, background : bgColor6, border : borderColor6  }" class="inp" v-model="upassword" type="password" placeholder="At least 8 characters and 1 number">
                     <div v-if="passerrors" class="error-text">
                         <span v-for="error in passerrors" :key="error">
                             {{ error }}
@@ -91,6 +91,7 @@
                 <div>
                     <button class="create-btn" @click="submitAction">CREATE ACCOUNT</button>
                     <div class="cbtn-shadow"></div>
+                    <div v-if="error" class="error-text" role="alert">{{ error }}</div>
                 </div>
             </div>
         </div>
@@ -100,9 +101,9 @@
                 <div class="otp-sent-text">
                      Enter 6-digit OTP Sent to your Email-id
                 </div>
-                <input v-model="otpinput" type="number" class="inp2" placeholder="Enter OTP Here">
+                <input v-model="otpinput" type="text" inputmode="numeric" class="inp2" placeholder="Enter OTP Here">
                 <div v-if="InvalidOTP" class="err-txt">Invalid OTP</div>
-                <div class="otp-btn" @click="sendOTPagain">
+                <div class="otp-btn" @click="sendOTP">
                     Resend OTP
                 </div>
                 <div class="otp-btn2" @click="verifyOTP">
@@ -120,6 +121,8 @@
 
 <script lang="ts">
 import { vxm } from "@/store";
+import { api } from "@/api";
+import { message } from "@/helpers";
 import { Component, Vue } from "vue-property-decorator";
 
 
@@ -165,14 +168,12 @@ export default class SignUp extends Vue {
     private textColor7=""
     private bgColor7=""
     private borderColor7=""
-    private uid=""
-    private otpinput:number=0
-    private check=""
+    private otpinput=""
+    private error=""
     private showOTPbox=false
     private InvalidOTP=false
 
     private async submitAction() {
-        console.log(this.gender)
         this.textColor1="black"
         this.bgColor1="rgb(230, 230, 230)"
         this.borderColor1="none"
@@ -259,8 +260,8 @@ export default class SignUp extends Vue {
             this.bgColor6="#fbdfd3"
             this.borderColor6="2px solid #f66025"
         }
-        if (this.upassword && !/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/.test(this.upassword)) {
-            this.passerrors.push("Please Enter at least 8 letters and 1 number")
+        if (this.upassword && !/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(this.upassword)) {
+            this.passerrors.push("Please enter at least 8 characters, with a letter and a number")
             this.upassword=""
             this.textColor6="#f57972"
             this.bgColor6="#fbdfd3"
@@ -279,88 +280,53 @@ export default class SignUp extends Vue {
             this.bgColor7="#fbdfd3"
             this.borderColor7="2px solid #f66025"
         }
-    this.fullname= this.fname + " " + this.lname
-    if (this.fname && this.lname && this.birthday && this.uemail && this.upassword && this.cnfrmupass) {
-          this.showOTPbox=true
-          fetch('http://localhost:3000/otpmanage/senduid', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                uemail : this.uemail,
-                uid: this.uid
-            })
-        })      
+        this.fullname = this.fname.trim() + " " + this.lname.trim()
+        const problems = [this.fnameerrors, this.lnameerrors, this.doberrors, this.gendererrors,
+            this.emailerrors, this.passerrors, this.confirmpasserrors]
+        if (problems.some((list) => list.length)) return
+        await this.sendOTP()
     }
-    }
-    private hideOTPbox(){
-        this.showOTPbox=false
-    }
-    private sendOTPagain(){
-        this.InvalidOTP=false
-        this.otpinput=0
-        fetch('http://localhost:3000/otpmanage/senduid', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                uemail : this.uemail,
-                uid: this.uid
-            })
-        })
-    }
-    private async verifyOTP(){
-        fetch('http://localhost:3000/otpmanage/sendotp', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                otpinput: this.otpinput
-            })
-        })
-        try {
-            const tmp = await fetch('http://localhost:3000/otpmanage/verifyotp', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
 
-            this.check = await tmp.json()
-            console.log(this.check)
+    private async sendOTP() {
+        this.error = ""
+        this.InvalidOTP = false
+        this.otpinput = ""
+        try {
+            const { required } = await api.sendOtp(this.uemail)
+            // The server skips the email code when it has no mail account set up
+            if (required) this.showOTPbox = true
+            else await this.createAccount()
         } catch (e) {
-            console.log(e)
+            this.error = message(e)
         }
-        if(this.check==="valid"){
-            this.InvalidOTP=false
-            try {
-        await fetch('http://localhost:3000/auth/signup', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                fullname: this.fullname,
-                password: this.upassword,
-                user_email: this.uemail,
-                birthday: this.birthday,
-                gender: this.gender,
-            })
+    }
+
+    private hideOTPbox() {
+        this.showOTPbox = false
+    }
+
+    private async verifyOTP() {
+        this.error = ""
+        try {
+            const { valid } = await api.verifyOtp(this.uemail, String(this.otpinput).trim())
+            this.InvalidOTP = !valid
+            if (valid) await this.createAccount()
+        } catch (e) {
+            this.error = message(e)
+        }
+    }
+
+    private async createAccount() {
+        vxm.playerStore.user = await api.signup({
+            fullname: this.fullname,
+            email: this.uemail,
+            password: this.upassword,
+            birthday: this.birthday,
+            gender: this.gender,
         })
-        } catch (e) {
-        console.log(e)
-        }
-        vxm.playerStore.umail=this.uemail
-        vxm.playerStore.upass=this.upassword
-        this.fname = ""
-        this.lname = ""
-        this.birthday = ""
-        this.gender= ""
-        this.uemail = ""
-        this.upassword = ""
-        this.cnfrmupass = ""
-        console.log(this.fullname)
-        this.$router.push('/genreselect')
-        }
-        else{
-            this.InvalidOTP=true
-        }
+        this.$router.push("/genreselect")
     }
 }
-  
 </script>
 
 <style scoped>
@@ -536,10 +502,11 @@ input{
 }
 
 .email-verification{
-    position: relative;
-    top: -969px;
-    width: 1920px;
-    height: 969px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: rgba(128, 128, 128, 0.466);
     z-index: 10;
     backdrop-filter: blur(3px);
@@ -548,8 +515,8 @@ input{
 .otp-box{
     border: 1px rgba(128, 128, 128, 0.61) solid;
     position: relative;
-    top: 340px;
-    left: 655px;
+    top: 35%;
+    left: calc(50% - 250px);
     border-radius: 8px;
     background: white;
     width: 500px;

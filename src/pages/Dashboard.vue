@@ -4,16 +4,16 @@
             <div class="partitions">
                 <div class="partition-mp-profile"></div>
                 <div class="partition-top"></div>
-                <div class="partition-1-2"></div>
-                <div class="partition-2-3"></div>
-                <div class="partition-3-4"></div>
-                <div class="partition-4-5"></div>
-                <div class="partition-5-6"></div>
-                <div class="partition-6-7"></div>
-                <div class="partition-7-8"></div>
-                <div class="partition-8-9"></div>
-                <div class="partition-9-10"></div>
-                <div class="partition-10-11"></div>
+                <div v-if="rows.length > 1" class="partition-1-2"></div>
+                <div v-if="rows.length > 2" class="partition-2-3"></div>
+                <div v-if="rows.length > 3" class="partition-3-4"></div>
+                <div v-if="rows.length > 4" class="partition-4-5"></div>
+                <div v-if="rows.length > 5" class="partition-5-6"></div>
+                <div v-if="rows.length > 6" class="partition-6-7"></div>
+                <div v-if="rows.length > 7" class="partition-7-8"></div>
+                <div v-if="rows.length > 8" class="partition-8-9"></div>
+                <div v-if="rows.length > 9" class="partition-9-10"></div>
+                <div v-if="rows.length > 10" class="partition-10-11"></div>
             </div>
             <div class="mp-profile-container">
                 <div class="monthly-playlist-container">
@@ -46,12 +46,12 @@
                         <div class="usnc">
                             <fitty :options="options">
                                <template v-slot:content>       
-                                Monish Shah
+                                {{ fullname }}
                                 </template>
                             </fitty>
                         </div>
                         <div class="secondary-info">
-                          11 Playlists 
+                          {{ librarySize }} {{ librarySize === 1 ? 'song' : 'songs' }} in your library
                         </div>
                     </div>
                     <div class="open-profile">
@@ -64,244 +64,28 @@
             </div>
             <div class="cardsgrid-container">
                 <div class="cardsgrid-labels">
-                    <div class="cgt1">
-                        <span class="title-txt">
-                            New <br>
-                            Releases
-                        </span>
-                    </div>
-                    <div class="cgt2">
-                        <span class="title-txt">
-                            Best Of <br>
-                            {{fart1}}
-                        </span>
-                    </div>
-                    <div class="cgt3">
-                        <span class="title-txt">
-                            Featured <br>
-                            Playlists                            
-                        </span>
-                    </div>
-                    <div class="cgt4">
-                        <span class="title-txt">
-                            More Like <br>
-                            {{fart2}}
-                        </span>
-                    </div>
-                    <div class="cgt5">
-                        <span class="title-txt">
-                            Playlists <br>
-                            For You
-                        </span>
-                    </div>
-                    <div class="cgt6">
-                        <span class="title-txt">
-                            Genre <br>
-                            Mix
-                        </span>
-                    </div>
-                    <div class="cgt7">
-                        <span class="title-txt">
-                            Discover <br>
-                            Albums
-                        </span>
-                    </div>
-                    <div class="cgt8">
-                        <span class="title-txt">
-                            More of what <br>
-                            You Like
-                        </span>
-                    </div>
-                    <div class="cgt9">
-                        <span class="title-txt">
-                            Artists <br>
-                            For You
-                        </span>
-                    </div>
-                    <div class="cgt10">
-                        <span class="title-txt">
-                            Mood
-                        </span>
-                    </div>
-                    <div class="cgt11">
-                        <span class="title-txt">
-                            Charts
-                        </span>
+                    <!-- The styles place the rows by number, so a row the server leaves out makes no gap -->
+                    <div v-for="(row, index) in rows" :key="row.key" :class="'cgt' + (index + 1)">
+                        <span class="title-txt">{{ row.title }}</span>
                     </div>
                 </div>
                 <div class="cardsgrid">
-                    
-                    <div class="cardsgrid-g1">
-                         <div class="cg-container" v-for="res in resnewReleases" :key="res.key" @click="displaythisPls(res.id)">
-
-                             <span class="icg1">
-                                 <img :src="res.images[0].url" height="270px" width="270px">
+                    <div v-if="error" class="zupe-message" role="alert">{{ error }}</div>
+                    <div v-for="(row, index) in rows" :key="row.key" :class="'cardsgrid-g' + (index + 1)">
+                        <div class="cg-container" v-for="res in row.items" :key="res.id" @click="open(row.type, res.id)">
+                             <span :class="row.type === 'playlist' ? 'icg' : 'icg1'">
+                                 <img v-if="row.type === 'playlist'" :src="cover(res)" height="350px" width="350px" alt="">
+                                 <img v-else :src="cover(res)" height="270px" width="270px" alt="">
                              </span>
                              <div class="songinfo-cg">
                                 <span class="mp-main-text">
                                   {{ res.name }}<br>
                                 </span>
                                 <span class="mp-sub-text">
-                                  {{ res.artists[0].name }}
+                                  {{ subtitle(row.type, res) }}
                                 </span>
                              </div>
-                         </div>
-                    </div>
-                    
-                    <div class="cardsgrid-g2">
-                        <div class="cg-container" v-for="res in resartistalbums" :key="res.key" @click="displaythisPls(res.id)">
-                             <span class="icg1">
-                                 <img :src="res.images[0].url" height="270px" width="270px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  {{ res.artists[0].name }}
-                                </span>
-                            </div>                           
                         </div>
-                    </div>
-                    <div class="cardsgrid-g3">
-                        <div class="cg-container" v-for="res in resfeaturedplaylists" :key="res.key" @click="displaylistPls(res.id)">
-                             <span class="icg">
-                                 <img class="imgg" :src="res.images[0].url" height="350px" width="350px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  By Zupe
-                                </span>
-                            </div>
-                         </div>
-                    </div>
-                    <div class="cardsgrid-g4">
-                        <div class="cg-container" v-for="res in resrelatedartistsalbums1" :key="res.key" @click="displaythisPls(res.id)">
-                             <span class="icg1">
-                                 <img :src="res.images[0].url" height="270px" width="270px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  {{ res.artists[0].name }}
-                                </span>
-                            </div>
-                         </div>
-                    </div>
-                    <div class="cardsgrid-g5">
-                        <div class="cg-container" v-for="res in getgenre1playlists" :key="res.key" @click="displaylistPls(res.id)">
-                             <span class="icg">
-                                 <img :src="res.images[0].url" height="350px" width="350px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  {{ res.owner.display_name }}
-                                </span>
-                            </div>
-                         </div>
-                    </div>
-                    <div class="cardsgrid-g6">
-                        <div class="cg-container" v-for="res in getgenre2playlists" :key="res.key" @click="displaylistPls(res.id)">
-                             <span class="icg">
-                                 <img :src="res.images[0].url" height="350px" width="350px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  {{ res.owner.display_name }}
-                                </span>
-                            </div>
-                         </div>
-                         
-                    </div>
-                    <div class="cardsgrid-g7">
-                        <div class="cg-container" v-for="res in resrelatedartistsalbums2" :key="res.key" @click="displaythisPls(res.id)">
-                             <span class="icg1">
-                                 <img :src="res.images[0].url" height="270px" width="270px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{res.name}}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  {{res.artists[0].name}}
-                                </span>
-                            </div>
-                         </div>
-                    </div>
-                    <div class="cardsgrid-g8">
-                        <div class="cg-container" v-for="res in getgenre3playlists" :key="res.key" @click="displaylistPls(res.id)">
-                             <span class="icg">
-                                 <img :src="res.images[0].url" height="350px" width="350px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  {{ res.owner.display_name }}
-                                </span>
-                            </div>
-                         </div>
-                         
-                    </div>
-                    <div class="cardsgrid-g9">
-                        <div class="cg-container" v-for="res in resrelatedartists" :key="res.key" @click="displayartistPls(res.id)">
-                             <span class="icg1">
-                                 <img :src="res.images[0].url" height="270px" width="270px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  Artist
-                                </span>
-                            </div>
-                         </div>
-                      
-                    </div>
-                    <div class="cardsgrid-g10">
-                        <div class="cg-container" v-for="res in resmoodplaylists" :key="res.key" @click="displaylistPls(res.id)">
-                             <span class="icg1">
-                                 <img :src="res.images[0].url" height="270px" width="270px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  Zupe
-                                </span>
-                            </div>
-                         </div>
-                         
-                    </div>
-                    <div class="cardsgrid-g11">
-                        <div class="cg-container" v-for="res in rescharts" :key="res.key" @click="displaylistPls(res.id)">
-                             <span class="icg">
-                                 <img :src="res.images[0].url" height="350px" width="350px">
-                             </span>
-                             <div class="songinfo-cg">
-                                <span class="mp-main-text">
-                                  {{ res.name }}<br>
-                                </span>
-                                <span class="mp-sub-text">
-                                  Zupe
-                                </span>
-                            </div>
-                         </div>
-                         
                     </div>
                 </div>
             </div>
@@ -313,241 +97,53 @@
 </template>
 
 <script lang="ts">
-import { vxm } from '@/store';
-import Vue from 'vue'
-import { Component } from 'vue-property-decorator';
-@Component({
-  layout: "contentarea"
-})
+import { Component, Vue } from "vue-property-decorator";
+import { vxm } from "@/store";
+import { api } from "@/api";
+import { cover, message } from "@/helpers";
+import type { DashboardRow } from "@/types";
 
+@Component
 export default class Dashboard extends Vue{
-    private uid = ''
-    private resnewReleases=[]
-    private resartistalbums:any=[]
-    private resfeaturedplaylists=[]
-    private resrelatedartistsalbums1:any=[]
-    private resrelatedartistsalbums2=[]
-    private getgenre1playlists=[]
-    private getgenre2playlists=[]
-    private getgenre3playlists=[]
-    private resrelatedartists=[]
-    private resmoodplaylists=[]
-    private rescharts=[]
-    private fart1=''
-    private fart2=''
-    private fart3=''
-    private guu1=''
-    private guu2=''
-    private guu3=''
-    private pref:any=[]
-    async created(){
-    
-    this.uid = vxm.playerStore.uid
-    console.log(this.uid)
-    // try {
-    //         const tmp = await fetch('http://localhost:3000/api/getpreff', {
-    //             method: 'GET',
-    //             headers: { "Content-Type": "application/json" },
-    //         })
-
-    //         this.pref = await tmp.json()
-    //         console.log(this.pref)
-    //         this.fart1=this.pref[0]
-    //         this.fart2=this.pref[1]
-    //         this.fart3=this.pref[2]
-    //         this.guu1=this.pref[3]
-    //         this.guu2=this.pref[4]
-    //         this.guu2=this.pref[5]
-    //         console.log(this.fart1,this.fart2,this.fart3,this.guu1,this.guu2,this.guu3)
-    //     } catch (e) {
-    //         console.log(e)
-    //     }
-    try {
-        const tmp = await fetch('http://localhost:3000/api/uidinit', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                uid: this.uid
-            })
-        })
-        } catch (e) {
-        console.log(e)
-        }
-      try {
-            const tmp = await fetch('http://localhost:3000/api/newReleases', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resnewReleases = await tmp.json()
-            console.log(this.resnewReleases)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getfavartistalbum', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resartistalbums = await tmp.json()
-            console.log(this.resartistalbums)
-            this.fart1=this.resartistalbums[0].artists[0].name
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getfeaturedplaylists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resfeaturedplaylists = await tmp.json()
-            console.log(this.resfeaturedplaylists)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getrelatedartistsalbum1', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resrelatedartistsalbums1 = await tmp.json()
-            console.log(this.resrelatedartistsalbums1)
-            this.fart2=this.resrelatedartistsalbums1[0].artists[0].name
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getgenre1playlists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.getgenre1playlists = await tmp.json()
-            console.log(this.getgenre1playlists)
-            
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getgenre2playlists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.getgenre2playlists = await tmp.json()
-            console.log(this.getgenre2playlists)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getgenre3playlists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.getgenre3playlists = await tmp.json()
-            console.log(this.getgenre3playlists)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getrelatedartistsalbum2', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resrelatedartistsalbums2 = await tmp.json()
-            console.log(this.resrelatedartistsalbums2)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getrelatedartists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resrelatedartists = await tmp.json()
-            console.log(this.resrelatedartists)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/Moodplaylists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resmoodplaylists = await tmp.json()
-            console.log(this.resmoodplaylists)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getcharts', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.rescharts = await tmp.json()
-            console.log(this.rescharts)
-
-        } catch (e) {
-            console.log(e)
-        }
-    }
-    private testurl1="https://i.scdn.co/image/ab67616d00001e02fbc71c99f9c1296c56dd51b6"
-    private options={
+    private rows: DashboardRow[] = []
+    private librarySize = 0
+    private error = ""
+    private cover = cover
+    private options = {
         minSize: 1,
         maxSize: 60,
-      }
-    private async displaythisPls(id:string){
-        console.log(id)
-        this.$router.push({ path: `/albumdisplay/${id}` })
     }
-    private async displaylistPls(id2:string){
-        console.log(id2)
-        this.$router.push({ path: `/playlistdisplay/${id2}` })
+
+    private get fullname(){
+        return vxm.playerStore.user?.fullname || ""
     }
-    private async displayartistPls(id3:string){
-        console.log(id3)
-        this.$router.push({ path: `/artistdisplay/${id3}` })
+    async created(){
+        api.librarySongs().then((songs) => { this.librarySize = songs.length }).catch(console.error)
+        try {
+            this.rows = (await api.dashboard()).rows
+        } catch (e) {
+            this.error = message(e)
+        }
     }
-    private async profileopn(){
+    private subtitle(type: string, item: any): string {
+        if (type === 'album') return item.artists[0]?.name || ""
+        if (type === 'playlist') return item.owner.display_name
+        return 'Artist'
+    }
+    private open(type: string, id: string){
+        this.$router.push({ path: `/${type}display/${encodeURIComponent(id)}` })
+    }
+    private profileopn(){
         this.$router.push('/userprofile')
     }
 }
-
-
-
 </script>
 
-<style>
+<style scoped>
 @font-face {
   font-family: "spoof";
   src: url("../assets/Spoof-Regular.ttf");
   font-weight: 200;
-}
-
-@media screen and (max-width: 1000px) {
-    body{
-    overflow: scroll;
-}
-
-}
-
-body{
-    overflow: hidden;
 }
 
 img{

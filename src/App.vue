@@ -21,6 +21,7 @@ export default class App extends Vue {
 }
 
 body{
+  font-family: "spoof";
   /* background: linear-gradient(to bottom, #D6E1ED, #DEE0F1); */
   /* background: #2e2a3a; */
   background: #2e2a3a;

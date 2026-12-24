@@ -14,19 +14,21 @@
             </div>
             <div class="library-container">
                 <div class="lib-title">
-                    <span v-if="showSongs">Songs - {{libsongslist.length}}</span><span v-if="showArtists">Artists - {{libartistslist.length}}</span><span v-if="showAlbums">Albums - {{libsongslist.length}}</span><span v-if="showArtistSongs" class="flexx"><img class="artimg" width="250vw" :src="this.artimgurl" alt=""> <div class="artimgsub">{{this.artname}}</div></span><span v-if="showAlbumSongs" class="flexx"><img class="albmimg" width="250vw" :src="this.albmimg" alt=""> <div class="albumimgsub">{{this.albmname}} <br> <div class="subsub">{{this.albmart}}</div></div></span>
+                    <span v-if="showSongs">Songs - {{ libsongslist.length }}</span><span v-if="showArtists">Artists - {{libartistslist.length}}</span><span v-if="showAlbums">Albums - {{ libalbumslist.length }}</span><span v-if="showArtistSongs" class="flexx"><img class="artimg" width="250vw" :src="cover(openartist)" alt=""> <div class="artimgsub">{{ openartist && openartist.artistname }}</div></span><span v-if="showAlbumSongs" class="flexx"><img class="albmimg" width="250vw" :src="cover(openalbum)" alt=""> <div class="albumimgsub">{{ openalbum && openalbum.albumname }} <br> <div class="subsub">{{ openalbum && openalbum.artistname }}</div></div></span>
                 </div>
+                <div v-if="error" class="zupe-message" role="alert">{{ error }}</div>
+                <div v-else-if="!libsongslist.length" class="zupe-message">Nothing here yet. Open an album and press ••• next to a song to save it.</div>
                 <div class="songs-content-box" v-if="showSongs">
-                    <div class="songcard-lib" v-for="res in libsongslist" :key="res.key">
+                    <div class="songcard-lib" v-for="(res, index) in libsongslist" :key="res.id" @click="playFrom(libsongslist, index)">
                         <div class="img-songcard">
-                            <img class="imgs" :src="res.songimgurl" width="60vw" alt="">
+                            <img class="imgs" :src="cover(res.album)" width="60vw" alt="">
                         </div>
                         <div class="txt-sgcard">
-                            {{res.songname}} <br>
-                            <span class="stext">{{res.songartist}}</span>
+                            {{res.name}} <br>
+                            <span class="stext">{{res.artists[0] && res.artists[0].name}}</span>
                         </div>
                         <div class="duration">
-                            {{res.songdur}}
+                            {{getTime(res.duration_ms)}}
                         </div>
                         <div class="threedots">
                             •••
@@ -34,9 +36,9 @@
                     </div>
                 </div>
                 <div class="artists-content-box" v-if="showArtists">
-                    <div class="artistcard-lib" v-for="res in libartistslist" :key="res.key" @click="openartSongs(res.artistid,res.artistimgurl,res.artistname)">
+                    <div class="artistcard-lib" v-for="res in libartistslist" :key="res.id" @click="openartSongs(res.id)">
                         <div>
-                            <img class="artistlib-img" :src="res.artistimgurl" width="200vw" alt="">
+                            <img class="artistlib-img" :src="cover(res)" width="200vw" alt="">
                         </div>
                         <div class="txt-art-lib">
                             {{res.artistname}}
@@ -44,9 +46,9 @@
                     </div>
                 </div>
                 <div class="artists-content-box" v-if="showAlbums">
-                    <div class="artistcard-lib" v-for="res in libalbumslist" :key="res.key" @click="openalbmSongs(res.albumid,res.artistname,res.albumname,res.albumimgurl)">
+                    <div class="artistcard-lib" v-for="res in libalbumslist" :key="res.id" @click="openalbmSongs(res.id)">
                         <div>
-                            <img class="albumlib-img" :src="res.albumimgurl" width="200vw" alt="">
+                            <img class="albumlib-img" :src="cover(res)" width="200vw" alt="">
                         </div>
                         <div class="txt-art-lib">
                             {{res.albumname}} <br>
@@ -55,16 +57,16 @@
                     </div>
                 </div>
                 <div class="songs-content-box1" v-if="showArtistSongs">
-                    <div class="songcard-lib" v-for="res in libartsongslist" :key="res.key">
+                    <div class="songcard-lib" v-for="(res, index) in libartsongslist" :key="res.id" @click="playFrom(libartsongslist, index)">
                         <div class="img-songcard">
-                            <img class="imgs" :src="res.songimgurl" width="60vw" alt="">
+                            <img class="imgs" :src="cover(res.album)" width="60vw" alt="">
                         </div>
                         <div class="txt-sgcard">
-                            {{res.songname}} <br>
-                            <span class="stext">{{res.songartist}}</span>
+                            {{res.name}} <br>
+                            <span class="stext">{{res.artists[0] && res.artists[0].name}}</span>
                         </div>
                         <div class="duration">
-                            {{res.songdur}}
+                            {{getTime(res.duration_ms)}}
                         </div>
                         <div class="threedots">
                             •••
@@ -72,16 +74,16 @@
                     </div>
                 </div>
                 <div class="songs-content-box1" v-if="showAlbumSongs">
-                    <div class="songcard-lib" v-for="res in libalbumsongslist" :key="res.key">
+                    <div class="songcard-lib" v-for="(res, index) in libalbumsongslist" :key="res.id" @click="playFrom(libalbumsongslist, index)">
                         <div class="img-songcard">
-                            <img class="imgs" :src="res.songimgurl" width="60vw" alt="">
+                            <img class="imgs" :src="cover(res.album)" width="60vw" alt="">
                         </div>
                         <div class="txt-sgcard">
-                            {{res.songname}} <br>
-                            <span class="stext">{{res.songartist}}</span>
+                            {{res.name}} <br>
+                            <span class="stext">{{res.artists[0] && res.artists[0].name}}</span>
                         </div>
                         <div class="duration">
-                            {{res.songdur}}
+                            {{getTime(res.duration_ms)}}
                         </div>
                         <div class="threedots">
                             •••
@@ -94,333 +96,86 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue"
+import { Component, Vue } from "vue-property-decorator";
 import { vxm } from "@/store";
+import { api } from "@/api";
+import { cover, getTime, message } from "@/helpers";
+import type { Track } from "@/types";
 
+@Component
+export default class userLibrary extends Vue{
+    private view: 'songs' | 'artists' | 'albums' | 'artistSongs' | 'albumSongs' = 'songs'
+    private libsongslist: Track[] = []
+    private openid = ''
+    private error = ''
+    private cover = cover
+    private getTime = getTime
 
-import { Component } from "vue-property-decorator";
+    private get showSongs(){ return this.view === 'songs' }
+    private get showArtists(){ return this.view === 'artists' }
+    private get showAlbums(){ return this.view === 'albums' }
+    private get showArtistSongs(){ return this.view === 'artistSongs' }
+    private get showAlbumSongs(){ return this.view === 'albumSongs' }
 
-@Component({
-  layout: "contentarea"
-})
+    private get bgColor1(){ return this.showSongs ? '#2e2a3a' : '#25212e' }
+    private get bgColor2(){ return this.showArtists ? '#2e2a3a' : '#25212e' }
+    private get bgColor3(){ return this.showAlbums ? '#2e2a3a' : '#25212e' }
 
-export default class playlistdisplay extends Vue{
-    private showAlbumSongs=false
-    private showArtistSongs=false
-    private showSongs=true
-    private showArtists=false
-    private showAlbums=false
-    private resultsongslibrary:any=[]
-    private resultsongslibrary2:any=[]
-    private resultartistslibrary:any=[]
-    private resultartistslibrary2:any=[]
-    private resultalbumslibrary:any=[]
-    private resultalbumslibrary2:any=[]
-    private resultartistssongslibrary:any=[]
-    private resultartistssongslibrary2:any=[]
-    private resultalbumssongslibrary:any=[]
-    private resultalbumssongslibrary2:any=[]
-    private libsongs:any=[]
-    private libsongslist:any=[]
-    private libartsongs:any=[]
-    private libartsongslist:any=[]
-    private libalbumsongs:any=[]
-    private libalbumsongslist:any=[]
-    private libartists:any=[]
-    private libartistslist:any=[]
-    private libalbumsts:any=[]
-    private libalbumslist:any=[]
-    private bgColor1:string='#2e2a3a'
-    private bgColor2:string='#25212e'
-    private bgColor3:string='#25212e'
-    private artimgurl =''
-    private artname = ''
-    private albmname = ''
-    private albmart = ''
-    private albmimg = ''
-    private showSongsbtn(){
-        this.showAlbumSongs=false
-        this.showArtistSongs=false
-        this.showSongs=true
-        this.showArtists=false
-        this.showAlbums=false
-        if(this.showSongs){
-            this.bgColor1='#2e2a3a'
+    // The artists and albums are worked out from the saved songs
+    private get libartistslist(){
+        const artists = new Map<string, any>()
+        for (const song of this.libsongslist) {
+            const artist = song.artists[0]
+            if (artist && !artists.has(artist.id)) {
+                artists.set(artist.id, { id: artist.id, artistname: artist.name, images: song.album.images })
+            }
         }
-        else{
-            this.bgColor1='#25212e'
-        }
-        if(this.showArtists){
-            this.bgColor2='#2e2a3a'
-        }
-        else{
-            this.bgColor2='#25212e'
-        }
-        if(this.showAlbums){
-            this.bgColor3='#2e2a3a'
-        }
-        else{
-            this.bgColor3='#25212e'
-        }
+        return [...artists.values()]
     }
-    private async openartSongs(artistiid:string,artimg:string,aname:string){
-        this.showAlbumSongs=false
-        this.showArtistSongs=true
-        this.showArtists=false
-        this.libartsongslist=[]
-        this.libartsongs=[]
-        this.artimgurl=artimg
-        this.artname=aname
-        try {
-            const tmp = await fetch('http://localhost:3000/lib/getlibartsongs', {
-                method: 'POST',
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                artistid: artistiid
-            })
-            })
-
-            this.resultartistssongslibrary = await tmp.json()
-            } catch (e) {
-            console.log(e)
+    private get libalbumslist(){
+        const albums = new Map<string, any>()
+        for (const song of this.libsongslist) {
+            if (!albums.has(song.album.id)) {
+                albums.set(song.album.id, {
+                    id: song.album.id,
+                    albumname: song.album.name,
+                    artistname: song.artists[0]?.name || '',
+                    images: song.album.images,
+                })
+            }
         }
+        return [...albums.values()]
+    }
+    private get openartist(){ return this.libartistslist.find((artist) => artist.id === this.openid) }
+    private get openalbum(){ return this.libalbumslist.find((album) => album.id === this.openid) }
+    private get libartsongslist(){ return this.libsongslist.filter((song) => song.artists[0]?.id === this.openid) }
+    private get libalbumsongslist(){ return this.libsongslist.filter((song) => song.album.id === this.openid) }
 
-        for (let i = 0; i < this.resultartistssongslibrary.length; i++){
-        this.libartsongs = this.resultartistssongslibrary[i]
+    async created(){
         try {
-        const tmp = await fetch('http://localhost:3000/api/getsongid2', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                song_id: this.libartsongs
-            })
-        })
-
-        this.resultartistssongslibrary2 = await tmp.json()
-        console.log(this.resultartistssongslibrary2)
-
+            this.libsongslist = await api.librarySongs()
         } catch (e) {
-        console.log(e)
-        }
-        this.libartsongslist.push({'songname': this.resultartistssongslibrary2.name, 'songartist': this.resultartistssongslibrary2.artists[0].name, 'songalbumname': this.resultartistssongslibrary2.album.name,'songimgurl': this.resultartistssongslibrary2.album.images[0].url, 'songid': this.resultsongslibrary2.id, 'songdur': this.getTime(this.resultsongslibrary2.duration_ms)})
-    }
-    console.log(this.libartsongslist)
-    }
-    private async openalbmSongs(albumid:string,artistname:string,albumname:string,albumimg:string){
-        this.albmname = albumname
-        this.albmart = artistname
-        this.albmimg = albumimg
-        this.showAlbumSongs=true
-        this.showAlbums=false
-        this.libalbumsongs=[]
-        this.libalbumsongslist=[]
-        console.log(albumid)
-        try {
-            const tmp = await fetch('http://localhost:3000/lib/getlibalbmsongs', {
-                method: 'POST',
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                albumid: albumid
-            })
-            })
-
-            this.resultalbumssongslibrary = await tmp.json()
-            } catch (e) {
-            console.log(e)
-        }
-
-        for (let i = 0; i < this.resultalbumssongslibrary.length; i++){
-        this.libalbumsongs = this.resultalbumssongslibrary[i]
-        try {
-        const tmp = await fetch('http://localhost:3000/api/getsongid2', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                song_id: this.libalbumsongs
-            })
-        })
-
-        this.resultalbumssongslibrary2 = await tmp.json()
-        console.log(this.resultalbumssongslibrary2)
-
-        } catch (e) {
-        console.log(e)
-        }
-        this.libalbumsongslist.push({'songname': this.resultalbumssongslibrary2.name, 'songartist': this.resultalbumssongslibrary2.artists[0].name, 'songalbumname': this.resultalbumssongslibrary2.album.name,'songimgurl': this.resultalbumssongslibrary2.album.images[0].url, 'songid': this.resultalbumssongslibrary2.id, 'songdur': this.getTime(this.resultalbumssongslibrary2.duration_ms)})
-    }
-    console.log(this.libalbumsongslist)
-    }
-    
-    private showArtistsbtn(){
-        this.showAlbumSongs=false
-        this.showArtistSongs=false
-        this.showSongs=false
-        this.showArtists=true
-        this.showAlbums=false
-        if(this.showSongs){
-            this.bgColor1='#2e2a3a'
-        }
-        else{
-            this.bgColor1='#25212e'
-        }
-        if(this.showArtists){
-            this.bgColor2='#2e2a3a'
-        }
-        else{
-            this.bgColor2='#25212e'
-        }
-        if(this.showAlbums){
-            this.bgColor3='#2e2a3a'
-        }
-        else{
-            this.bgColor3='#25212e'
+            this.error = message(e)
         }
     }
-    private showAlbumsbtn(){
-        this.showAlbumSongs=false
-        this.showArtistSongs=false
-        this.showSongs=false
-        this.showArtists=false
-        this.showAlbums=true
-        if(this.showSongs){
-            this.bgColor1='#2e2a3a'
-        }
-        else{
-            this.bgColor1='#25212e'
-        }
-        if(this.showArtists){
-            this.bgColor2='#2e2a3a'
-        }
-        else{
-            this.bgColor2='#25212e'
-        }
-        if(this.showAlbums){
-            this.bgColor3='#2e2a3a'
-        }
-        else{
-            this.bgColor3='#25212e'
-        }
+    private showSongsbtn(){ this.view = 'songs' }
+    private showArtistsbtn(){ this.view = 'artists' }
+    private showAlbumsbtn(){ this.view = 'albums' }
+    private openartSongs(id: string){
+        this.openid = id
+        this.view = 'artistSongs'
     }
-    private getTime(n: number) {
-  const tmp = new Date(n).toISOString().substr(11, 8)
-
-  if (tmp[0] == '0' && tmp[1] == '0') {
-    return tmp.substr(3)
-  }
-
-  return tmp
+    private openalbmSongs(id: string){
+        this.openid = id
+        this.view = 'albumSongs'
+    }
+    private playFrom(songs: Track[], index: number){
+        vxm.playerStore.playList({ songs, index })
+    }
 }
-    private onlyUnique(value:any, index:any, self:any) {
-  return self.indexOf(value) === index;
-}
-  async created(){
-      try {
-            const tmp = await fetch('http://localhost:3000/lib/libsongssend', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resultsongslibrary = await tmp.json()
-            // console.log(this.resultsongslibrary)
-
-        } catch (e) {
-            console.log(e)
-        }
-        for (let i = 0; i < this.resultsongslibrary.length; i++){
-        this.libsongs = this.resultsongslibrary[i].song_id
-        try {
-        const tmp = await fetch('http://localhost:3000/api/getsongid2', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                song_id: this.libsongs
-            })
-        })
-
-        this.resultsongslibrary2 = await tmp.json()
-        console.log(this.resultsongslibrary2)
-
-        } catch (e) {
-        console.log(e)
-        }
-        this.libsongslist.push({'songname': this.resultsongslibrary2.name, 'songartist': this.resultsongslibrary2.artists[0].name, 'songalbumname': this.resultsongslibrary2.album.name,'songimgurl': this.resultsongslibrary2.album.images[0].url, 'songid': this.resultsongslibrary2.id, 'songdur': this.getTime(this.resultsongslibrary2.duration_ms)})
-    }
-    console.log(this.libsongslist)
-
-    try {
-            const tmp = await fetch('http://localhost:3000/lib/libartistssend', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resultartistslibrary = await tmp.json()
-            console.log(this.resultartistslibrary.filter(this.onlyUnique)
-
-            )} catch (e) {
-            console.log(e)
-        }
-        for (let i = 0; i < this.resultartistslibrary.length; i++){
-        this.libartists = this.resultartistslibrary[i]
-        console.log(this.libartists)
-        try {
-        const tmp = await fetch('http://localhost:3000/api/getartistid', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                artist_id: this.libartists
-            })
-        })
-
-        this.resultartistslibrary2 = await tmp.json()
-        console.log(this.resultartistslibrary2)
-
-        } catch (e) {
-        console.log(e)
-        }
-        this.libartistslist.push({'artistname': this.resultartistslibrary2.name, 'artistid': this.resultartistslibrary2.id,'artistimgurl': this.resultartistslibrary2.images[0].url})
-    }
-    
-    console.log(this.libartistslist)
-
-    try {
-            const tmp = await fetch('http://localhost:3000/lib/libalbumssend', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resultalbumslibrary = await tmp.json()
-            console.log(this.resultalbumslibrary)
-
-            } catch (e) {
-            console.log(e)
-        }
-        for (let i = 0; i < this.resultalbumslibrary.length; i++){
-        this.libalbumsts = this.resultalbumslibrary[i]
-        console.log(this.libalbumsts)
-        try {
-        const tmp = await fetch('http://localhost:3000/api/getalbumid', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                album_id: this.libalbumsts
-            })
-        })
-
-        this.resultalbumslibrary2 = await tmp.json()
-        console.log(this.resultalbumslibrary2)
-
-        } catch (e) {
-        console.log(e)
-        }
-        this.libalbumslist.push({'artistname': this.resultalbumslibrary2.artists[0].name, 'albumname': this.resultalbumslibrary2.name,'albumimgurl': this.resultalbumslibrary2.images[0].url, 'albumid': this.resultalbumslibrary2.id})
-    }
-    
-    console.log(this.libalbumslist)
-}}
-
 </script>
 
-<style>
+<style scoped>
 
 .main-lib{
     font-family: "spoof";

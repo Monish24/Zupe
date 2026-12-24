@@ -36,10 +36,19 @@
 
 ## Getting Started
 
-1. Clone the repository.
-2. Install the required dependencies.
-3. Configure the database settings.
-4. Run the application.
+Zupe has two halves: this website, and the [Zupe server](https://github.com/Monish24/expressserver-zupe). You need [Node.js](https://nodejs.org) 22 or newer.
+
+1. Start the server by following its README. It runs on port 3000.
+2. In this folder, run `npm install`, then `npm run dev`.
+3. Open http://127.0.0.1:8080.
+
+If the server runs somewhere else, set `ZUPE_SERVER` to its address before `npm run dev`.
+
+To run the tests, use `npx playwright install chromium` once, then `npm test`. They use made-up songs, so they need no server, keys or database.
+
+### What is not built yet
+
+Chat, friends, comments, lyrics, your own playlists and the monthly playlist are plans from the feature list above. The profile page and the monthly playlist card still show placeholders.
 
 ## Contribution
 
