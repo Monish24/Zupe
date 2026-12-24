@@ -2,21 +2,21 @@
     <div class="wrapp">
         <div class="content-container">
             <div class="search-box-art">
-                <input class="searchinput" v-model="searchQuery" v-on:input="searchart" type="text" placeholder="Search for artists...">
+                <input class="searchinput" v-model="searchQuery" v-on:input="searchSoon" type="text" placeholder="Search for artists...">
                 <button @click="searchart" class="searchbtn"></button>
                 <img class="sboximg" src="@/assets/img/search.png" alt="">
             </div>
             <div class="slct-art-container">
                 <div class="slct-3-art-text">
                     Drag and drop 3 of your favorite artists
+                    <div v-if="error" class="zupe-message" role="alert">{{ error }}</div>
                 </div>
                 
                 
                     <draggable class="selected-cards-container" :list="resultsArtists2" group="artist">
-                        <div class="sart-card" v-for="res in resultsArtists2" :key="res.key">
+                        <div class="sart-card" v-for="res in resultsArtists2" :key="res.id">
                         <div class="sart-img">
-                            <img v-if="res.images[0] && res.images[0].url" :src="res.images[0].url" width="150px" height="150px" alt="">
-                            <img v-else src="@/assets/img/placeholder.png" width="150px" height="150px" alt="">
+                            <img :src="cover(res)" width="150px" height="150px" alt="">
                         </div>   
                        <div class="sart-text">
                            {{ res.name }}
@@ -28,10 +28,9 @@
                 
                 
                     <draggable :move="checkdrag" class="slct-art-card-container" :list="resultsArtists" group="artist">
-                    <div class="sart-card" v-for="res in resultsArtists" :key="res.key" draggable="false">
+                    <div class="sart-card" v-for="res in resultsArtists" :key="res.id" draggable="false">
                         <div class="sart-img">
-                            <img v-if="res.images[0] && res.images[0].url" :src="res.images[0].url" width="150px" height="150px" alt=""  draggable="false">
-                            <img v-else src="@/assets/img/placeholder.png" width="150px" height="150px" alt="">
+                            <img :src="cover(res)" width="150px" height="150px" alt="" draggable="false">
                         </div>   
                        <div class="sart-text">
                            {{ res.name }}
@@ -40,75 +39,59 @@
                     </draggable>
                 
             </div>
-            <router-link style="text-decoration: none; color: inherit;" to='/albumsselect'>
-            <button @click="next" class="next-btn">Next</button>
-            </router-link>
-            <div class="nbtn-shadow"></div>
+            <button v-if="resultsArtists2.length > 2" @click="next" class="next-btn">Next</button>
+            <div v-if="resultsArtists2.length > 2" class="nbtn-shadow"></div>
         </div>
     </div>
 </template>
 
 <script lang="ts">
-import Vue from "vue"
+import { Component, Vue } from "vue-property-decorator";
 import draggable from 'vuedraggable'
-import { Component } from "vue-property-decorator";
+import { vxm } from "@/store";
+import { api } from "@/api";
+import { cover, message } from "@/helpers";
+import type { Artist } from "@/types";
 
 @Component({
     components: { draggable }
 })
-
 export default class artistsselect extends Vue{
+    private resultsArtists: Artist[] = []
+    private resultsArtists2: Artist[] = []
+    private searchQuery = ""
+    private error = ""
+    private searchCount = 0
+    private timer = 0
+    private cover = cover
+
     private checkdrag(){
         return this.resultsArtists2.length < 3
     }
-
     private next(){
-        console.log(this.resultsArtists2)
-       this.$nextTick(() => {
-            try {
-            fetch('http://localhost:3000/api/artists', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                favartist1: this.resultsArtists2[0].id,
-                favartist2: this.resultsArtists2[1].id,
-                favartist3: this.resultsArtists2[2].id
-            })
-        })
-        } catch (e) {
-        console.log(e)
-        }
-        })
+        vxm.playerStore.favartists = this.resultsArtists2.map((artist) => artist.id)
+        this.$router.push('/albumsselect')
     }
-    private resultsArtists=[]
-    private resultsArtists2:any=[]
-    private searchQuery=""
-    private selectedartists=[]
-    private selectedgenreREAL=[]
+    // Wait for a pause in the typing before searching
+    private searchSoon(){
+        clearTimeout(this.timer)
+        this.timer = window.setTimeout(this.searchart, 350)
+    }
     private async searchart(){
-        if(this.searchQuery){
-        await fetch('http://localhost:3000/api/sendquery', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                searchQuery: this.searchQuery
-            })
-        })
+        const count = ++this.searchCount
+        if (!this.searchQuery.trim()) return
+        this.error = ""
         try {
-            const tmp = await fetch('http://localhost:3000/api/searchArtists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resultsArtists = await tmp.json()
-            console.log(this.resultsArtists)
-
+            const found = await api.searchArtists(this.searchQuery)
+            // Ignore the answer if a newer search has started
+            if (count !== this.searchCount) return
+            const picked = this.resultsArtists2.map((artist) => artist.id)
+            this.resultsArtists = found.filter((artist) => !picked.includes(artist.id))
         } catch (e) {
-            console.log(e)
+            this.error = message(e)
         }
-    }}
+    }
 }
-
 </script>
 
 <style scoped>

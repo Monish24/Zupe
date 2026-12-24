@@ -1,15 +1,16 @@
 <template>
-    <div class="bg">
-      <div class="bgblur" v-bind:style="{ backgroundImage: 'url(' + resAlbumsdetails.images[0].url + ')' }">
+    <div v-if="!resAlbumsdetails" class="bg zupe-message" role="status">{{ error }}</div>
+    <div v-else class="bg">
+      <div class="bgblur" v-bind:style="background(resAlbumsdetails)">
       </div>
       <div class="upper-container">
         <div class="outer-info-container"> 
           <div class="inner-img-container">
-            <img :src="resAlbumsdetails.images[0].url" height="240px" width="240px" alt="">
+            <img :src="cover(resAlbumsdetails)" height="240px" width="240px" alt="">
           </div>
           <div class="inner-info-container">
-            <div @click="displayartistPls(resAlbumsdetails.artists[0].id)" class="title-txt-inner">
-              {{ resAlbumsdetails.name }} -  <div>{{ resAlbumsdetails.artists[0].name }}</div>
+            <div @click="displayartistPls(resAlbumsdetails.artists[0] && resAlbumsdetails.artists[0].id)" class="title-txt-inner">
+              {{ resAlbumsdetails.name }} -  <div>{{ resAlbumsdetails.artists[0] && resAlbumsdetails.artists[0].name }}</div>
             </div>
             <div class="genre-releasedate"> 
              {{capitalizeFirstLetter(resAlbumsdetails.album_type)}} · {{ format(resAlbumsdetails.release_date) }}
@@ -19,14 +20,13 @@
             </div>
             <div class="sub-txt-inner">
               <span>We dont know much about this album, but we're sure it's great :)</span>
- 
-              <player username='matt' />  
+
             </div>
           </div>  
         </div>
         <div class="buttons-upper">
-          <button class="playbutton"><img src="@/assets/img/playtriangle.png" height="60px" width="60px" alt=""></button>
-          <button class="playbutton"><img src="@/assets/img/shuffle.png" height="48px" width="48px" alt=""></button>
+          <button class="playbutton" @click="playFrom(0)"><img src="@/assets/img/playtriangle.png" height="60px" width="60px" alt="Play"></button>
+          <button class="playbutton" @click="shuffle"><img src="@/assets/img/shuffle.png" height="48px" width="48px" alt="Shuffle"></button>
           <div class="albums-options">
             •••
           </div>
@@ -34,19 +34,19 @@
       </div>
       <div class="bottom-container">
         <div class="inner-bottom">
-          <div class="trackcard" v-for="(res,index) in resAlbumsdetails.tracks.items" :key="res.key">
+          <div class="trackcard" v-for="(res,index) in songs" :key="res.id">
             <!-- <div class="wrapper"> -->
               <div class="indexno">  
                 <span>{{index+1}}</span>
               </div>
-              <div class="trackname-container" @click="sendsonginfo(index,res.id)">
+              <div class="trackname-container" @click="playFrom(index)">
                 {{ res.name }}
               </div>
               <div class="track-duration">
               {{ getTime(res.duration_ms) }}
               </div>
-              <div class="track-options" @click="addToLibrary(res.id,res.artists[0].id,resAlbumsdetails.id)">
-                •••
+              <div class="track-options" title="Add to library" @click="addToLibrary(res)">
+                {{ saved.includes(res.id) ? '✓' : '•••' }}
               </div>
             <!-- </div> -->
           </div>
@@ -56,162 +56,71 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, Watch } from "vue-property-decorator";
 import { vxm } from "@/store";
-import Vue from "vue"
+import { api } from "@/api";
+import { background, capitalizeFirstLetter, cover, formatDate, getTime, message } from "@/helpers";
+import type { Album, Track } from "@/types";
 
-
-import { Component } from "vue-property-decorator";
-
-@Component({
-  layout: "contentarea"
-})
-
+@Component
 export default class albumdisplay extends Vue{
-  private getTime(n: number) {
-  const tmp = new Date(n).toISOString().substr(11, 8)
+    private resAlbumsdetails: Album | null = null
+    private saved: string[] = []
+    private error = ""
+    private capitalizeFirstLetter = capitalizeFirstLetter
+    private background = background
+    private cover = cover
+    private format = formatDate
+    private getTime = getTime
 
-  if (tmp[0] == '0' && tmp[1] == '0') {
-    return tmp.substr(3)
-  }
-
-  return tmp
-}
-
-  capitalizeFirstLetter(s:string) {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
-  private resAlbumsdetails:any=[]
-  private albumid=""
-  private song:any=[]
-  private queuenextsongs:any=[]
-  async mounted(){
-    this.albumid = this.$route.params.albumid
-    await fetch('http://localhost:3000/api/sendalbumid', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                albumid: this.albumid
-            })
-        })
+    // Runs again when you go straight from one album to another
+    @Watch('$route.params.albumid', { immediate: true })
+    private async load(id: string){
+        this.resAlbumsdetails = null
+        this.error = ""
+        if (!id) return
         try {
-            const tmp = await fetch('http://localhost:3000/api/getalbuminfo', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resAlbumsdetails = await tmp.json()
-            console.log(this.resAlbumsdetails)
-
+            const album = await api.album(id)
+            if (id === this.$route.params.albumid) this.resAlbumsdetails = album
         } catch (e) {
-            console.log(e)
+            this.error = message(e)
         }
-  }
-  private async displayartistPls(id3:string){
-        console.log(id3)
-        this.$router.push({ path: `/artistdisplay/${id3}` })
     }
-    private async sendsonginfo(index:number,songid:string){
-      this.queuenextsongs=[]
-      for (let i = index; i < this.resAlbumsdetails.tracks.items.length; i++){
-        this.song = this.resAlbumsdetails.tracks.items[i]
-        console.log(this.song)
-        console.log(this.song.name)
-        console.log(this.song.artists[0].name)
-        if (i === index){
-          const tmp = await fetch('http://localhost:3000/api/playalbumsong', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              songname: this.song.name,
-              songartist: this.song.artists[0].name,
-              songid: this.song.id
-            })
-        })
-        const vid = await tmp.json()
-        console.log(vid)
-        vxm.playerStore.videoID = vid
-
-          try {
-            const tmp = await fetch('http://localhost:3000/api/getsongid', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            const ressonginfo = await tmp.json()
-            console.log(ressonginfo)
-            vxm.playerStore.songINFO=ressonginfo
-
+    private get songs(): Track[] {
+        return this.resAlbumsdetails?.tracks?.items || []
+    }
+    private displayartistPls(id?: string){
+        if (id) this.$router.push({ path: `/artistdisplay/${encodeURIComponent(id)}` })
+    }
+    private playFrom(index: number){
+        vxm.playerStore.playList({ songs: this.songs, index })
+    }
+    private shuffle(){
+        const songs = [...this.songs]
+        for (let i = songs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [songs[i], songs[j]] = [songs[j], songs[i]]
+        }
+        vxm.playerStore.playList({ songs, index: 0 })
+    }
+    private async addToLibrary(song: Track){
+        try {
+            await api.addToLibrary(song.id)
+            this.saved.push(song.id)
         } catch (e) {
-            console.log(e)
+            vxm.playerStore.error = message(e)
         }
-        }
-        else{
-          this.queuenextsongs.push({'songname': this.song.name, 'songartist': this.song.artists[0].name, 'songimgurl': this.resAlbumsdetails.images[0].url, 'songid': this.song.id})         
-        }
-      }
-      vxm.playerStore.queuenext=this.queuenextsongs
-      console.log(this.queuenextsongs)
-      // const tmp = await fetch('http://localhost:3000/api/playalbumsong', {
-      //       method: 'POST',
-      //       headers: { "Content-Type": "application/json" },
-      //       body: JSON.stringify({
-      //           songnameart: songnameart,
-      //           songid: songid,
-      //           albumID: albumID,
-      //           tracknum: tracknum
-      //       })
-      //   })
-      //   const vid = await tmp.json()
-      //   console.log(vid)
-      //   vxm.playerStore.videoID = vid
-        
-        // try {
-        //     const tmp = await fetch('http://localhost:3000/api/getsongid', {
-        //         method: 'GET',
-        //         headers: { "Content-Type": "application/json" },
-        //     })
-
-        //     const ressonginfo = await tmp.json()
-        //     console.log(ressonginfo)
-        //     vxm.playerStore.songINFO=ressonginfo
-
-        // } catch (e) {
-        //     console.log(e)
-        // }
-  }
-  private async addToLibrary(songid:string,artistid:string,albumid:string){
-    console.log(songid,artistid,albumid)
-    const tmp = await fetch('http://localhost:3000/lib/getSong', {
-          method: 'POST',
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-              song_id: songid,
-              artist_id: artistid,
-              album_id: albumid,
-          })
-      })
-  }
-  private format(inputDate:string) {
-    var date = new Date(inputDate);
-    if (!isNaN(date.getTime())) {
-        // Months use 0 index.
-        return date.getDate() + 1 + '/' + date.getMonth() + '/' + date.getFullYear();
     }
 }
-}
-
 </script>
 
-<style>
+<style scoped>
 @font-face {
   font-family: "spoof";
   src: url("../../assets/Spoof-Regular.ttf");
   font-weight: 200;
 }
 
-body{
-  font-family: "spoof";
-}
 
 .bg{ 
   overflow: hidden;
@@ -223,7 +132,6 @@ body{
 }
 
 .bgblur{
-  background-image: url(https://i.scdn.co/image/ab67616d00001e02415b79227c6cee25f42fbf41);
   background-size: 100vw 100vw;
   /* background-repeat: no-repeat;
   animation: marquee 30s infinite linear ; */

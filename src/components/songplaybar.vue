@@ -1,15 +1,17 @@
 <template>
 <div>
+    <!-- YouTube requires its player to be visible, at least 200 by 200 pixels, with nothing on top of it -->
+    <div class="videobox" :class="{ showvideo: video }"><div id="player"></div></div>
     <div class="playerBox">
-      <div id="player"></div>
-      <div class="current-song-img" @click="openthisalbum(ressonginfo.album.id)">
-        <img v-if="ressonginfo" :src="ressonginfo.album.images[0].url" height="90px" width="90px" alt="">
+      <div class="current-song-img" @click="openthisalbum">
+        <img v-if="ressonginfo" :src="cover(ressonginfo.album)" height="90px" width="90px" alt="">
       </div>
       <div class="csong-text-box">
-        <div class="csong-text"> <span v-if="ressonginfo">{{ressonginfo.name}}</span><span v-if="!ressonginfo"></span> <br> <span class="csong-subtext"><span v-if="ressonginfo" @click="openthisart(ressonginfo.artists[0].id)">{{ressonginfo.artists[0].name}}</span></span></div>
+        <div class="csong-text"> <span v-if="ressonginfo">{{ressonginfo.name}}</span><span v-if="!ressonginfo"></span> <br> <span class="csong-subtext"><span v-if="ressonginfo" @click="openthisart">{{ ressonginfo.artists[0] && ressonginfo.artists[0].name }}</span></span></div>
       </div>
+      <div v-if="error" class="zupe-message playererror" role="alert">{{ error }}</div>
       <div class="cpt">
-         <span v-if="currentpt != 0">{{ getTime(time) }}</span> 
+         <span v-if="currentpt != 0">{{ clock(time) }}</span> 
         </div>
       <div class="prog-bar-box">
         
@@ -18,30 +20,30 @@
         </div>
         
         <div class="prevskip">
-        <img class="prevskipimg" src="@/assets/img/prevskip.png" height="40px" width="40px" @click="openqueue" alt="">
+        <img class="prevskipimg" src="@/assets/img/prevskip.png" height="40px" width="40px" @click="prevsongplay" alt="Previous song">
         </div>
         <div class="playbuttonfilled">
-          <img @click="playsong" v-if="!songplaying" src="@/assets/img/playbtnfilled.png" height="48px" width="48px" alt="">
-          <img @click="pausesong" v-if="songplaying" src="@/assets/img/pausebtn.png" height="48px" width="48px" alt="">
+          <img @click="playsong" v-if="!songplaying" src="@/assets/img/playbtnfilled.png" height="48px" width="48px" alt="Play">
+          <img @click="pausesong" v-if="songplaying" src="@/assets/img/pausebtn.png" height="48px" width="48px" alt="Pause">
         </div>
         <div class="nextskip">
-        <img class="nextskipimg" src="@/assets/img/nextskip.png" height="40px" width="40px" alt="" @click="nextsongplay">
+        <img class="nextskipimg" src="@/assets/img/nextskip.png" height="40px" width="40px" alt="Next song" @click="nextsongplay">
       </div>
       </div>
       <div class="dur">
-          <span v-if="duration != 0">{{ getTime(duration) }}</span>
+          <span v-if="duration != 0">{{ clock(duration) }}</span>
       </div>
       
       <div class="other-options-box">
         <div class="qiconimg">
-        <img src="@/assets/img/queueicon.png" height="36px" width="36px" alt="" @click="openqueue">
+        <img src="@/assets/img/queueicon.png" height="36px" width="36px" alt="Queue" @click="openqueue">
         </div>
         <div class="lyrics-display-cont">
 
         </div>
         <div class="volumebtn">
           <img v-if="volumeinp == 0" class="volicon" src="@/assets/img/vol0.png" height="36px" width="36px" alt="">
-          <img v-if="volumeinp <= 69 && volumeinp > 40" class="volicon" src="@/assets/img/vol2550.png" height="36px" width="36px" alt="">
+          <img v-if="volumeinp < 70 && volumeinp > 40" class="volicon" src="@/assets/img/vol2550.png" height="36px" width="36px" alt="">
           <img v-if="volumeinp <= 40 && volumeinp > 0" class="volicon" src="@/assets/img/volumeicon.png" height="36px" width="36px" alt="">
           <img v-if="volumeinp >= 70" class="volicon" src="@/assets/img/vol75100.png" height="36px" width="36px" alt="">
           <div class="slidecontainer">
@@ -58,11 +60,11 @@
         <div class="queuebox" v-if="open">
           <div class="queuecard-container">
             <draggable v-model="resqueuenext">
-            <div class="queuecard" v-for="res in resqueuenext" :key="res.key">
-              <img class="queueimg" :src="res.songimgurl" height="50px" width="50px" alt="">
+            <div class="queuecard" v-for="res in resqueuenext" :key="res.id">
+              <img class="queueimg" :src="cover(res.album)" height="50px" width="50px" alt="">
               <div class="queuecard-text">
-                {{res.songname}}<br>
-                <span class="subt">{{res.songartist}}</span>
+                {{ res.name }}<br>
+                <span class="subt">{{ res.artists[0] && res.artists[0].name }}</span>
               </div>
             </div>
             </draggable>
@@ -73,161 +75,100 @@
 </template>
 
 <script lang="ts">
-import { vxm } from "@/store";
 import { Vue, Component, Watch } from "vue-property-decorator";
-import YTPlayer  from 'yt-player'
+import YTPlayer from 'yt-player'
 import draggable from 'vuedraggable'
-
+import { vxm } from "@/store";
+import { cover, getTime } from "@/helpers";
+import type { Track } from "@/types";
 
 @Component({
-  components: {draggable},
-  name: "Navbar",
+  components: { draggable },
 })
 export default class songplaybar extends Vue {
-  private player:YTPlayer | undefined
-  private ressonginfo=''
-  private time:number=0
-  private duration:number= 0
-  private ct:number=0
-  private currentpt:number = 0
-  private tdur:number=0
-  private volumeinp:number=50
-  private songplaying:boolean=false
-  private resqueuenext:any=""
-  private open=false
-   mounted(){
-    this.player = new YTPlayer('#player')
-    this.player.on('playing',()=>{
-      this.duration=this.player!.getDuration()
-    })
-    this.player.on('timeupdate', (seconds) => {
-      this.time=seconds
-      this.currentpt=((this.time ?? 1) / (this.duration ?? 1)) * 100 ; 
-      console.log(this.currentpt)
-    })
-    this.player.on('ended', async () => {
-      if (this.resqueuenext){
-        const tmp = await fetch('http://localhost:3000/api/playalbumsong', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              songname: this.resqueuenext[0].songname,
-              songartist: this.resqueuenext[0].songartist,
-              songid: this.resqueuenext[0].songid
-            })
-        })
-        const vid = await tmp.json()
-        console.log(vid)
-        vxm.playerStore.videoID = vid
+  private time = 0
+  private duration = 0
+  private volumeinp = 50
+  private songplaying = false
+  private open = false
+  private cover = cover
 
-          try {
-            const tmp = await fetch('http://localhost:3000/api/getsongid', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
+  // Not reactive on purpose: Vue should not look inside the YouTube player
+  private player!: YTPlayer
 
-            const ressonginfo = await tmp.json()
-            console.log(ressonginfo)
-            vxm.playerStore.songINFO=ressonginfo
-            this.ressonginfo=ressonginfo
+  private get ressonginfo(): Track | null { return vxm.playerStore.songINFO }
+  private get error(){ return vxm.playerStore.error }
+  private get video(){ return vxm.playerStore.video }
+  private get currentpt(){ return this.duration ? (this.time / this.duration) * 100 : 0 }
+  private get resqueuenext(): Track[] { return vxm.playerStore.queuenext }
+  private set resqueuenext(songs: Track[]) { vxm.playerStore.queuenext = songs }
 
-        } catch (e) {
-            console.log(e)
-        }
-        this.$delete(this.resqueuenext, 0)
-      }
-    })
-    vxm.playerStore.$watch('videoID', value => {
-      this.player?.load(value,true)
-      this.songplaying=true
-    })
-    vxm.playerStore.$watch('songINFO',value => {
-      this.ressonginfo = value
-      console.log(this.ressonginfo)
-    })
-    vxm.playerStore.$watch('queuenext',value => {
-      this.resqueuenext = value
-      console.log(this.resqueuenext)
-    })
+  mounted(){
+    this.player = new YTPlayer('#player', { width: 356, height: 200, related: false })
     this.player.setVolume(this.volumeinp)
-}
-
-  private openthisalbum(id:string){
-    this.$router.push({ path: `/albumdisplay/${id}` })
+    this.player.on('playing', () => {
+      this.songplaying = true
+      this.duration = this.player.getDuration()
+    })
+    this.player.on('paused', () => { this.songplaying = false })
+    this.player.on('timeupdate', (seconds: number) => { this.time = seconds })
+    this.player.on('ended', () => {
+      this.songplaying = false
+      this.nextsongplay()
+    })
+    this.player.on('unplayable', () => {
+      vxm.playerStore.error = "YouTube won't play this video here. Try another song."
+      this.songplaying = false
+    })
+    this.player.on('error', () => {
+      vxm.playerStore.error = "Can't reach YouTube"
+      this.songplaying = false
+    })
+  }
+  beforeDestroy(){
+    this.player.destroy()
   }
 
-  private openthisart(id:string){
-    this.$router.push({ path: `/artistdisplay/${id}` })
+  @Watch('video')
+  private async loadvideo(){
+    this.time = 0
+    this.duration = 0
+    if (!this.video) return this.player.stop()
+    // YouTube only allows a video to start by itself once it can be seen
+    await this.$nextTick()
+    this.player.load(this.video.id, true)
   }
 
-  private getTime(n: number) {
-  const tmp = new Date(n * 1000).toISOString().substr(11, 8)
-
-  if (tmp[0] == '0' && tmp[1] == '0') {
-    return tmp.substr(3)
+  private openthisalbum(){
+    if (this.ressonginfo) this.$router.push({ path: `/albumdisplay/${encodeURIComponent(this.ressonginfo.album.id)}` })
   }
-  return tmp
-}
-
-private openqueue(){
-  console.log(this.open)
-  if(this.open===false){
-  this.open=true
+  private openthisart(){
+    const artist = this.ressonginfo?.artists[0]
+    if (artist) this.$router.push({ path: `/artistdisplay/${encodeURIComponent(artist.id)}` })
   }
-  else{
-    this.open=false
+  private clock(seconds: number){
+    return getTime(seconds * 1000)
   }
-}
+  private openqueue(){
+    this.open = !this.open
+  }
+  private nextsongplay(){
+    vxm.playerStore.nextSong()
+  }
+  private prevsongplay(){
+    vxm.playerStore.previousSong()
+  }
 
-private async nextsongplay(){
-  if (this.resqueuenext){
-        const tmp = await fetch('http://localhost:3000/api/playalbumsong', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              songname: this.resqueuenext[0].songname,
-              songartist: this.resqueuenext[0].songartist,
-              songid: this.resqueuenext[0].songid
-            })
-        })
-        const vid = await tmp.json()
-        console.log(vid)
-        vxm.playerStore.videoID = vid
-
-          try {
-            const tmp = await fetch('http://localhost:3000/api/getsongid', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            const ressonginfo = await tmp.json()
-            console.log(ressonginfo)
-            vxm.playerStore.songINFO=ressonginfo
-            this.ressonginfo=ressonginfo
-
-        } catch (e) {
-            console.log(e)
-        }
-        console.log(this.resqueuenext)
-        this.$delete(this.resqueuenext, 0)
-      }
-}
-
-@Watch('volumeinp')
-private volset(){
-  this.player!.setVolume(this.volumeinp)
-}
-
-private playsong(){
-  this.player!.play()
-  this.songplaying = true
-}
-
-private pausesong(){
-  this.player!.pause()
-  this.songplaying = false
-}
-
+  @Watch('volumeinp')
+  private volset(){
+    this.player.setVolume(Number(this.volumeinp))
+  }
+  private playsong(){
+    if (this.video) this.player.play()
+  }
+  private pausesong(){
+    this.player.pause()
+  }
 }
 </script>
   
@@ -249,8 +190,30 @@ private pausesong(){
   z-index: 30;
 }
 
-#player{
-  width: 0px;
+.videobox{
+  display: none;
+  position: fixed;
+  left: 30px;
+  bottom: 90px;
+  width: 356px;
+  height: 200px;
+  z-index: 31;
+  background: black;
+}
+
+.videobox iframe{
+  border: none;
+}
+
+.videobox.showvideo{
+  display: block;
+}
+
+.playererror{
+  position: absolute;
+  left: 100px;
+  bottom: 4px;
+  font-size: 12px;
 }
 
 .current-song-img{

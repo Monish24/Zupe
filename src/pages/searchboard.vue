@@ -1,30 +1,31 @@
 <template>
     <div>
         <div class="searchbar">
-            <input v-model="searchQuery" v-on:input="search" class="searchinput" placeholder="Search Songs, Artists, Albums ...">
-            <button @click="search" class="searchbtn"><img class="inpboximg" src="@/assets/img/search.png" alt=""></button>
+            <input v-model="searchQuery" v-on:input="searchSoon" @keyup.enter="search" class="searchinput" placeholder="Search Songs, Artists, Albums ...">
+            <button @click="search" class="searchbtn"><img class="inpboximg" src="@/assets/img/search.png" alt="Search"></button>
+            <div v-if="error" class="zupe-message" role="alert">{{ error }}</div>
         </div>
         <div class="search-page-container"> 
             <img class="img-bg" src="@/assets/img/zupe_Back.png" width="1859px" height="830px"  alt="">
         <div class="partiton-left"></div>
         <div class="partition-right"></div>
         <div class="wrrap">
-        <div class="searched-content-container" v-if="results.length">
+        <div class="searched-content-container" v-if="anyResults">
             <div class="top-results-container">
                 <div class="searched-c-title">
                     Top Results
                 </div>
                 <div class="tr-container">
                     <!-- Loop this -->
-                    <div class="tr-card" v-for="(res, index) in results" :key="res.uri" @click="playthissong(res.name,res.artists[0].name,res.id)">
-                        <div class="tr-inner-card" v-if="index < 3">
-                           <img :src="res.album.images[1].url" height="138px" width="138px" alt="">
+                    <div class="tr-card" v-for="res in results.slice(0, 3)" :key="res.id" @click="playthissong(res)">
+                        <div class="tr-inner-card">
+                           <img :src="cover(res.album)" height="138px" width="138px" alt="">
                         </div>
                         <div class="tr-card-info">
                             <div class="result-name">
                                 {{ res.name }}
                                 <div class="tr-artist-album">
-                                    {{ res.artists[0].name }} • {{ res.album.name }}
+                                    {{ res.artists[0] && res.artists[0].name }} • {{ res.album.name }}
                                 </div>
                             </div> 
                         </div>
@@ -39,10 +40,9 @@
                     Artists
                 </div>
                 <div class="art-container">
-                    <div class="art-card" v-for="(res) in resultsArtists" :key="res.uri" @click="displayartistPls(res.id)">
+                    <div class="art-card" v-for="(res) in resultsArtists" :key="res.id" @click="displayartistPls(res.id)">
                         <div class="art-image-container">
-                            <img v-if="res.images[0] && res.images[0].url" :src="res.images[0].url" width="138px" height="138px" alt="">
-                            <img v-else src="@/assets/img/placeholder.png" width="138px" height="138px" alt="">
+                            <img :src="cover(res)" width="138px" height="138px" alt="">
                         </div>
                         <div class="name-artist">
                             {{ res.name }}
@@ -55,15 +55,15 @@
                     Songs
                 </div>
                 <div class="songs-grid">
-                    <div class="searched-song-card" v-for="(res, index) in results" :key="res.uri" v-if="index >= 3" @click="playthissong(res.name,res.artists[0].name,res.id)">
+                    <div class="searched-song-card" v-for="res in results.slice(3)" :key="res.id" @click="playthissong(res)">
                         <div class="sng-img-container">
-                            <img :src="res.album.images[0].url" height="40px" width="40px" alt="">
+                            <img :src="cover(res.album)" height="40px" width="40px" alt="">
                         </div>
                         <div class="songinf-sng">
                             <div class="name-sng">
                                 {{ res.name }}
                                 <div class="artist-sng">
-                                    {{ res.artists[0].name }} 
+                                    {{ res.artists[0] && res.artists[0].name }} 
                                 </div>
                             </div> 
                         </div>
@@ -75,14 +75,14 @@
                     Albums
                 </div>
                 <div class="albms-grid">
-                    <div class="albms-card" v-for="res in resultsAlbums" :key="res.uri" @click="displaythisPls(res.id)">
+                    <div class="albms-card" v-for="res in resultsAlbums" :key="res.id" @click="displaythisPls(res.id)">
                         <div class="albm-img">
-                            <img :src="res.images[0].url" height="250px" width="250px" alt="">
+                            <img :src="cover(res)" height="250px" width="250px" alt="">
                         </div>
                         <div class="albm-info">
                             {{ res.name }} - {{ res.album_type }}
                             <div class="albm-art-subtext">
-                                {{ res.artists[0].name }}
+                                {{ res.artists[0] && res.artists[0].name }}
                             </div>
                         </div>
                     </div>
@@ -93,9 +93,9 @@
                     Playlists
                 </div>
                 <div class="albms-grid">
-                    <div class="albms-card" v-for="res in resultsPlaylists" :key="res.uri" @click="displaylistPls(res.id)">
+                    <div class="albms-card" v-for="res in resultsPlaylists" :key="res.id" @click="displaylistPls(res.id)">
                         <div class="albm-img">
-                            <img :src="res.images[0].url" height="250px" width="250px" alt="">
+                            <img :src="cover(res)" height="250px" width="250px" alt="">
                         </div>
                         <div class="albm-info">
                             {{ res.name }}   
@@ -113,126 +113,65 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
+import { Component, Vue } from "vue-property-decorator";
 import { vxm } from "@/store";
-import { Component } from 'vue-property-decorator';
+import { api } from "@/api";
+import { cover, message } from "@/helpers";
+import type { Album, Artist, Playlist, Track } from "@/types";
 
-@Component({
-  layout: "contentarea"
-})
-
+@Component
 export default class searchboard extends Vue{
-    private searchQuery=""
-    private results=[]
-    private resultsArtists=[]
-    private resultsAlbums=[]
-    private resultsPlaylists=[]
-    
+    private searchQuery = ""
+    private results: Track[] = []
+    private resultsArtists: Artist[] = []
+    private resultsAlbums: Album[] = []
+    private resultsPlaylists: Playlist[] = []
+    private error = ""
+    private searchCount = 0
+    private timer = 0
+    private cover = cover
+
+    // Wait for a pause in the typing before searching
+    private searchSoon(){
+        clearTimeout(this.timer)
+        this.timer = window.setTimeout(this.search, 350)
+    }
     private async search(){
-        if(this.searchQuery){
-        await fetch('http://localhost:3000/api/sendquery', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                searchQuery: this.searchQuery
-            })
-        })
-        try {
-            const tmp = await fetch('http://localhost:3000/api/searchTrack', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.results = await tmp.json()
-            console.log(this.results)
-
-        } catch (e) {
-            console.log(e)
-        }
-
-        try {
-            const tmp = await fetch('http://localhost:3000/api/searchArtists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resultsArtists = await tmp.json()
-            console.log(this.resultsArtists)
-
-        } catch (e) {
-            console.log(e)
-        }
-        
-        try {
-            const tmp = await fetch('http://localhost:3000/api/searchAlbums', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resultsAlbums = await tmp.json()
-            console.log(this.resultsAlbums)
-
-        } catch (e) {
-            console.log(e)
-        }
-
-        try {
-            const tmp = await fetch('http://localhost:3000/api/searchPlaylists', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resultsPlaylists = await tmp.json()
-            console.log(this.resultsPlaylists)
-
-        } catch (e) {
-            console.log(e)
-        }}
-    } 
-    private async displaythisPls(id:string){
-        console.log(id)
-        this.$router.push({ path: `/albumdisplay/${id}` })
+        clearTimeout(this.timer)
+        const count = ++this.searchCount
+        const query = this.searchQuery.trim()
+        if (!query) return
+        this.error = ""
+        // Ignore the answers if a newer search has started
+        const show = <T>(answer: Promise<T[]>, set: (found: T[]) => void) =>
+            answer.then((found) => { if (count === this.searchCount) set(found) })
+                .catch((e) => { if (count === this.searchCount) this.error = message(e) })
+        await Promise.all([
+            show(api.searchTracks(query), (found) => { this.results = found }),
+            show(api.searchArtists(query), (found) => { this.resultsArtists = found }),
+            show(api.searchAlbums(query), (found) => { this.resultsAlbums = found }),
+            show(api.searchPlaylists(query), (found) => { this.resultsPlaylists = found }),
+        ])
     }
-    private async displaylistPls(id2:string){
-        console.log(id2)
-        this.$router.push({ path: `/playlistdisplay/${id2}` })
+    private get anyResults(){
+        return this.results.length || this.resultsArtists.length || this.resultsAlbums.length || this.resultsPlaylists.length
     }
-    private async displayartistPls(id3:string){
-        console.log(id3)
-        this.$router.push({ path: `/artistdisplay/${id3}` })
+    private displaythisPls(id: string){
+        this.$router.push({ path: `/albumdisplay/${encodeURIComponent(id)}` })
     }
-    private async playthissong(songname:string,songartist:string,songid:string){
-        const tmp = await fetch('http://localhost:3000/api/playalbumsong', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              songname: songname,
-              songartist: songartist,
-              songid: songid
-            })
-        })
-        const vid = await tmp.json()
-        console.log(vid)
-        vxm.playerStore.videoID = vid
-
-          try {
-            const tmp = await fetch('http://localhost:3000/api/getsongid', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            const ressonginfo = await tmp.json()
-            console.log(ressonginfo)
-            vxm.playerStore.songINFO=ressonginfo
-
-        } catch (e) {
-            console.log(e)
-        }
+    private displaylistPls(id: string){
+        this.$router.push({ path: `/playlistdisplay/${encodeURIComponent(id)}` })
+    }
+    private displayartistPls(id: string){
+        this.$router.push({ path: `/artistdisplay/${encodeURIComponent(id)}` })
+    }
+    private playthissong(song: Track){
+        vxm.playerStore.playList({ songs: [song], index: 0 })
     }
 }
 </script>
 
-<style>
+<style scoped>
 
 @font-face {
   font-family: "spoof";
@@ -240,13 +179,9 @@ export default class searchboard extends Vue{
   font-weight: 200;
 }
 
-body{
-    font-family: "spoof";
-    color: white;
-    background: #2e2a3a;
-}
 
 .search-page-container{
+    color: white;
     overflow-y: scroll;
     width: 1859px;
     height: 830px;

@@ -1,6 +1,7 @@
 <template>
-    <div class="background-container">
-        <div class="art-img-albums" v-bind:style="{ backgroundImage: 'url(' + resartistsdetails.images[0].url + ')' }">
+    <div v-if="!resartistsdetails" class="background-container zupe-message" role="status">{{ error }}</div>
+    <div v-else class="background-container">
+        <div class="art-img-albums" v-bind:style="background(resartistsdetails)">
             <div class="artist-name-shadow">
                 {{resartistsdetails.name}}
             </div>
@@ -10,10 +11,10 @@
                         Albums & Singles
                     </div>
                     <div class="cards-container">
-                    <div class="outer-cont" v-for="res in resartistalbums" :key="res.key" @click="displaythisPls(res.id)">
+                    <div class="outer-cont" v-for="res in resartistalbums" :key="res.id" @click="displaythisPls(res.id)">
                     <div class="artistalbum-card" >
                         <div class="artistalbumimg">
-                            <img :src="res.images[0].url" height="178px" width="178px" alt="">
+                            <img :src="cover(res)" height="178px" width="178px" alt="">
                         </div>
                         <div class="artistalbumname">
                             {{ res.name }}
@@ -29,7 +30,7 @@
                 Top Songs
             </div>
             <div class="art-tracks-card-cont">
-                <div class="tracks-artist-card" v-for="(res,index) in resartisttoptracks.tracks" :key="res.key" @click="playthissong(res.name,res.artists[0].name,res.id)">
+                <div class="tracks-artist-card" v-for="(res,index) in resartisttoptracks" :key="res.id" @click="playFrom(index)">
                     <div class="indexno0">  
                 <span>{{ index+1 }}</span>
               </div>
@@ -50,9 +51,9 @@
                 Similar Artists
             </div>
             <div class="sim-art-card-cont">
-                <div class="sim-art-card" v-for="res in resartistrelatedart.artists" :key="res.key" @click="displayartistPls(res.id)">
+                <div class="sim-art-card" v-for="res in resartistrelatedart" :key="res.id" @click="displayartistPls(res.id)">
                     <div class="sim-art-img-cont">
-                        <img class="img" :src="res.images[0].url" height="360px" width="360px" alt="">
+                        <img class="img" :src="cover(res)" height="360px" width="360px" alt="">
                     </div>
                     <div class="sim-art-name">
                         {{ res.name }}
@@ -64,141 +65,59 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue"
+import { Component, Vue, Watch } from "vue-property-decorator";
 import { vxm } from "@/store";
-import { Component, Watch } from "vue-property-decorator";
-import { Route } from "vue-router";
+import { api } from "@/api";
+import { background, cover, getTime, message } from "@/helpers";
+import type { Album, Artist, Track } from "@/types";
 
-@Component({
-  layout: 'contentarea'
-})
-
+@Component
 export default class artistdisplay extends Vue{
-    beforeRouteUpdate(to: Route, from: Route, next: Next<artistdisplay>){
-        const id = to.params.artistdisplay
-        this.hello(id)
-        next()
+    private resartistsdetails: Artist | null = null
+    private resartistalbums: Album[] = []
+    private resartisttoptracks: Track[] = []
+    private resartistrelatedart: Artist[] = []
+    private error = ""
+    private background = background
+    private cover = cover
+    private getTime = getTime
+
+    // Runs again when you go straight from one artist to another
+    @Watch('$route.params.artistdisplay', { immediate: true })
+    private async load(id: string){
+        this.resartistsdetails = null
+        this.resartistalbums = []
+        this.resartisttoptracks = []
+        this.resartistrelatedart = []
+        this.error = ""
+        if (!id) return
+        const current = () => id === this.$route.params.artistdisplay
+        try {
+            const artist = await api.artist(id)
+            if (!current()) return
+            this.resartistsdetails = artist
+        } catch (e) {
+            this.error = message(e)
+            return
+        }
+        // One part failing should not empty the others
+        api.artistAlbums(id).then((albums) => { if (current()) this.resartistalbums = albums }).catch(console.error)
+        api.artistTopTracks(id).then((songs) => { if (current()) this.resartisttoptracks = songs }).catch(console.error)
+        api.relatedArtists(id).then((artists) => { if (current()) this.resartistrelatedart = artists }).catch(console.error)
     }
-    private artistid=""
-    private resartistsdetails=[]
-    private resartistalbums=[]
-    private resartisttoptracks=[]
-    private resartistrelatedart=[]
-    private getTime(n: number) {
-  const tmp = new Date(n).toISOString().substr(11, 8)
-
-  if (tmp[0] == '0' && tmp[1] == '0') {
-    return tmp.substr(3)
-  }
-
-  return tmp
-}
-async mounted(){
-    this.hello()
-  }
-  private async hello(artistid?:string){
-      this.artistid = artistid?? this.$route.params.artistdisplay
-    console.log(this.$route.params)
-    await fetch('http://localhost:3000/api/sendartistid', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                artistid: this.artistid
-            })
-        })
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getartistinfo', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resartistsdetails = await tmp.json()
-            console.log(this.resartistsdetails)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getartistalbums', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resartistalbums = await tmp.json()
-            console.log(this.resartistalbums)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getartisttoptracks', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resartisttoptracks = await tmp.json()
-            console.log(this.resartisttoptracks)
-
-        } catch (e) {
-            console.log(e)
-        }
-        try {
-            const tmp = await fetch('http://localhost:3000/api/getartistrelatedart', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resartistrelatedart = await tmp.json()
-            console.log(this.resartistrelatedart)
-
-        } catch (e) {
-            console.log(e)
-        }
-  }
-  private async displaythisPls(id:string){
-        console.log(id)
-        this.$router.push({ path: `/albumdisplay/${id}` })
+    private displaythisPls(id: string){
+        this.$router.push({ path: `/albumdisplay/${encodeURIComponent(id)}` })
     }
-    private async displayartistPls(id3:string){
-        console.log(id3)
-        this.$router.push({ path: `/artistdisplay/${id3}` })
-        // location.assign(`/artistdisplay/${id3}`);
+    private displayartistPls(id: string){
+        this.$router.push({ path: `/artistdisplay/${encodeURIComponent(id)}` })
     }
-    private async playthissong(songname:string,songartist:string,songid:string){
-        const tmp = await fetch('http://localhost:3000/api/playalbumsong', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              songname: songname,
-              songartist: songartist,
-              songid: songid
-            })
-        })
-        const vid = await tmp.json()
-        console.log(vid)
-        vxm.playerStore.videoID = vid
-
-          try {
-            const tmp = await fetch('http://localhost:3000/api/getsongid', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            const ressonginfo = await tmp.json()
-            console.log(ressonginfo)
-            vxm.playerStore.songINFO=ressonginfo
-
-        } catch (e) {
-            console.log(e)
-        }
+    private playFrom(index: number){
+        vxm.playerStore.playList({ songs: this.resartisttoptracks, index })
     }
 }
-
-
-
 </script>
 
-<style>
+<style scoped>
 @font-face {
   font-family: "spoof";
   src: url("../../assets/Spoof-Regular.ttf");
@@ -223,7 +142,6 @@ async mounted(){
     overflow-x:hidden !important;
     width: 879px;
     height: 879px;
-    background-image: url("https://i.scdn.co/image/ab6761610000e5ebd693efe23dcda7b9595e77ec");
     background-size: 879px 879px;
     background-repeat: no-repeat;
     padding-top: 464px;

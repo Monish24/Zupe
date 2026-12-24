@@ -20,17 +20,17 @@
           <router-link to='/signup'>Sign Up</router-link>
           </div>
         <div class="imageheaderzupe">
-          <img src="..\assets\introzupe.png"/>
+          <img src="../assets/introzupe.png"/>
         </div>
         <div class="tagline">
-          <img src="..\assets\introtextr.png">
+          <img src="../assets/introtextr.png">
         </div>
         <div class="sub-tagline">
           Play from millions of songs, curated playlists while interacting with other users and make yourown personalised profile to be displayed to everyone else
         </div>
         <div class="start-using">
           <div class="arrowwavy">
-          <img src="..\assets\fullrightarrow.png" width="300" height="300"/>
+          <img src="../assets/fullrightarrow.png" width="300" height="300"/>
           </div>
           <div class="text2">
           Start using Zupe
@@ -39,7 +39,7 @@
         <div class="substart-using">
         </div>
         <div class="user-inter">
-          <img src="..\assets\userinter.jpg" />
+          <img src="../assets/userinter.jpg" />
         </div>
         <div class="text3">
           "Our lives are shaped by our interactions with others. Whether we have a long conversation with a friend or simply place an order at a restaurant, every interaction makes a difference.”<br> - Donald O. Clifton
@@ -50,10 +50,10 @@
         <div class="messaging-container">
         </div>
         <div class="msgin-img">
-          <img src="..\assets\guide-image.7b9952b.png" />
+          <img src="../assets/guide-image.7b9952b.png" />
         </div>
         <div class="img-txt-msg">
-          <img src="..\assets\msg-text.jpg" alt="">
+          <img src="../assets/msg-text.jpg" alt="">
         </div>
         <div class="subtext-msgin">
         Message other users in a private chat, comment on songs, discover new people through your activities on the site and keep updating your own profile to keep it fresh
@@ -64,7 +64,7 @@
         <div class="goals-container">  
         </div>
         <div class="goals-img">
-          <img src="..\assets\goalsimg.png" />
+          <img src="../assets/goalsimg.png" />
         </div>
         <div class="text-goals">
           Our Goals are Beyond <br> your Understanding...
@@ -118,13 +118,13 @@
         <div class="custom-playlists-shadow">
         </div>
         <div class="img-keeptrack">
-          <img src="..\assets\chart.64d6751.png" />
+          <img src="../assets/chart.64d6751.png" />
         </div>
         <div class="img-top3">
-          <img src="..\assets\chart2.43417b8.png" />
+          <img src="../assets/chart2.43417b8.png" />
         </div>
         <div class="img-customplaylists">
-          <img src="..\assets\puzzle.eaafbc5.png" />
+          <img src="../assets/puzzle.eaafbc5.png" />
         </div>
         <div class="txt-keeptrack">
           Keep Track
@@ -147,7 +147,7 @@
         <div class="enteremail-box">
         </div>
         <div class="img-entermail-box">
-          <img src="..\assets\new_cta.c414983.png" />
+          <img src="../assets/new_cta.c414983.png" />
         </div>
         <div class="txt-entermail-box">
           Want updates via E-mail? <br> Enter you E-mail ID below.
@@ -175,10 +175,6 @@
         <div class="copyright">
           2021 ©
         </div>
-        <div class="code">
-          <button @click="spotifylogin"> Spotify Login </button> 
-          <!-- <button @click="searchTrack"> Search track </button>  -->
-        </div>
         </div>
       </div>
     </div> 
@@ -187,25 +183,10 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-import { Component } from "vue-property-decorator";
+import { Component, Vue } from "vue-property-decorator";
 
-
-var AUTH_URL = "https://accounts.spotify.com/authorize?client_id=a1602b112de54d6ca8f0cdc51a1f831f&response_type=code&redirect_uri=http://localhost:8080/callback&scope=streaming%20user-read-email%20user-read-private%20user-library-read%20user-library-modify%20user-read-playback-state%20user-modify-playback-state"
-
-@Component({
-  
-})
-
-export default class Home extends Vue{
-
-  private spotifylogin(){
-    window.location.assign(AUTH_URL);
-  }
-}
-
-
-
+@Component
+export default class Home extends Vue {}
 </script>
 
 <style scoped>

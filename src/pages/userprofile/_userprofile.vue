@@ -6,11 +6,10 @@
                 <img src="@/assets/img/placeholder.png" height="250px" width="250px" alt="PP">
             </div>
             <div class="userinfo-profile">
-                <span class="name-profile">Monish Shah<br></span>
-                <span class="noof-playlists">11 Playlists<br></span>
-                <span class="descr-profile">We Don't know much about Monish Shah yet <br>but we're sure they're awesome!</span>
+                <span class="name-profile">{{ fullname }}<br></span>
+                <span class="descr-profile">We Don't know much about {{ fullname }} yet <br>but we're sure they're awesome!</span>
             </div>
-            <button class="edt-button">Edit Profile</button>
+            <button class="edt-button" @click="logout">Log out</button>
         </div>
         <div class="user-lower-container">
             <div class="top3songs">
@@ -98,19 +97,19 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue"
+import { Component, Vue } from "vue-property-decorator";
+import { vxm } from "@/store";
 
-
-import { Component } from "vue-property-decorator";
-
-@Component({
-  layout: "contentarea"
-})
-
+@Component
 export default class userprofile extends Vue{
-
+    private get fullname(){
+        return vxm.playerStore.user?.fullname || ""
+    }
+    private async logout(){
+        await vxm.playerStore.logout()
+        this.$router.push('/home')
+    }
 }
-
 </script>
 
 <style scoped>

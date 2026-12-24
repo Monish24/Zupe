@@ -2,54 +2,7 @@
    <div class="playlist-library" :style="{transform: `translateX(${open?'-220':'0'}px)`}">
             <div class="playlist-subcontainer">
                 <span class="playlists">
-                    Onesssssssssssssssssssssssss<br>
-                    Two<br>
-                    Three<br>
-                    Four <br>
-                    Five <br>
-                    Six<br>
-                    Seven<br>
-                    Eight<br>
-                    Nine<br>
-                    Ten<br>
-                    Eleven<br>
-                    Twelve<br>
-                    One<br>
-                    Two<br>
-                    Three<br>
-                    Four <br>
-                    Five <br>
-                    Six<br>
-                    Seven<br>
-                    Eight<br>
-                    Nine<br>
-                    Ten<br>
-                    Eleven<br>
-                    Twelve<br>
-                    One<br>
-                    Two<br>
-                    Three<br>
-                    Four <br>
-                    Five <br>
-                    Six<br>
-                    Seven<br>
-                    Eight<br>
-                    Nine<br>
-                    Ten<br>
-                    Eleven<br>
-                    Twelve<br>
-                    One<br>
-                    Two<br>
-                    Three<br>
-                    Four <br>
-                    Five <br>
-                    Six<br>
-                    Seven<br>
-                    Eight<br>
-                    Nine<br>
-                    Ten<br>
-                    Eleven<br>
-                    Twelve<br>
+                    No playlists yet
                 </span>
             </div>
             <div class="partition">
@@ -126,7 +79,6 @@ import { Vue, Component } from "vue-property-decorator";
   
 })
 export default class sidebar1 extends Vue {
-    private testurl1="https://i.scdn.co/image/ab67616d00001e02fb1cb900d28642e668d77b12"
     private open=true
     private openclose=""
     private sidebar1cb=""

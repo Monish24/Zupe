@@ -15,14 +15,12 @@
                     <label class="title">
                         Password
                     </label>
-                    <input class="inp" v-model="upass" type="password" placeholder="Your password">
+                    <input class="inp" v-model="upass" type="password" placeholder="Your password" @keyup.enter="submitAction">
                 </div>
-                <div class="forgot-pass">
-                    Forgot your password?
+                <div class="forgot-pass" role="alert">
+                    {{ error }}
                 </div>
-                <router-link style="text-decoration: none; color: inherit;" to='/login'>
                 <button @click="submitAction" class="sign-in-btn">Sign in</button>
-                </router-link>
                 <div class="sgninbtn-shadow"></div>
             </div>
         </div>
@@ -30,54 +28,33 @@
 </template>
 
 <script lang="ts">
-import { vxm } from "@/store";
 import { Component, Vue } from "vue-property-decorator";
+import { vxm } from "@/store";
+import { api } from "@/api";
+import { message } from "@/helpers";
 
-@Component({
-  name: "App",
-})
+@Component
 export default class Login extends Vue {
     private uemail = ""
     private upass = ""
-    private uid = ""
-    private test = ""
-    private async submitAction() {
-    try {
-        const tmp = await fetch('http://localhost:3000/auth/login', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                username: this.uemail,
-                password: this.upass
-            })
-        })
+    private error = ""
 
-        this.uid = await tmp.json()
-        } catch (e) {
-        console.log(e)
-        }
-        this.uemail=""
-        this.upass=""
-        vxm.playerStore.uid = this.uid
-        console.log(vxm.playerStore.uid)
+    private async submitAction() {
+        this.error = ""
         try {
-        const tmp = await fetch('http://localhost:3000/lib/uidinit3', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                uid: this.uid
-            })
-        })
+            vxm.playerStore.user = await api.login(this.uemail.trim(), this.upass)
         } catch (e) {
-        console.log(e)
+            this.error = message(e)
+            return
         }
-        this.$router.push('/dashboard')
+        // Go back to the page that asked for the login, but only inside Zupe
+        const next = String(this.$route.query.next || "")
+        this.$router.push(/^\/(?![\/\\])/.test(next) ? next : "/dashboard")
     }
 }
-
 </script>
 
-<style>
+<style scoped>
 @font-face {
   font-family: "spoof";
   src: url("../assets/Spoof-Regular.ttf");

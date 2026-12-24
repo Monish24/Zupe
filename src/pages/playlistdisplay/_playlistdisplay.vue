@@ -1,18 +1,19 @@
 <template>
-  <div class="bg">
-      <div class="bgblur" v-bind:style="{ backgroundImage: 'url(' + resplaylistsdetails.images[0].url + ')' }">
+  <div v-if="!resplaylistsdetails" class="bg zupe-message" role="status">{{ error }}</div>
+  <div v-else class="bg">
+      <div class="bgblur" v-bind:style="background(resplaylistsdetails)">
       </div>
       <div class="upper-container">
         <div class="outer-info-container"> 
           <div class="inner-img-container">
-            <img :src="resplaylistsdetails.images[0].url" height="240px" width="240px" alt="">
+            <img :src="cover(resplaylistsdetails)" height="240px" width="240px" alt="">
           </div>
           <div class="inner-info-container">
             <div class="title-txt-inner">
               {{ resplaylistsdetails.name }} - {{ resplaylistsdetails.owner.display_name }}
             </div>
             <div class="genre-releasedate"> 
-            {{ capitalizeFirstLetter(resplaylistsdetails.type) }} • {{resplaylistsdetails.tracks.total}} songs
+            {{ capitalizeFirstLetter(resplaylistsdetails.type) }} • {{ songs.length }} songs
             </div>
             <div class="sub-txt-inner">
               <span>{{ resplaylistsdetails.description }}</span>
@@ -20,8 +21,8 @@
           </div>  
         </div>
         <div class="buttons-upper">
-          <button class="playbutton"><img src="@/assets/img/playtriangle.png" height="60px" width="60px" alt=""></button>
-          <button class="playbutton"><img src="@/assets/img/shuffle.png" height="48px" width="48px" alt=""></button>
+          <button class="playbutton" @click="playFrom(0)"><img src="@/assets/img/playtriangle.png" height="60px" width="60px" alt="Play"></button>
+          <button class="playbutton" @click="shuffle"><img src="@/assets/img/shuffle.png" height="48px" width="48px" alt="Shuffle"></button>
           <div class="albums-options">
             •••
           </div>
@@ -50,24 +51,24 @@
           </div>
         </div>
         <div class="inner-bottom">
-          <div class="trackcard" v-for="(res,index) in resplaylistsdetails.tracks.items" :key="res.key">
+          <div class="trackcard" v-for="(res,index) in songs" :key="res.id">
             <div class="wrapper">
               <div class="indexno2">  
                 {{ index+1 }}
               </div>
-              <div class="trackname2-container" @click="playthissong(index)">
-                {{ res.track.name }}
+              <div class="trackname2-container" @click="playFrom(index)">
+                {{ res.name }}
               </div>
-              <div @click="displayartistPls(res.track.artists[0].id)" class="trackartist">
-                {{ res.track.artists[0].name }}
+              <div @click="displayartistPls(res.artists[0] && res.artists[0].id)" class="trackartist">
+                {{ res.artists[0] && res.artists[0].name }}
               </div>
-              <div @click="displaythisPls(res.track.album.id)" class="trackartist">
-               <span class="ttof">{{ res.track.album.name }}</span> 
+              <div @click="displaythisPls(res.album.id)" class="trackartist">
+               <span class="ttof">{{ res.album.name }}</span> 
               </div>
-              <div class="track2-duration" @click="playthissong(index)">
-              {{getTime(res.track.duration_ms)}}
+              <div class="track2-duration" @click="playFrom(index)">
+              {{getTime(res.duration_ms)}}
               </div>
-              <div class="track2-options" @click="playthissong(index)">
+              <div class="track2-options" @click="playFrom(index)">
                 •••
               </div>
             </div>
@@ -78,113 +79,58 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue"
+import { Component, Vue, Watch } from "vue-property-decorator";
 import { vxm } from "@/store";
+import { api } from "@/api";
+import { capitalizeFirstLetter, background, cover, getTime, message } from "@/helpers";
+import type { Playlist, Track } from "@/types";
 
-
-import { Component } from "vue-property-decorator";
-
-@Component({
-  layout: "contentarea"
-})
-
+@Component
 export default class playlistdisplay extends Vue{
-  private getTime(n: number) {
-  const tmp = new Date(n).toISOString().substr(11, 8)
+    private resplaylistsdetails: Playlist | null = null
+    private error = ""
+    private capitalizeFirstLetter = capitalizeFirstLetter
+    private background = background
+    private cover = cover
+    private getTime = getTime
 
-  if (tmp[0] == '0' && tmp[1] == '0') {
-    return tmp.substr(3)
-  }
-
-  return tmp
-}
-
-  capitalizeFirstLetter(s:string) {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
-  private resplaylistsdetails:any=[]
-  private playlistid=""
-  private song:any=[]
-  private queuenextsongs:any=[]
-  async mounted(){
-    this.playlistid = this.$route.params.playlistdisplay
-    console.log(this.$route.params)
-    await fetch('http://localhost:3000/api/sendplaylistid', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                playlistid: this.playlistid
-            })
-        })
+    // Runs again when you go straight from one playlist to another
+    @Watch('$route.params.playlistdisplay', { immediate: true })
+    private async load(id: string){
+        this.resplaylistsdetails = null
+        this.error = ""
+        if (!id) return
         try {
-            const tmp = await fetch('http://localhost:3000/api/getplaylistinfo', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            this.resplaylistsdetails = await tmp.json()
-            console.log(this.resplaylistsdetails)
-
+            const playlist = await api.playlist(id)
+            if (id === this.$route.params.playlistdisplay) this.resplaylistsdetails = playlist
         } catch (e) {
-            console.log(e)
+            this.error = message(e)
         }
-        
-  }
-  private async displaythisPls(id:string){
-        console.log(id)
-        this.$router.push({ path: `/albumdisplay/${id}` })
     }
-    private async displayartistPls(id3:string){
-        console.log(id3)
-        this.$router.push({ path: `/artistdisplay/${id3}` })
+    private get songs(): Track[] {
+        return (this.resplaylistsdetails?.tracks?.items || []).map((item) => item.track)
     }
-  private async playthissong(index:number){
-    this.queuenextsongs=[]
-    for (let i = index; i < this.resplaylistsdetails.tracks.items.length; i++){
-        this.song = this.resplaylistsdetails.tracks.items[i].track
-        console.log(this.song)
-        console.log(this.song.name)
-        console.log(this.song.artists[0].name)
-        console.log(this.song.album.images[0].url)
-        if (i === index){
-          const tmp = await fetch('http://localhost:3000/api/playalbumsong', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              songname: this.song.name,
-              songartist: this.song.artists[0].name,
-              songid: this.song.id
-            })
-        })
-        const vid = await tmp.json()
-        console.log(vid)
-        vxm.playerStore.videoID = vid
-
-          try {
-            const tmp = await fetch('http://localhost:3000/api/getsongid', {
-                method: 'GET',
-                headers: { "Content-Type": "application/json" },
-            })
-
-            const ressonginfo = await tmp.json()
-            console.log(ressonginfo)
-            vxm.playerStore.songINFO=ressonginfo
-
-        } catch (e) {
-            console.log(e)
+    private displaythisPls(id: string){
+        this.$router.push({ path: `/albumdisplay/${encodeURIComponent(id)}` })
+    }
+    private displayartistPls(id?: string){
+        if (id) this.$router.push({ path: `/artistdisplay/${encodeURIComponent(id)}` })
+    }
+    private playFrom(index: number){
+        vxm.playerStore.playList({ songs: this.songs, index })
+    }
+    private shuffle(){
+        const songs = [...this.songs]
+        for (let i = songs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [songs[i], songs[j]] = [songs[j], songs[i]]
         }
-        }
-        else{
-          this.queuenextsongs.push({'songname': this.song.name, 'songartist': this.song.artists[0].name, 'songimgurl': this.song.album.images[0].url, 'songid': this.song.id})         
-        }
-      }
-      vxm.playerStore.queuenext=this.queuenextsongs
-  }
+        vxm.playerStore.playList({ songs, index: 0 })
+    }
 }
-
 </script>
 
-<style>
+<style scoped>
 
 @font-face {
   font-family: "spoof";
@@ -203,7 +149,6 @@ export default class playlistdisplay extends Vue{
 }
 
 .bgblur{
-  background-image: url(https://i.scdn.co/image/ab67616d00001e02415b79227c6cee25f42fbf41);
   background-size: 1860px 1860px;
   /* background-repeat: no-repeat;
   animation: marquee 30s infinite linear ; */
