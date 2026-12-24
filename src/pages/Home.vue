@@ -1,184 +1,114 @@
 <template>
-  <div class="wrap">
-  <div class="bg">
-    <div class="top-section">
-      <div class="titles">
-        <div class="title-zupe">
-        Zupe
-        </div>
-        <div class="title-overview">
-       <router-link  to='/overview'>Overview</router-link>
-        </div>
-        <div class="title-about">
-        <router-link to='/aboutus'>About Us</router-link>
-        </div>
-        <div class="title-login">
-        <router-link to= '/login'>Login</router-link>
-        </div>
-        <div class="title-signup">
-          <div class="text">
-          <router-link to='/signup'>Sign Up</router-link>
-          </div>
-        <div class="imageheaderzupe">
-          <img src="../assets/introzupe.png"/>
-        </div>
-        <div class="tagline">
-          <img src="../assets/introtextr.png">
-        </div>
-        <div class="sub-tagline">
-          Play from millions of songs, curated playlists while interacting with other users and make yourown personalised profile to be displayed to everyone else
-        </div>
-        <div class="start-using">
-          <div class="arrowwavy">
-          <img src="../assets/fullrightarrow.png" width="300" height="300"/>
-          </div>
-          <div class="text2">
+  <div class="landing">
+    <header class="topbar">
+      <div class="title-zupe">Zupe</div>
+      <nav class="titles">
+        <router-link to="/overview">Overview</router-link>
+        <router-link to="/aboutus">About Us</router-link>
+        <router-link to="/login">Login</router-link>
+        <router-link class="title-signup" to="/signup">Sign Up</router-link>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 class="tagline">Listen to Music &amp;<br> Meet New People</h1>
+        <p class="sub-tagline">
+          Play from millions of songs and curated playlists while interacting with other users, and make your own personalised profile to be displayed to everyone else
+        </p>
+        <router-link class="start-using" to="/signup">
           Start using Zupe
+          <span class="arrowwavy"><img src="../assets/fullrightarrow.png" alt=""></span>
+        </router-link>
+      </div>
+      <img class="imageheaderzupe" src="../assets/introzupe.png" alt="">
+    </section>
+
+    <section class="user-inter">
+      <h2>User Interaction<br> is our Main Goal</h2>
+      <p class="text3">
+        “Our lives are shaped by our interactions with others. Whether we have a long conversation with a friend or simply place an order at a restaurant, every interaction makes a difference.”<br> - Donald O. Clifton
+      </p>
+      <div class="working">See how it works</div>
+    </section>
+
+    <section class="messaging">
+      <img class="msgin-img" src="../assets/guide-image.7b9952b.png" alt="">
+      <h2>Directly Message<br> Other Users</h2>
+      <div>
+        <p class="subtext-msgin">
+          Message other users in a private chat, comment on songs, discover new people through your activities on the site and keep updating your own profile to keep it fresh
+        </p>
+        <div class="working">See how it works</div>
+      </div>
+    </section>
+
+    <section class="goals-container">
+      <img class="goals-img" src="../assets/goalsimg.png" alt="">
+      <div>
+        <h2 class="text-goals">Our Goals are Beyond<br> your Understanding...</h2>
+        <p class="subtext-goals">
+          Only if you've been living under a rock, because interacting with people is what life is all about!
+        </p>
+        <div class="subcontainer-goals">
+          <div>
+            <h3>Comfortable Listening</h3>
+            <p>Create an environment where the user can comfortably listen to their favorite songs or playlists and navigate easily through the website</p>
+          </div>
+          <div>
+            <h3>Discover Music</h3>
+            <p>People should also be able to find new music based on their previous listens, without much effort</p>
+          </div>
+          <div>
+            <h3>User Interaction</h3>
+            <p>Zupe wants users to interact with other users and know what each other's music taste is</p>
+          </div>
+          <div>
+            <h3>Account Personalization</h3>
+            <p>Users should be able to get songs recommended to them based on their previous listens and selected preferences</p>
           </div>
         </div>
-        <div class="substart-using">
-        </div>
-        <div class="user-inter">
-          <img src="../assets/userinter.jpg" />
-        </div>
-        <div class="text3">
-          "Our lives are shaped by our interactions with others. Whether we have a long conversation with a friend or simply place an order at a restaurant, every interaction makes a difference.”<br> - Donald O. Clifton
-        </div>
-        <div class="working">
-          See how it works
-        </div>
-        <div class="messaging-container">
-        </div>
-        <div class="msgin-img">
-          <img src="../assets/guide-image.7b9952b.png" />
-        </div>
-        <div class="img-txt-msg">
-          <img src="../assets/msg-text.jpg" alt="">
-        </div>
-        <div class="subtext-msgin">
-        Message other users in a private chat, comment on songs, discover new people through your activities on the site and keep updating your own profile to keep it fresh
-        </div>
-        <div class="working-msging">
-          See how it works
-        </div>
-        <div class="goals-container">  
-        </div>
-        <div class="goals-img">
-          <img src="../assets/goalsimg.png" />
-        </div>
-        <div class="text-goals">
-          Our Goals are Beyond <br> your Understanding...
-        </div>
-        <div class="imgheader-shadow">
-        </div>
-        <div class="subtext-goals">
-          Only if you've been living under a rock, because interacting with <br>people is what life is all about!
-        </div>
-        <div class="subcontainer-goals">
-        </div>
-        <div class="subcontainer-goals-shadow">  
-        </div>
-        <div class="cmftlstn">
-          Comfortable Listening
-        </div>
-        <div class="dscmsc">
-          Discover Music
-        </div>
-        <div class="interaction">
-          User Interaction
-        </div>
-        <div class="acntprszn">
-          Account Personalization
-        </div>
-        <div class="cmftlstn-subtext">
-          Create an environment where the user can comfortably listen to their favorite songs or playlists and navigate easily through the website
-        </div>
-        <div class="dscmsc-subtext">
-          People should also be able to find new music based on their previous listens, without much effort
-        </div>
-        <div class="interaction-subtext">
-          Zupe wants Users to interact with other users and know what each other's music taste is
-        </div>
-        <div class="acntprszn-subtext">
-          Users should be able to get songs recommended to them based on their previous listens and selected preferences
-        </div>
-        <div class="working-goals">
-          See how it works
-        </div>
-        <div class="keep-track-container">
-        </div>
-        <div class="keep-track-shadow">
-        </div>
-        <div class="top3-container">
-        </div>
-        <div class="top3-shadow">
-        </div>
-        <div class="custom-playlists-container">
-        </div>
-        <div class="custom-playlists-shadow">
-        </div>
-        <div class="img-keeptrack">
-          <img src="../assets/chart.64d6751.png" />
-        </div>
-        <div class="img-top3">
-          <img src="../assets/chart2.43417b8.png" />
-        </div>
-        <div class="img-customplaylists">
-          <img src="../assets/puzzle.eaafbc5.png" />
-        </div>
-        <div class="txt-keeptrack">
-          Keep Track
-        </div>
-        <div class="subtext-keeptrack">
-          Of how many times you have listened to a particular song, artist, genre, album every month.
-        </div>
-        <div class="txt-top3">
-          Display Top
-        </div>
-        <div class="subtext-top3">
-          3 favourite songs of your on your profile, if not set it would be set as your 3 most listened songs. Any feature including this can be hidden or displayed.
-        </div>
-        <div class="txt-customplaylists">
-          Make Custom Playlists
-        </div>
-        <div class="subtext-customplaylists">
-          And share it with everyone on the platform. You can also listen to playlists from other users of the website
-        </div>
-        <div class="enteremail-box">
-        </div>
-        <div class="img-entermail-box">
-          <img src="../assets/new_cta.c414983.png" />
-        </div>
-        <div class="txt-entermail-box">
-          Want updates via E-mail? <br> Enter you E-mail ID below.
-        </div>
-        <div class="txtbox-entermail">
-          <form>
-            <input type="text" name="recup-user-email" placeholder="Enter you E-mail ID here."/> 
-            <button>Submit</button>
-          </form>
-        </div>
-        <div class="infobox">
-        </div>
-        <div class="zupe-bottom">
-          Zupe 
-        </div>
-        <div class="bottom-links1">
-          Home <br><br> Overview <br><br> About Us
-        </div>
-        <div class="bottom-links2">
-          Twitter <br><br> Facebook <br><br> Instagram <br><br> LinkedIn
-        </div>
-        <div class="bottom-links3">
-          Careers <br><br> Terms of Use <br><br> Privacy Policy
-        </div>
-        <div class="copyright">
-          2021 ©
-        </div>
-        </div>
+        <div class="working">See how it works</div>
       </div>
-    </div> 
-  </div>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <img src="../assets/chart.64d6751.png" alt="">
+        <h3>Keep Track</h3>
+        <p>Of how many times you have listened to a particular song, artist, genre, album every month.</p>
+      </div>
+      <div class="feature-card">
+        <img src="../assets/chart2.43417b8.png" alt="">
+        <h3>Display Top</h3>
+        <p>3 favourite songs of yours on your profile. If not set, it would be your 3 most listened songs. Any feature including this can be hidden or displayed.</p>
+      </div>
+      <div class="feature-card">
+        <img src="../assets/puzzle.eaafbc5.png" alt="">
+        <h3>Make Custom Playlists</h3>
+        <p>And share them with everyone on the platform. You can also listen to playlists from other users of the website</p>
+      </div>
+    </section>
+
+    <section class="enteremail-box">
+      <div>
+        <h2>Want updates via E-mail?<br> Enter your E-mail ID below.</h2>
+        <form class="txtbox-entermail">
+          <input type="email" name="recup-user-email" aria-label="E-mail" placeholder="Enter your E-mail ID here.">
+          <button>Submit</button>
+        </form>
+      </div>
+      <img class="img-entermail-box" src="../assets/new_cta.c414983.png" alt="">
+    </section>
+
+    <footer class="infobox">
+      <div class="footer-inner">
+        <div class="zupe-bottom">Zupe<br><br><br>2021 ©</div>
+        <div>Home<br><br> Overview<br><br> About Us</div>
+        <div>Twitter<br><br> Facebook<br><br> Instagram<br><br> LinkedIn</div>
+        <div>Careers<br><br> Terms of Use<br><br> Privacy Policy</div>
+      </div>
+    </footer>
   </div>
 </template>
 
@@ -189,621 +119,400 @@ import { Component, Vue } from "vue-property-decorator";
 export default class Home extends Vue {}
 </script>
 
-<style scoped>
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
-}
-
-.bg{
-  height: 5000px;
-  background: linear-gradient(to bottom, #D6E1ED, #DEE0F1);
-}
-
-.title-zupe{
-  font-size: 23px;
+<style scoped lang="scss">
+.landing {
+  overflow: hidden;
+  background: linear-gradient(to bottom, #d6e1ed, #dee0f1);
   color: #191716;
-  font-family: "spoof";
+}
+
+.topbar,
+section,
+.footer-inner {
+  width: min(1300px, 100% - 48px);
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: normal;
+}
+
+h1,
+h2 {
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 1.12;
+}
+
+p {
+  line-height: 1.4;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+}
+
+.title-zupe {
+  font-size: 26px;
+}
+
+.titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(14px, 2.2vw, 36px);
+  align-items: center;
+  font-size: 18px;
+
+  a {
+    color: #191716;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .title-signup {
+    padding: 13px 34px;
+    border-radius: 5px;
+    background: #29c78c;
+  }
+}
+
+.txtbox-entermail button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 5px;
+  background: #f2f2f2;
+  color: #c92c52;
+  font-size: 18px;
+  cursor: pointer;
+
+  &:hover {
+    background: white;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: center;
+  padding: 24px 0 90px;
+}
+
+.sub-tagline {
+  max-width: 547px;
+  padding: 24px 0 36px;
+  color: #5c6068;
+  font-size: clamp(17px, 1.6vw, 22px);
+}
+
+.start-using {
   position: relative;
-  right: 600px;
-  top: 20px;
+  display: flex;
+  align-items: center;
+  width: min(347px, 86%);
+  height: 60px;
+  padding-left: 20px;
+  border-radius: 5px;
+  background: white;
+  color: #5c6068;
+  font-size: 22px;
+  text-decoration: none;
+  box-shadow: 8px 5px 0 -1px #d8e1ed, 8px 5px 0 0 white;
+  transition: transform 0.2s ease-in, box-shadow 0.2s ease-in;
 
+  &:hover {
+    transform: translate(5px, 3px);
+    box-shadow: 1px 1px 0 -1px #d8e1ed, 1px 1px 0 0 white;
+  }
 }
-.title-overview{
-  font-size: 20px;
-  color: black;
-  font-family: "spoof";
+
+// The arrow picture has wide empty edges, so show only its middle.
+.arrowwavy {
   position: absolute;
-  top: 32px;
-  right: 800px;
+  right: -62px;
+  overflow: hidden;
+  width: 116px;
+  height: 30px;
+
+  img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    transform: translate(-50%, -50%);
+  }
 }
-.title-about{
-  font-size: 20px;
-  color: black;
-  font-family: "spoof";
-  position: absolute;
-  top: 32px;
-  right: 670px;
-}
-.title-login{
-  font-size: 20px;
-  color: black;
-  font-family: "spoof";
-  position: absolute;
-  top: 32px;
-  right: 570px;
-}
-.title-signup{
-  width: 150px;
-  height: 50px;
-  background-color: #29C78C;
-  border-radius: 5px;
-  font-size: 20px;
-  color: white;
-  font-family: "spoof";
-  position: absolute;
-  top: 25px;
-  right: 380px;
-}
-.text{
-  position: absolute;
-  top: 10px;
-  right: 40px;
-}
-.imageheaderzupe{
-  position: absolute;
-  top: 100px;
-  right: 100px;
-  left: -370px;
-}
-.tagline{
-  position: absolute;
-  top: 220px;
-  right: 820px;
-  font-size: 40px;
-  width: 400px;
-  height: 300px;
-  color: black;
-  font-family: "spoof";
-  text-align: left;
-}
-.sub-tagline{
-  font-size: 22px;
-  position: absolute;
-  top: 375px;
-  right: 665px;
-  width: 547px;
-  color: #6C7078;
-  text-align: left;
-}
-.start-using{
-  font-size: 22px;
-  position: absolute;
-  top: 530px;
-  right: 865px;
-  color: black;
-  width: 347px;
-  height: 60px;
-  background-color:white;
-  border-radius: 5px;
-  justify-content: center;
-  transition: 00.2s ease-in;
-  background-clip: padding-box;
-  z-index: 1;
-}
-.start-using:before{
-  content: '';
-  position: absolute;
-  top: 533px;
-  right: 860px;
+
+.imageheaderzupe {
+  justify-self: end;
   width: 100%;
-  height: 100%;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  border:1px solid tra;
+  max-width: 587px;
 }
-.start-using:hover{
-  top: 533px;
-  right: 860px;
-  transition: 00.2s ease-out;
+
+.user-inter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 0 90px min(47vw, 610px);
 }
-.text2{
-  position: absolute;
-  top: 14px;
-  right: 150px;
-  font-family: "spoof";
-  color: #6C7078;
+
+.text3 {
+  max-width: 530px;
+  padding: 18px 0;
+  color: #5c6068;
+  font-size: clamp(17px, 1.6vw, 22px);
 }
-.substart-using{
-  position: absolute;
-  top: 535px;
-  right: 857px;
-  width: 347px;
-  height: 60px;
-  border :1px solid white;
-  border-radius: 5px;
+
+.working {
+  font-size: 20px;
 }
-.arrowwavy{
-  height: 0%;
-  width: 0%;
-  position: absolute;
-  top: -117px;
-  right: 130px;
-  border: 1px green;
-}
-.user-inter{
-  position: absolute;
-  top: 1000px;
-  right: 100px;
-}
-.text3{
-  font-size: 22px;
-  width: 506px;
-  position: absolute;
-  top: 1150px;
-  right: 95px;
-  font-family: "spoof";
-  color: #6C7078;
-  text-align: left;
-}
-.working{
-  font-size: 22px;
-  width: 190px;
-  position: absolute;
-  top: 1330px;
-  right: 417px;
-  color: #191716;
-}
-.messaging-container{
-  width: 1300px;  
-  height: 430px;
-  position: absolute;
-  top: 1700px;
-  right: 50px;
-  left: -1070px;
+
+.messaging {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 170px;
+  padding: 250px clamp(20px, 5.5vw, 72px) 56px;
   border: 4px solid white;
   border-radius: 3px;
+
+  h2 {
+    color: #5a6dbd;
+    font-size: clamp(28px, 3.2vw, 48px);
+  }
 }
-.msgin-img{
-  background-color: #DBE0F0;
+
+.msgin-img {
   position: absolute;
-  top: 1500px;
-  right: 100px;
+  top: -180px;
+  left: 50%;
+  width: min(945px, 78%);
+  background: #dbe0f0;
+  transform: translateX(-50%);
 }
-.img-txt-msg{
-  position: absolute;
-  top: 1950px;
-  right: 740px;
+
+.subtext-msgin {
+  padding-bottom: 14px;
+  font-size: 17px;
 }
-.subtext-msgin{
-  position: absolute;
-  top: 1960px;
-  right: 50px;
-  width: 550px;
-  color: black;
-  text-align: left;
-}
-.working-msging{
-  font-size: 22px;
-  width: 190px;
-  position: absolute;
-  top: 2070px;
-  right: 417px;
-  color: #191716;
-}
-.goals-container{
-  width: 1300px;
-  height: 650px;
-  position: absolute;
-  top: 2400px;
-  right: -80px;
-  background: linear-gradient(to bottom,#B6E9DF,#BFDEEA);
+
+.goals-container {
+  position: relative;
+  margin-top: 190px;
+  padding: 56px clamp(20px, 6vw, 80px) 48px min(36vw, 480px);
   border-radius: 6px;
+  background: linear-gradient(to bottom, #b6e9df, #bfdeea);
 }
-.goals-img{
+
+.goals-img {
   position: absolute;
-  top: 2300px;
-  right: 800px;
+  bottom: 76px;
+  left: 7%;
+  width: 25%;
+  max-width: 328px;
 }
-.text-goals{
-  width: 700px;
-  position: absolute;
-  top: 2450px;  
-  right: 40px;
-  font-family: "spoof";
-  color: black;
-  font-size: 60px;
-  line-height: 70px;
-  text-align: left;
+
+.subtext-goals {
+  padding: 22px 0 28px;
+  color: #4f545c;
+  font-size: clamp(17px, 1.6vw, 22px);
 }
-.subtext-goals{
-  width: 700px;
-  position: absolute;
-  top: 2629px;  
-  right: 37px;
-  font-family: "spoof";
-  color: #6C7078;
-  font-size: 22px;
-  text-align: left;
+
+.subcontainer-goals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  margin-bottom: 36px;
+  padding: 24px;
+  border-radius: 5px;
+  background: white;
+  box-shadow: 7px 5px 0 -1px #bbe3e4, 7px 5px 0 0 white;
+
+  h3 {
+    padding-bottom: 6px;
+    font-size: 20px;
+  }
+
+  p {
+    color: #5c6068;
+    font-size: 14px;
+  }
 }
-.subcontainer-goals{
-  position: absolute;
-  top: 2730px;
-  right: 0px;
-  width: 736px;
-  height: 230px;
-  background-color: white;
-  border-radius: 0.27vw;
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 5vw, 64px);
+  padding: 190px 0 220px;
 }
-.subcontainer-goals-shadow{
-  position: absolute;
-  top: 2735px;
-  right: -7px;
-  width: 736px;
-  height: 230px;
-  border: 1px solid white;
-  border-radius: 0.27vw;
+
+.feature-card {
+  padding: 0 24px 28px;
+  border: 2px solid white;
+  border-radius: 5px;
+  background: #dce0f0;
+  box-shadow: 8px 6px 0 -2px #dde0f0, 8px 6px 0 0 #aea7a5;
+
+  img {
+    display: block;
+    height: 180px;
+    margin: -54px auto 24px;
+  }
+
+  h3 {
+    padding-bottom: 10px;
+    font-size: 24px;
+  }
+
+  p {
+    color: #5c6068;
+    font-size: 16px;
+  }
 }
-.cmftlstn{
-  width: 220px;
-  font-family: "spoof";
-  font-size: 20px;
-  color: black;
-  position: absolute;
-  top: 2750px;
-  right: 500px;
-}
-.cmftlstn-subtext{
-  width: 350px;
-  position: absolute;
-  top: 2780px;
-  right: 367px;
-  color: #6C7078;
-  text-align: left;
-  font-size: 14px;
-}
-.dscmsc{
-  width: 220px;
-  font-family: "spoof";
-  font-size: 20px;
-  color: black;
-  position: absolute;
-  top: 2750px;
-  right: 174px;
-}
-.dscmsc-subtext{
-  width: 350px;
-  position: absolute;
-  top: 2780px;
-  right: 5px;
-  color: #6C7078;
-  text-align: left;
-  font-size: 14px;
-}
-.interaction{
-  width: 220px;
-  font-family: "spoof";
-  font-size: 20px;
-  color: black;
-  position: absolute;
-  top: 2850px;
-  right: 530px;
-}
-.interaction-subtext{
-  width: 300px;
-  position: absolute;
-  top: 2883px;
-  right: 415px;
-  color: #6C7078;
-  text-align: left;
-  font-size: 14px;
-}
-.acntprszn{
-  width: 320px;
-  font-family: "spoof";
-  font-size: 20px;
-  color: black;
-  position: absolute;
-  top: 2850px;
-  right: 77px;
-}
-.acntprszn-subtext{
-  width: 300px;
-  position: absolute;
-  top: 2883px;
-  right: 55px;
-  color: #6C7078;
-  text-align: left;
-  font-size: 14px;
-}
-.working-goals{
-  font-size: 22px;
-  width: 190px;
-  position: absolute;
-  top: 3000px;
-  right: 300px;
-  color: #191716;
-}
-.keep-track-container{
-  position: absolute;
-  top: 3300px;
-  right: 830px;
-  width: 336px;
-  height: 230px;
-  padding: 2.2vw 1.1vw 1.8vw 1.6vw;
-  border: 0.13vw solid #fff;
-  background-color: #DCE0F0;
-  border-radius: 0.27vw;
+
+.enteremail-box {
+  position: relative;
   z-index: 1;
+  padding: 56px min(38vw, 510px) 80px clamp(20px, 4vw, 52px);
+  border-radius: 5px;
+  background: linear-gradient(to right, #76dbc2, #6ac0cf);
+
+  h2 {
+    padding-bottom: 32px;
+    font-size: clamp(26px, 3vw, 44px);
+    line-height: 1.3;
+  }
 }
-.top3-container{
+
+.img-entermail-box {
   position: absolute;
-  top: 3300px;
-  right: 375px;
-  width: 336px;
-  height: 230px;
-  padding: 2.2vw 1.1vw 1.8vw 1.6vw;
-  border: 0.13vw solid #fff;
-  border-radius: 0.27vw;
-  background-color: #DCE0F0;
-  z-index: 1;
+  right: 0;
+  bottom: 24px;
+  width: 38%;
+  max-width: 520px;
 }
-.custom-playlists-container{
-  position: absolute;
-  top: 3300px;
-  right: -80px;
-  width: 336px;
-  height: 230px;
-  padding: 2.2vw 1.1vw 1.8vw 1.6vw;
-  border: 0.13vw solid #fff;
-  background-color: #DCE0F0;
-  border-radius: 0.27vw;
-  z-index: 1;
+
+.txtbox-entermail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  input {
+    flex: 1 1 260px;
+    min-width: 0;
+    height: 60px;
+    padding: 0 20px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    outline: none;
+    background: #2c7d6d;
+    color: white;
+    font-size: 18px;
+
+    &::placeholder {
+      color: #e3f3ef;
+    }
+
+    &:focus {
+      border-color: white;
+    }
+  }
+
+  button {
+    height: 60px;
+    padding: 0 36px;
+    font-size: 22px;
+  }
 }
-.keep-track-shadow{
-  position: absolute;
-  top: 3306px;
-  right: 822px;
-  width: 336px;
-  height: 230px;
-  padding: 2.2vw 1.1vw 1.8vw 1.6vw;
-  border: 0.13vw solid #AEA7A5;
-  border-radius: 0.27vw;
-  z-index: 0;
+
+.infobox {
+  margin-top: -56px;
+  padding: 150px 0 64px;
+  background: #f68093;
 }
-.top3-shadow{
-  position: absolute;
-  top: 3306px;
-  right: 367px;
-  width: 336px;
-  height: 230px;
-  padding: 2.2vw 1.1vw 1.8vw 1.6vw;
-  border: 0.13vw solid #AEA7A5;
-  border-radius: 0.27vw;
-  z-index: 0;
-}
-.custom-playlists-shadow{
-  position: absolute;
-  top: 3306px;
-  right: -88px;
-  width: 336px;
-  height: 230px;
-  padding: 2.2vw 1.1vw 1.8vw 1.6vw;
-  border: 0.13vw solid #AEA7A5;
-  border-radius: 0.27vw;
-  z-index: 0;
-}
-.img-keeptrack{
-  position: absolute;
-  top: 3250px;
-  right: 930px;
-  z-index: 2;
-}
-.img-top3{
-  position: absolute;
-  top: 3250px;
-  right: 470px;
-  z-index: 2;
-}
-.img-customplaylists{
-  position: absolute;
-  top: 3250px;
-  right: 0px;
-  z-index: 2;
-}
-.txt-keeptrack{
-  color: black;
-  font-size: 24px;
-  width: 150px;
-  position: absolute;
-  top: 3470px;
-  right: 1060px;
-  z-index: 2;
-}
-.subtext-keeptrack{
-  color: grey;
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
   font-size: 17px;
-  width: 350px;
-  position: absolute;
-  top: 3510px;
-  right: 850px;
-  z-index: 2;
-  text-align: left;
-}
-.txt-top3{
-  color: black;
-  font-size: 24px;
-  width: 150px;
-  position: absolute;
-  top: 3470px;
-  right: 600px;
-  z-index: 2;
-}
-.subtext-top3{
-  color: grey;
-  font-size: 17px;
-  width: 350px;
-  position: absolute;
-  top: 3510px;
-  right: 393px;
-  z-index: 2;
-  text-align: left;
-}
-.txt-customplaylists{
-  color: black;
-  font-size: 24px;
-  width: 350px;
-  position: absolute;
-  top: 3470px;
-  right: -10px;
-  z-index: 2;
-}
-.subtext-customplaylists{
-  color: grey;
-  font-size: 17px;
-  width: 350px;
-  position: absolute;
-  top: 3510px;
-  right: -52px;
-  z-index: 2;
-  text-align: left;
-}
-.enteremail-box{
-  position: absolute;
-  top: 4600px;
-  right: -40px;
-  width: 1250px;
-  height: 405px;
-  border-radius: 0.27vw;
-  background: linear-gradient(to right,#76DBC2,#6AC0CF);
-  z-index: 1;
-}
-.img-entermail-box{
-  position: absolute;
-  top: 4490px;
-  right: -60px;
-  z-index: 1;
-}
-.txt-entermail-box{
-  font-size: 52px;
-  position: absolute;
-  top: 4650px;
-  right: 160px;
-  width: 1000px;
-  z-index: 1;
-  text-align: left; 
-}
-.txtbox-entermail{
-  text-align: left;
-  width: 503px;
-  height: 65px;
-  position: absolute;
-  top: 4850px;
-  z-index: 1;
-  right: 660px;
-}
-input{
-  padding: 20px 21px 19px;
-  border: none;
-  width: 503px;
-  height: 25px;
-  border-radius: 0.27vw;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-color: #49ac98;
-  font-family: "Segoe UI";
-  font-size: 24px;
-  outline: none;
-  margin: auto;
-  display: block;
-  z-index: 1;
-}
-input::-webkit-input-placeholder{
-  color: #b0b0b0;
-  z-index: 1;
-}
-button{
-  border: none;
-  position: absolute;
-  top: 0px;
-  right: -220px;
-  width: 160px;
-  height: 64px;
-  border-radius: 0.27vw;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  font-family: "spoof";
-  color: #F14F74;
-  font-size: 24px;
-  z-index: 1;
-}
-.infobox{
-  position: absolute;
-  top: 4950px;
-  right: -380px;
-  width: 2600px;
-  height: 500px;
-  background-color: #F68093;
-  z-index: 0;
-}
-.bottom-links1{
-  position: absolute;
-  top: 5150px;
-  right: 620px;
-  font-size: 17px;
-  font-family: "spoof";
-  z-index: 1;
   line-height: 20px;
-  text-align: left;
 }
-.bottom-links2{
-  position: absolute;
-  top: 5150px;
-  right: 320px;
-  font-size: 17px;
-  font-family: "spoof";
-  z-index: 1;
-  line-height: 20px;
-  text-align: left;
-}
-.bottom-links3{
-  width: 300px;
-  position: absolute;
-  top: 5150px;
-  right: -200px;
-  font-size: 17px;
-  font-family: "spoof";
-  z-index: 1;
-  line-height: 20px;
-  text-align: left;
-}
-.zupe-bottom{
-  position: absolute;
-  top: 5150px;
-  right: 1159px;
-  font-size: 20px;
-  font-family: "spoof";
-  z-index: 1;
-  line-height: 20px;
-  text-align: left;
-}
-.copyright{
-  position: absolute;
-  width: 200px;
-  top: 5265px;
-  right: 1076px;
-  font-size: 17px;
-  font-family: "spoof";
-}
-a{
-  color: #191716;
-  text-decoration-line: none;
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 60px;
+  }
+
+  .imageheaderzupe {
+    justify-self: center;
+    max-width: 380px;
+  }
+
+  .user-inter {
+    padding: 0 0 40px;
+  }
+
+  .messaging {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 90px;
+    padding: 26vw 20px 32px;
+  }
+
+  .msgin-img {
+    top: -14vw;
+    width: 86%;
+  }
+
+  .goals-container {
+    margin-top: 80px;
+    padding: 24px 20px 32px;
+  }
+
+  .goals-container br,
+  .enteremail-box br {
+    display: none;
+  }
+
+  .goals-img {
+    position: static;
+    display: block;
+    width: 130px;
+    margin: -60px auto 20px;
+  }
+
+  .subcontainer-goals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 90px;
+    padding: 130px 0 110px;
+  }
+
+  .enteremail-box {
+    padding: 32px 20px 40px;
+  }
+
+  .img-entermail-box {
+    display: none;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 </style>

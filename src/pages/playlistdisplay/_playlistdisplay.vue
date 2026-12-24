@@ -130,257 +130,255 @@ export default class playlistdisplay extends Vue{
 }
 </script>
 
-<style scoped>
-
-@font-face {
-  font-family: "spoof";
-  src: url("../../assets/Spoof-Regular.ttf");
-  font-weight: 200;
+<style scoped lang="scss">
+.bg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.bg{
-  font-family: "spoof";
-  overflow: hidden; 
-  position: relative; 
-  left: 30px ;
-  width: 1860px;
-  height: 890px;
-  background: #2e2a3a;
-}
-
-.bgblur{
-  background-size: 1860px 1860px;
-  /* background-repeat: no-repeat;
-  animation: marquee 30s infinite linear ; */
-  filter: blur(10px);
+.bgblur {
   position: absolute;
-  width: 1860px;
-  height: 380px;
-  z-index: 0;
+  top: -20px;
+  right: -20px;
+  left: -20px;
+  height: 400px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(12px);
 }
 
-@keyframes marquee {
-  0% {
-    background-position: 0;
+.upper-container {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  align-items: flex-end;
+  height: 380px;
+  padding: 40px clamp(16px, 2.4vw, 45px);
+  background: rgba(36, 33, 46, 0.22);
+}
+
+.outer-info-container {
+  display: flex;
+  flex: 0 1 900px;
+  gap: 24px;
+  min-width: 0;
+  height: 300px;
+  padding: 30px;
+  border-radius: 8px;
+  background: rgba(46, 42, 58, 0.72);
+  box-shadow: 4px 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.inner-img-container {
+  flex: none;
+  overflow: hidden;
+  width: 240px;
+  height: 240px;
+  border-radius: 8px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 }
 
-.upper-container{
-  width: 1860px;
-  height: 400px;
-  padding-left: 45px;
-  padding-top: 45px;
-}
-
-.outer-info-container{
-  display: flex;
-  padding-top: 30px;
-  padding-left: 30px;
-  backdrop-filter: drop-shadow(4px 4px 10px black );
-  background: rgba(71, 71, 71, 0.596);
-  border-radius: 8px;
-  width: 900px;
-  height: 300px;
-}
-
-.inner-img-container{
+.inner-info-container {
   overflow: hidden;
-  border-radius: 8px;
-  /* border: white solid; */
-  width: 240px;
-  height: 240px;
-}
-
-.inner-info-container{
-  width: 596px;
-  height: 240px;
-  padding-left: 20px;
-  padding-top: 30px;
-}
-
-.title-txt-inner{
-  font-family: "spoof";
-  color: rgb(192, 191, 191) !important;
-  vertical-align: middle;
+  min-width: 0;
+  padding-top: 20px;
   text-align: left;
-  font-size: 20px;
-  height: 35px;
 }
 
-.title-txt-inner:hover{
-  color: white !important;
-
-}
-
-
-.genre-releasedate{
-  color: rgb(209, 209, 209);
-  font-size: 18px;
-  height: 30px;
-}
-
-.notracks-totaltime{
-  color: rgb(189, 189, 189);
-  font-size: 14px;
+.title-txt-inner {
   padding-bottom: 10px;
-}
-
-.sub-txt-inner{
-  font-family: "spoof";
-  color: rgb(189, 189, 189);
-  text-align: left;
-  font-size: 14px;
-  height: 120px;
-}
-
-.buttons-upper{
-  padding-left: 40px;
-  position: relative;
-  top: -70px;
-  left: 900px;
-  display: flex;
-  gap: 20px ;
-  height: 70px;
-  width: 900px;
-}
-
-.playbutton{
-  border-radius: 50px;
-  background-color: #ffeea9;
-  color: black;
-	border: none;
-	padding: 0;
-	font: inherit;
-	cursor: pointer;
-	outline: none;
-  width: 70px;
-  height: 70px;
-  transition: 0.2s linear;
-}
-
-
-.playbutton:hover{
-  width: 150px;
-}
-
-.bottom-container{
-  overflow-x: hidden !important;
-  overflow: scroll;
-  height: 490px;
-  z-index: 2;
-}
-
-.albums-options{
-  background: rgba(71, 71, 71, 0.596);
-  border-radius: 8px;
-  font-size: 25px;
-  position: relative;
-  left: 40px;
-  top: 30px;
-  color: #ffeea9;
-  width: 50px;
-  height: 35px;
-  display: table-cell;
-  vertical-align: middle;
-  text-align: center;
-}
-
-.inner-bottom{
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  border-radius: 4px;
-  z-index: 2;
-}
-
-.trackcard{
-  padding-bottom: 50px;
-  background: #24212ea2;
-  height: 46px;
-  z-index: 2;
-}
-
-.trackcard:hover{
-  color: #ffeea9;
-  background: #2f2b3ba2;
-}
-
-.wrapper{
-  width: 1784px;
-  height: 56px;
-}
-
-.indexno2{
-  display: table-cell;
-  vertical-align: middle;
-  text-align: center;
   color: white;
-  font-size: 14px;
-  width: 46px;
-  height: 46px;
-  transition: 0.1s linear;
-}
-.trackname2-container{
-  color: white;
-  display: table-cell;
-  vertical-align: middle;
-  text-align: left;
-  width: 945px;
-  height: 46px;
-  transition: 0.1s linear;
-}
-
-.trackname2-container:hover{
-  color: #ffeea9;
-}
-
-.trackname2-container:hover ~ .track2-duration{
-  color: #ffeea9;
-}
-
-.trackname2-container:hover ~ .indexno2{
-  color: #ffeea9;
-}
-
-.track2-duration{
-  color: white;
-  display: table-cell;
-  vertical-align: middle;
-  text-align: center;
-  width: 80px;
-  height: 46px;
-  transition: 0.1s linear;
-}
-
-.track2-options{
-  color: #ffeea9;
-  display: table-cell;
-  vertical-align: middle;
-  text-align: center;
-  width: 46px;
-  height: 46px;
-}
-
-.trackartist1{
-  text-align: left;
-  vertical-align: middle;
-  width: 334px;
-  display: table-cell;
-  color: rgb(255, 255, 255);
-}
-
-.trackartist{
-  overflow: hidden;
-  text-align: left;
-  vertical-align: middle;
-  width: 334px;
-  display: table-cell;
-  color: rgb(172, 172, 172);
-  transition: 0.1s linear;
+  font-size: clamp(20px, 1.7vw, 30px);
+  line-height: 1.25;
   user-select: none;
 }
 
-.trackartist:hover{
-  color: #ffeea9;
+.genre-releasedate {
+  padding-bottom: 8px;
+  color: #dcdcdc;
+  font-size: 18px;
+}
+
+.notracks-totaltime,
+.sub-txt-inner {
+  padding-bottom: 10px;
+  color: #cfcbd8;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.buttons-upper {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.playbutton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border: none;
+  border-radius: 50px;
+  background: var(--cream);
+  cursor: pointer;
+  transition: width 0.2s linear;
+
+  &:hover {
+    width: 110px;
+  }
+}
+
+.albums-options {
+  width: 50px;
+  height: 35px;
+  border-radius: 8px;
+  background: rgba(46, 42, 58, 0.72);
+  color: var(--cream);
+  font-size: 20px;
+  line-height: 33px;
+  text-align: center;
+}
+
+.bottom-container {
+  position: relative;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: var(--video-space);
+  background: #282432;
+}
+
+.bg.zupe-message {
+  border: none;
+  border-radius: 0;
+  background: none;
+  padding: 40px;
+}
+
+.titles-for-trackcard {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+  background: #282432;
+  font-size: 14px;
+}
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 2.8fr) minmax(0, 1fr) minmax(0, 1fr) 80px 56px;
+  gap: 0 8px;
+  align-items: center;
+  min-height: 50px;
+  transition: 0.1s linear;
+}
+
+.inner-bottom .wrapper:hover {
+  background: #332e41;
+
+  .trackname2-container,
+  .indexno2,
+  .track2-duration {
+    color: var(--cream);
+  }
+}
+
+.indexno2,
+.track2-duration,
+.track2-options {
+  font-size: 14px;
+  text-align: center;
+}
+
+.indexno2 {
+  opacity: 0.7;
+}
+
+.trackname2-container,
+.trackartist,
+.trackartist1 {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inner-bottom .trackname2-container,
+.trackartist {
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.trackartist {
+  color: #b4afc2;
+  transition: color 0.1s linear;
+  user-select: none;
+
+  &:hover {
+    color: var(--cream);
+  }
+}
+
+.track2-options {
+  color: var(--cream);
+}
+
+@media (max-width: 1000px) {
+  .upper-container {
+    height: auto;
+    padding: 20px;
+  }
+
+  .bgblur {
+    height: 380px;
+  }
+
+  .outer-info-container {
+    flex-basis: 100%;
+    height: auto;
+    padding: 16px;
+  }
+
+  .inner-img-container {
+    width: clamp(96px, 22vw, 180px);
+    height: clamp(96px, 22vw, 180px);
+  }
+
+  .inner-info-container {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .playbutton {
+    width: 52px;
+    height: 52px;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  .wrapper {
+    grid-template-columns: 34px minmax(0, 1.6fr) minmax(0, 1fr) 68px;
+  }
+
+  .wrapper > :nth-child(4),
+  .track2-options {
+    display: none;
+  }
 }
 </style>

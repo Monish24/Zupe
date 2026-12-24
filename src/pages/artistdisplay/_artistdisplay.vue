@@ -8,7 +8,7 @@
             <div class="artistsalbums-ad">
                 <div class="singles-eps">
                     <div class="singles-eps-txt">
-                        Albums & Singles
+                        Albums &amp; Singles
                     </div>
                     <div class="cards-container">
                     <div class="outer-cont" v-for="res in resartistalbums" :key="res.id" @click="displaythisPls(res.id)">
@@ -117,235 +117,232 @@ export default class artistdisplay extends Vue{
 }
 </script>
 
-<style scoped>
-@font-face {
-  font-family: "spoof";
-  src: url("../../assets/Spoof-Regular.ttf");
-  font-weight: 200;
+<style scoped lang="scss">
+.background-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.15fr) minmax(0, 0.97fr);
+  height: 100%;
+  background: #292534;
 }
 
-.background-container{
-    overflow-x:hidden !important;
-    overflow: hidden;
-    display: flex;
-    flex-direction: row;
-    font-family: "spoof";
-    position: relative;
-    left: 30px;
-    width: 1860px;
-    height: 890px;
-    background-color: #292534   ;
+.background-container.zupe-message {
+  display: block;
+  padding: 40px;
+  border: none;
+  border-radius: 0;
 }
 
-.art-img-albums{
-    overflow-y: scroll;
-    overflow-x:hidden !important;
-    width: 879px;
-    height: 879px;
-    background-size: 879px 879px;
-    background-repeat: no-repeat;
-    padding-top: 464px;
+.art-img-albums {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-top: min(24vw, 46vh);
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
 }
 
-.artist-name-shadow{
-    padding-top: 24px;
-    padding-left: 24px;
-    font-size: 60px;
-    color: white;
-    width: 870px;
-    height: 100px;
+.artist-name-shadow {
+  padding: 60px 24px 14px;
+  background: linear-gradient(to bottom, transparent, rgba(23, 21, 28, 0.75));
+  font-size: clamp(32px, 3.2vw, 60px);
+  line-height: 1.15;
 }
 
-.singles-eps{
-    padding-left: 40px;
-    padding-right: 20px;
-    width: 879px;
-    margin-bottom:10px !important;
+.artistsalbums-ad {
+  min-height: 60vh;
+  background: #292534;
 }
 
-.singles-eps-txt{
-    border-radius: 50px;
-    margin-top: 20px !important;
-    /* background: #292534; */
-    padding-top: 4px;
-    flex-direction: row;
-    padding-left: 10px;
-    font-size: 20px;
-    color: white;
-    height: 35px;
-    margin-bottom:20px !important;
+.singles-eps {
+  padding: 24px clamp(14px, 2vw, 40px);
 }
 
-.cards-container{
-    overflow: hidden;
-    display: grid;
-    grid-auto-flow: row;
-    grid-template-columns: auto auto auto;
-    grid-column-gap: 24px;
-    grid-row-gap: 40px;
+.singles-eps-txt {
+  padding-bottom: 20px;
+  font-size: 20px;
 }
 
-.outer-cont{
-    border-radius: 4px;
-    background: #575461;
-    padding-top: 10px;
-    padding-left: 10px;
-    width: 200px;
-    height: 230px;
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 24px;
 }
 
-.artistalbum-card{
-    width: 178px;
-    height: 204px;
+.outer-cont {
+  padding: 10px;
+  border-radius: 6px;
+  background: #3d384c;
+  cursor: pointer;
+  transition: background 0.15s linear;
+
+  &:hover {
+    background: var(--card);
+  }
 }
 
-.artistalbumname{
-    font-size: 13px;
-    margin-top: 3px !important;
-    font-family: "spoof";
-    color: white;
+.artistalbumimg {
+  overflow: hidden;
+  border-radius: 4px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
 }
 
-.artistsalbums-ad{
-    padding-bottom: 10px;
-    background: #292534;
-    display: flex;
-    flex-direction: column;
+.artistalbumname {
+  overflow: hidden;
+  padding-top: 8px;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.artistalbumimg{
-    overflow: hidden;
-    border-radius: 4px;
-    width: 178px;
-    height: 178px;
+.top-results-artist-container,
+.sim-art-cont {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: var(--video-space);
 }
 
-.artistalbumimg:hover{
-    filter: blur(2px);
+.top-results-artist-container {
+  border-right: 1px solid rgba(128, 128, 128, 0.16);
 }
 
-.top-results-artist-container{
-    border-right: 1px solid rgba(128, 128, 128, 0.164);
-    width: 530px;
-    height: 890px;
-    background: #292534;
-}
-
-.tra-title{
-    border-bottom: 1px solid rgba(204, 204, 204, 0.226);
-    font-size: 25px;
-    color: white;
-    text-align: center;
-    display: table-cell;
-    vertical-align: middle;
-    position: relative;
-    left: 45px;
-    width: 400px;
-    height: 60px;
-}
-
-.art-tracks-card-cont{
-    display: flex;
-    flex-direction: column;
-    width: 500px;
-}
-
-.tracks-artist-card{
-    color: white;
-    width: 600px;
-    height: 46px;;
-}
-
-.tracks-artist-card:hover{
-    color: #ffeea9 !important;
-    background: rgba(255, 255, 255, 0.205);
-}
-
-.indexno0{
-  display: table-cell;
-  vertical-align: middle;
+.tra-title,
+.tra-title2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  background: #292534;
+  font-size: 24px;
   text-align: center;
+}
+
+.tracks-artist-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 60px 46px;
+  align-items: center;
+  height: 46px;
+  cursor: pointer;
+  transition: 0.1s linear;
+
+  &:hover {
+    background: #332e41;
+    color: var(--cream);
+  }
+}
+
+.indexno0,
+.track-duration0,
+.track-options0 {
   font-size: 14px;
-  width: 46px;
-  height: 46px;
-}
-.trackname-container0{
-  display: table-cell;
-  vertical-align: middle;
-  text-align: left;
-  width: 375px;
-  height: 46px;
-}
-
-.track-duration0{
-  display: table-cell;
-  vertical-align: middle;
   text-align: center;
-  width: 60px;
-  height: 46px;
 }
 
-.track-options0{
-  color: #ffeea9;
-  display: table-cell;
-  vertical-align: middle;
+.indexno0 {
+  opacity: 0.7;
+}
+
+.trackname-container0 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-options0 {
+  color: var(--cream);
+}
+
+.sim-art-card-cont {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+}
+
+.sim-art-card {
+  width: min(100%, 300px);
+  cursor: pointer;
+}
+
+.sim-art-img-cont {
+  overflow: hidden;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: filter 0.15s linear;
+
+  &:hover {
+    filter: blur(5px);
+  }
+}
+
+.sim-art-name {
+  padding-top: 10px;
+  font-size: 18px;
   text-align: center;
-  width: 46px;
-  height: 46px;
 }
 
-.sim-art-cont{
-    overflow-y: scroll;
-    overflow-x: hidden !important;
-    background: #292534;
-    height: 890px;
-    width: 450px;
+@media (max-width: 1000px) {
+  .background-container {
+    display: block;
+    overflow-y: auto;
+    padding-bottom: var(--video-space);
+  }
+
+  .top-results-artist-container,
+  .sim-art-cont {
+    padding-bottom: 0;
+  }
+
+  .art-img-albums {
+    padding-top: 42vw;
+  }
+
+  .artistsalbums-ad {
+    min-height: 0;
+  }
+
+  .top-results-artist-container {
+    border-right: none;
+  }
+
+  .tra-title,
+  .tra-title2 {
+    position: static;
+  }
+
+  .sim-art-card-cont {
+    flex-direction: row;
+    align-items: flex-start;
+    overflow-x: auto;
+  }
+
+  .sim-art-card {
+    flex: none;
+    width: 130px;
+  }
+
+  .sim-art-name {
+    font-size: 14px;
+  }
 }
 
-.tra-title2{
-    border-bottom: 1px solid rgba(204, 204, 204, 0.226);
-    font-size: 25px;
-    color: white;
-    text-align: center;
-    display: table-cell;
-    vertical-align: middle;
-    position: relative;
-    left: 45px;
-    width: 360px;
-    height: 60px;
-}
-
-.sim-art-card-cont{
-    margin-top: 20px !important;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 360px;
-    position: relative;
-    left: 45px;
-}
-
-.sim-art-card{
-    width: 360px;
-    height: 400px;
-}
-
-.sim-art-img-cont{
-    border-radius: 50%;
-    overflow: hidden;
-}
-
-.sim-art-name{
-    color: white;
-    font-size: 18px;
-    text-align: center;
-}
-
-.img:hover{
-    filter: blur(7px);
-}
-
-.img{
-    transition: 0.1s linear;
+@media (max-width: 700px) {
+  .cards-container {
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 12px;
+  }
 }
 </style>

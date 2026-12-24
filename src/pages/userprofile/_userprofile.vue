@@ -7,7 +7,7 @@
             </div>
             <div class="userinfo-profile">
                 <span class="name-profile">{{ fullname }}<br></span>
-                <span class="descr-profile">We Don't know much about {{ fullname }} yet <br>but we're sure they're awesome!</span>
+                <span class="descr-profile">We don't know much about {{ fullname }} yet, <br>but we're sure they're awesome!</span>
             </div>
             <button class="edt-button" @click="logout">Log out</button>
         </div>
@@ -112,186 +112,191 @@ export default class userprofile extends Vue{
 }
 </script>
 
-<style scoped>
-
-.bg{
-  font-family: "spoof";
-  overflow: hidden; 
-  position: relative; 
-  left: 30px ;
-  width: 1860px;
-  height: 890px;
-  background: #2e2a3a;
+<style scoped lang="scss">
+.bg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.bgbluruser{
-  background-color: #ffeea9;
-  /* background-repeat: no-repeat;
-  animation: marquee 30s infinite linear ; */
-  filter: blur(10px);
+.bgbluruser {
   position: absolute;
-  width: 1860px;
-  height: 380px;
-  z-index: 0;
+  top: -20px;
+  right: -20px;
+  left: -20px;
+  height: 370px;
+  background: var(--cream);
+  filter: blur(10px);
 }
 
-.user-upper-container{
-    display: flex;
-    width: 1860px;
-    height: 400px;
-    z-index: 1;
-    padding-left: 50px;
-    padding-top: 50px;
+.user-upper-container {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: clamp(16px, 2.1vw, 40px);
+  align-items: center;
+  height: 350px;
+  padding: 0 clamp(16px, 2.6vw, 50px);
 }
 
-.userphotoprofile{
-    position: relative;
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    overflow: hidden;
-}
+.userphotoprofile {
+  flex: none;
+  overflow: hidden;
+  width: clamp(90px, 13vw, 250px);
+  aspect-ratio: 1;
+  border-radius: 50%;
 
-.userinfo-profile{
-    position: relative;
-    top: 34px;
-    left: 40px;
-    width: 1500px;
-    height: 200px;
-}
-
-.name-profile{
-    color: #2e2a3a;
-    font-size: 50px;
-}
-
-.noof-playlists{
-    color: #2e2a3a;
-    font-size: 25px;
-}
-
-.descr-profile{
-    position: relative;
-    top: 20px;
-    color: #2e2a3a;
-    font-size: 16px;
-}
-
-.edt-button{
-    border-radius: 4px;
-    font-size: 18px;
-    font-family: "spoof";
-    color: white;
-    background: #2e2a3a;;
-    border: none;
-    outline: none;
-    position: relative;
-    left: -50px;
-    top: 230px;
-    width: 150px;
-    height: 50px;
-}
-
-.user-lower-container{
-    overflow: auto;
-    height: 490px;
-}
-
-.top3songs{
-    padding-right: 10px;
-    padding-left: 10px;
-    height: 233px;
-}
-
-.title-profile{
-    font-size: 20px;
-    color: white;
-    height: 40px;
-}
-
-.topsongs-cont{
-    border-top: rgba(95, 95, 95, 0.438) 1px solid ;
-    display: flex;
-    flex-direction: row;
-    gap: 40px;
-    height: 182px;
-    padding-top: 24px;
-    padding-left: 24px;
-}
-
-.topsongs-card{
-    display: flex;
-    flex-direction: row;
-    gap: 35px;
-    border-radius: 4px;
-    width: 422px;
-    height: 130px;
-    background: #453f58;
-    backdrop-filter: blur(5px);
-    padding-top: 15px;
-    padding-left: 15px;
-}
-
-.topsongs-img{
-    border-radius: 4px;
-}
-
-.topsongs-txt{
-    font-size: 14px;
-    color: white;
-    width: 400px;
-    height: 100px;
-    padding-top: 30px;
-}
-
-.recently-played{
-    display: flex;
-    flex-direction: column;
-    padding-left: 10px;
-    padding-right: 10px;
-    height: 360px;
-}
-
-.recentalbums{
-    padding-top: 20px;
-    border-top: rgba(95, 95, 95, 0.438) 1px solid;
-    padding-left: 20px;
+  img {
+    display: block;
     width: 100%;
-    height: 300px;
+    height: 100%;
+  }
 }
 
-.recent-cards{
-    color: white;
-    width: 240px;
-    height: 300px;   
+.userinfo-profile {
+  flex: 1;
+  min-width: 0;
+  color: var(--bg);
+  line-height: 1.35;
 }
 
-.top3artists{
-    padding-left: 15px;
-    padding-right: 15px;
-    height: 250px;
+.name-profile {
+  font-size: clamp(26px, 2.6vw, 50px);
 }
 
-.topart-card-container{
-    border-top: rgba(95, 95, 95, 0.438) 1px solid;
-    padding-top: 20px;
-    padding-left: 20px;
+.noof-playlists {
+  font-size: clamp(16px, 1.3vw, 25px);
 }
 
-.topart-card{
-    text-align: center;
-    height: 187px;
-    width: 150px;
+.descr-profile {
+  display: block;
+  padding-top: 16px;
+  font-size: 16px;
 }
 
-.artimg{
-    border-radius: 50%;
+.edt-button {
+  align-self: flex-end;
+  width: 150px;
+  height: 50px;
+  margin-bottom: 40px;
+  border: none;
+  border-radius: 4px;
+  background: var(--bg);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.1s linear;
+
+  &:hover {
+    background: var(--card);
+  }
 }
 
-.topart-txt{
-    font-size: 13px;
-    margin-top: 3px !important;
-    font-family: "spoof";
-    color: white;
+.user-lower-container {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0 clamp(14px, 1.4vw, 26px) calc(24px + var(--video-space));
+  background: var(--bg);
+}
+
+.title-profile {
+  padding: 24px 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 20px;
+}
+
+.topsongs-cont,
+.recentalbums,
+.topart-card-container {
+  display: flex;
+  gap: 40px;
+  overflow-x: auto;
+  padding: 20px 14px;
+}
+
+.topsongs-card {
+  display: flex;
+  flex: none;
+  gap: 28px;
+  align-items: center;
+  width: min(422px, 100%);
+  padding: 15px;
+  border-radius: 4px;
+  background: var(--card);
+}
+
+.topsongs-img {
+  display: block;
+  border-radius: 4px;
+}
+
+.topsongs-txt,
+.rp-text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rp-text {
+  padding-top: 8px;
+}
+
+.subt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.recent-cards {
+  width: 240px;
+}
+
+.topart-card {
+  width: 150px;
+  text-align: center;
+}
+
+.artimg {
+  border-radius: 50%;
+}
+
+.topart-txt {
+  padding-top: 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .user-upper-container {
+    flex-wrap: wrap;
+    align-content: center;
+    height: 270px;
+  }
+
+  .userinfo-profile {
+    flex: 1 1 calc(100% - 120px);
+
+    br {
+      display: none;
+    }
+  }
+
+  .name-profile,
+  .noof-playlists {
+    display: block;
+  }
+
+  .bgbluruser {
+    height: 290px;
+  }
+
+  .edt-button {
+    height: 40px;
+    margin: 0;
+  }
+
+  .descr-profile {
+    font-size: 14px;
+  }
 }
 </style>

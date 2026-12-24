@@ -1,9 +1,9 @@
 <template>
-    <div class="bg">
+    <div class="form-page">
         <div class="cont-container">
             <div class="search-box">
                 <input class="searchinput" v-model="searchQuery" v-on:input="searchSoon" type="text" placeholder="Search for albums...">
-                <button @click="searchAlbum" class="searchbtn"></button>
+                <button @click="searchAlbum" class="searchbtn" aria-label="Search"></button>
                 <img class="sboximg" src="@/assets/img/search.png" height="" alt="">
             </div>
             
@@ -39,8 +39,7 @@
                     </div>
                     </draggable>
                 
-                <button v-if="resultsAlbums2.length > 2" @click="finish" class="next-btn">Finish</button>
-                <div v-if="resultsAlbums2.length > 2" class="nbtn-shadow"></div>
+                <button v-if="resultsAlbums2.length > 2" @click="finish" class="press-btn">Finish</button>
             </div>
         </div>
     </div>
@@ -110,195 +109,141 @@ export default class albumsselect extends Vue{
 }
 </script>
 
-<style scoped>
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
-}
-.bg{
-    height: 1210px;
-    width: 100%;
-    background: linear-gradient(to bottom, #D6E1ED, #DEE0F1);
-}
-
-
-
-.cont-container{
-    background-color: white;
-    width: 1000px;
-    height: 1208px;
-    position: relative;
-    left: 430px;
+<style scoped lang="scss">
+.cont-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1000px, 100%);
+  height: 100vh;
+  margin: 0 auto;
+  padding: 32px 0 28px;
+  background: white;
 }
 
-.searchinput{
-    font-size: 16px;
-    font-family: "spoof";
-    color: white;
-    background-color: rgb(180, 180, 180);
-    width: 464px;
-    height: 40px;
-    border-radius: 500px;
-    border: none;
-    padding-left: 26px;
-    z-index: 0;
-    caret-color: white;
-    position: relative;
-    top: 50px;
-    left: 260px;
+.search-box {
+  position: relative;
+  flex: none;
+  width: min(464px, 100% - 32px);
 }
 
-::-webkit-scrollbar{
-    width: 5px;
-}
-::-webkit-scrollbar-track{
-    background: transparent;
-}
-::-webkit-scrollbar-thumb{
-    background: #ffeea9;
-    border-radius: 100vw;
-}
-
-.searchinput::placeholder{
-    color: white;
-    font-family: "spoof";
-    font-size: 16px;
-}
-
-input:focus{
-    outline: none;
-}
-
-input:focus::placeholder {
-  color: transparent;
-}
-
-.searchbtn{
-    width: 30px;
-    height: 30px;
-    position: relative;
-    top: 59px;
-    left: 218px;
-    background: inherit;
-	color: inherit;
-	border: none;
-	padding: 0;
-	font: inherit;
-	cursor: pointer;
-	outline: none;
-    z-index: 2;
-}
-
-.sboximg{
-    position: relative;
-    top: 57px;
-    left: 190px;
-    z-index: 1;
-}
-
-.al-slct-container{
-    
-    width: 998px;
-    height: 814px;
-    position: relative;
-    top: 103px;
-}
-
-.al-slct-text{
-    margin-bottom: 10px !important;
-    font-size: 30px;
-    font-family: "spoof";
-    color: black;
-    text-align: center;
-}
-
-.selected-card-container{
-    border-top: 1px solid grey;
-    border-bottom: 1px solid grey;
-    background-color: rgb(224, 224, 224);
-    padding-top: 24px;
-    padding-left: 24px;
-    gap: 30px;
-    display: flex;
-    flex-direction: row;
-    width: 979px;
-    height: 260px;
-}
-
-.al-slct-card-container{
-    overflow-y: scroll;
-    overflow-x: hidden !important;
-    display: grid;
-    grid-template-columns: repeat(4, 248px);
-    grid-template-rows: repeat(3,265px);
-    padding-left: 24px;
-    padding-top: 24px;
-    width: 970px;
-    height: 502px;
-}
-
-.al-slct-card{
-    width: 200px;
-    height: 250px;
-}
-
-.img-cont{
-    border-radius: 4px;
-    overflow: hidden;
-    width: 200px;
-    height: 200px;
-}
-
-.al-name{
-    padding-left: 3px;
-    font-size: 16px;
-    color: black;
-}
-
-.al-art-name{
-    font-size: 12px;
-}
-
-.next-btn{
-    padding-bottom: 5px;
-    color: white;
-    border-radius: 4px;
-    border: none;
-  -webkit-appearance: none;
-  -ms-progress-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-color: rgb(29, 29, 29);
-  font-family: "Segoe UI";
-  font-size: 24px;
+.searchinput {
+  width: 100%;
+  height: 44px;
+  padding: 0 48px 0 24px;
+  border: none;
+  border-radius: 500px;
   outline: none;
-  margin: auto;
-  display: block;
-    font-size: 24px;
-    position: relative;
-    top: 48px;
-    left: 300px;
-    width: 373px;
-    height: 49px;
-    outline: none;
-    z-index: 1;
-    transition: 0.1s linear;
+  background: #757575;
+  color: white;
+  font-size: 16px;
+  caret-color: white;
+
+  &::placeholder {
+    color: white;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 2px #1d1d1d;
+  }
 }
 
-.next-btn:hover{
-    top: 51px;
-    left: 303px;
+.sboximg {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  pointer-events: none;
 }
 
-.nbtn-shadow{
-    border-radius: 3px;
-    position: relative;
-    top: 1.8px;
-    left: 305px;
-    border: 2px rgb(29, 29, 29) solid;
-    width: 368px;
-    height: 47px;
-    z-index: 0;
+.searchbtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.al-slct-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.al-slct-text {
+  padding: 24px 16px 16px;
+  font-size: clamp(20px, 5vw, 30px);
+  text-align: center;
+}
+
+.selected-card-container {
+  display: flex;
+  flex: none;
+  gap: 30px;
+  align-items: center;
+  overflow-x: auto;
+  height: clamp(220px, 30vh, 260px);
+  padding: 0 24px;
+  border-top: 1px solid #bdbdbd;
+  border-bottom: 1px solid #bdbdbd;
+  background: #ebebeb;
+}
+
+.al-slct-card-container {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 24px;
+  align-content: start;
+  justify-items: center;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 24px;
+}
+
+.al-slct-card {
+  flex: none;
+  width: 160px;
+  cursor: grab;
+}
+
+.img-cont {
+  overflow: hidden;
+  width: 160px;
+  height: 160px;
+  border-radius: 6px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.al-name {
+  padding-top: 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.al-art-name {
+  color: #6a6a6a;
+  font-size: 13px;
+}
+
+.press-btn {
+  flex: none;
+  align-self: center;
+  width: calc(100% - 48px);
+  margin-top: 16px;
+}
+
+.zupe-message {
+  margin: 0 24px 12px;
 }
 </style>

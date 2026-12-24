@@ -7,7 +7,7 @@
         <img v-if="ressonginfo" :src="cover(ressonginfo.album)" height="90px" width="90px" alt="">
       </div>
       <div class="csong-text-box">
-        <div class="csong-text"> <span v-if="ressonginfo">{{ressonginfo.name}}</span><span v-if="!ressonginfo"></span> <br> <span class="csong-subtext"><span v-if="ressonginfo" @click="openthisart">{{ ressonginfo.artists[0] && ressonginfo.artists[0].name }}</span></span></div>
+        <div class="csong-text"> <span v-if="ressonginfo">{{ressonginfo.name}}</span><span class="csong-subtext"><span v-if="ressonginfo" @click="openthisart">{{ ressonginfo.artists[0] && ressonginfo.artists[0].name }}</span><a v-if="ressonginfo" class="spotify-link" :href="'https://open.spotify.com/track/' + ressonginfo.id" target="_blank" rel="noopener">Open in Spotify</a></span></div>
       </div>
       <div v-if="error" class="zupe-message playererror" role="alert">{{ error }}</div>
       <div class="cpt">
@@ -36,7 +36,7 @@
       
       <div class="other-options-box">
         <div class="qiconimg">
-        <img src="@/assets/img/queueicon.png" height="36px" width="36px" alt="Queue" @click="openqueue">
+        <img src="@/assets/img/queueicon.png" height="36px" width="36px" alt="Queue" title="Queue" @click="openqueue">
         </div>
         <div class="lyrics-display-cont">
 
@@ -47,7 +47,7 @@
           <img v-if="volumeinp <= 40 && volumeinp > 0" class="volicon" src="@/assets/img/volumeicon.png" height="36px" width="36px" alt="">
           <img v-if="volumeinp >= 70" class="volicon" src="@/assets/img/vol75100.png" height="36px" width="36px" alt="">
           <div class="slidecontainer">
-            <input class="slideer" v-model="volumeinp" type="range" min="0" max="100" value="50">
+            <input class="slideer" v-model="volumeinp" type="range" aria-label="Volume" min="0" max="100" value="50">
           </div>
         </div>
       </div>
@@ -59,6 +59,7 @@
               > 
         <div class="queuebox" v-if="open">
           <div class="queuecard-container">
+            <p class="queue-empty" v-if="!resqueuenext.length">Your queue is empty.</p>
             <draggable v-model="resqueuenext">
             <div class="queuecard" v-for="res in resqueuenext" :key="res.id">
               <img class="queueimg" :src="cover(res.album)" height="50px" width="50px" alt="">
@@ -171,256 +172,334 @@ export default class songplaybar extends Vue {
   }
 }
 </script>
-  
-<style>
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
-}
-.playerBox{
-  font-family: "spoof";
-  display: flex;
-  flex-direction: row;
-  width: 100vw;
-  height: 90px;
-  background: #17151c;
-  position: absolute;
-  bottom: 0px;
+
+<style scoped lang="scss">
+.playerBox {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 30;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 56px minmax(0, 42%) 56px minmax(0, 1fr);
+  grid-template-areas: "art text time controls length options";
+  align-items: center;
+  height: var(--bar-height);
+  background: var(--bar);
+  color: white;
 }
 
-.videobox{
-  display: none;
+// YouTube asks for a visible player of at least 200 by 200 pixels that nothing
+// covers. It sits in the corner, and --video-space (styles.scss) gives pages room
+// to scroll clear of it.
+.videobox {
   position: fixed;
-  left: 30px;
-  bottom: 90px;
+  right: calc(var(--rail-width) + 16px);
+  bottom: calc(var(--bar-height) + 16px);
+  z-index: 31;
+  display: none;
+  overflow: hidden;
   width: 356px;
   height: 200px;
-  z-index: 31;
   background: black;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  &.showvideo {
+    display: block;
+  }
+
+  ::v-deep iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
 }
 
-.videobox iframe{
-  border: none;
-}
-
-.videobox.showvideo{
-  display: block;
-}
-
-.playererror{
+.playererror {
   position: absolute;
-  left: 100px;
-  bottom: 4px;
-  font-size: 12px;
+  bottom: calc(100% + 12px);
+  left: calc(var(--rail-width) + 16px);
+  max-width: min(420px, 100vw - 92px);
 }
 
-.current-song-img{
-  width: 90px;
+.current-song-img {
+  grid-area: art;
   height: 90px;
-  transition: 00.1s linear;
+  cursor: pointer;
+
+  img {
+    display: block;
+    transition: filter 0.15s linear;
+  }
+
+  &:hover img {
+    filter: brightness(0.7);
+  }
 }
 
-.current-song-img:hover{
-  filter: blur(5px);
+.csong-text-box {
+  grid-area: text;
+  min-width: 0;
+  padding: 0 12px;
 }
 
-.csong-text{
-  position: relative;
-  top: 25px;
-  color: white;
-  position: relative;
-  left: 10px;
-  width: 300px;
+.csong-text > span {
+  display: block;
+  overflow: hidden;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.csong-subtext{
+.csong-subtext {
+  color: #b9b9b9;
+  font-size: 14px;
+  cursor: pointer;
   user-select: none;
-  color: rgb(185, 185, 185);
-  transition: 0.2s linear;
+  transition: color 0.2s linear;
+
+  &:hover {
+    color: var(--cream);
+  }
 }
 
-.csong-subtext:hover{
-  color: #ffeea9;
+.spotify-link {
+  padding-left: 12px;
+  color: #b9b9b9;
+  font-size: 12px;
+
+  &:hover {
+    color: var(--cream);
+  }
 }
 
-.prog-bar-box{
-  margin-left: 10px !important;
-  width: 50%;
-  display: flex;
-  justify-content: center;
-  align-content: center;
-  flex-wrap: wrap;
+.cpt,
+.dur {
+  align-self: end;
+  padding-bottom: 12px;
+  font-size: 13px;
 }
 
-.other-options-box{
-  display: flex;
-  gap: 40px;
-  position: absolute;
-  right: 30px;
+.cpt {
+  grid-area: time;
+  text-align: right;
 }
 
-.qiconimg{
-  position: relative;
-  top: 15px;
-  z-index: 10000;
+.dur {
+  grid-area: length;
 }
 
-.volicon{
-  position: relative;
-  left: 30px;
-  top: 10px;
-}
+.prog-bar-box {
+  grid-area: controls;
+  display: grid;
+  grid-template-rows: 52px 16px;
+  grid-template-columns: 1fr 48px 1fr;
+  gap: 0 14px;
+  align-items: center;
+  padding: 0 14px;
+  cursor: default;
 
-.volumebtn{
-  position: relative;
-  top: 5px;
-}
-
-#progressbar2 {
-  background-color: rgb(116, 116, 116) ;
-  border-radius: 13px;
-  width: 102px;
-  /* (height of inner div) / 2 + padding */
-  transition: 0.1s linear;
-}
-
-#progressbar2>div {
-  background-color: #ffeea9;
-  width: 50%;
-  /* Adjust with JavaScript */
-  height: 3px;
-  border-radius: 20px;
-}
-
-.cpt{
-  color: white;
-  position: relative;
-  top: 58px;
-  left: 54px;
-}
-
-.dur{
-  color: white;
-  position: relative;
-  top: 58px;
-  right: 54px;
-}
-
-.slideer{
-  background: grey;
-  width: 100px;
-  height: 3px;
-  -webkit-appearance: none;
-  appearance: none;
-  cursor: pointer;
-}
-
-.slideer::-webkit-slider-thumb{
-  -webkit-appearance: none; 
-  appearance: none;
-  border-radius: 50%;
-  width: 5px;
-  height: 5px;
-  background: #ffeea9;
-  cursor: pointer;
-}
-
-.slideer::-webkit-slider-thumb:hover{
-  width: 10px;
-  height: 10px;
+  img {
+    display: block;
+    cursor: pointer;
+  }
 }
 
 #progressbar {
-  height: 2px;
-  position: absolute;
-  bottom: 20px;
-  background-color: rgb(116, 116, 116) ;
-  border-radius: 13px;
-  width: 42%;
-}
-
-#progressbar>div {
-  background-color: #ffeea9;
-  height: 3px;
-  border-radius: 20px;
-}
-
-.playbuttonfilled{
-  position: absolute;
-  bottom: 30px;
-}
-
-.nextskip{
-  position: relative;
-  left: 40px;
-  bottom: 12px;
-}
-
-.nextskipimg{
-  opacity: 0.7;
-  transition: 0.1s linear;
-}
-
-.nextskipimg:hover{
-  opacity: 1;
-}
-
-.prevskip{
-  position: relative;
-  right: 40px;
-  bottom: 12px;
-}
-
-.prevskipimg{
-  opacity: 0.7;
-  transition: 0.1s linear;
-}
-
-.prevskipimg:hover{
-  opacity: 1;
-}
-
-.queuebox{
-  font-family: "spoof";
+  grid-row: 2;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  height: 4px;
   border-radius: 4px;
-  position: absolute;
-  top: 490px;
-  left: 1540px;
-  width: 300px;
-  height: 400px;
-  background: #ffeea949;
-  backdrop-filter: blur(5px);
-  overflow-y:auto;
-  z-index: 29;
+  background: #57535f;
+
+  > div {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--cream);
+  }
 }
 
-.queuecard{
-  padding-top: 10px;
-  padding-left: 10px;
-  gap: 10px;
+.prevskip {
+  justify-self: end;
+}
+
+.prevskipimg,
+.nextskipimg {
+  opacity: 0.7;
+  transition: opacity 0.1s linear;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.playbuttonfilled img {
+  transition: transform 0.1s linear;
+
+  &:hover {
+    transform: scale(1.06);
+  }
+}
+
+.other-options-box {
+  grid-area: options;
   display: flex;
-  flex-direction: row;
-  height: 69px;
-  background-color: rgba(226, 226, 226, 0.253);  
-  backdrop-filter: blur(5px);
+  gap: 24px;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 30px;
 }
-.queuecard-text{
-  user-select: none;
-  text-overflow: ellipsis;
+
+.qiconimg img {
+  display: block;
+  cursor: pointer;
+  opacity: 0.8;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.volumebtn {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.slidecontainer {
+  display: flex;
+}
+
+.slideer {
+  width: 100px;
+  height: 4px;
+  border-radius: 4px;
+  background: #57535f;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slideer::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cream);
+  appearance: none;
+}
+
+.slideer::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.queuebox {
+  position: fixed;
+  right: calc(var(--rail-width) + 16px);
+  bottom: calc(var(--bar-height) + var(--video-space) + 16px);
+  z-index: 29;
+  overflow-y: auto;
+  width: 300px;
+  max-width: calc(100vw - 2 * var(--rail-width) - 32px);
+  height: 400px;
+  max-height: calc(100vh - var(--bar-height) - var(--video-space) - 32px);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--bar);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--card);
+  }
+}
+
+.queuecard {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(23, 21, 28, 0.12);
+  cursor: grab;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.queuecard-text {
+  min-width: 0;
   font-size: 14px;
-  padding-top: 4px;
-  display: table-cell;
-  vertical-align: middle;
-  color: #17151c;
+  user-select: none;
 }
 
-.subt{
+.queue-empty {
+  padding: 24px 16px;
+  font-size: 14px;
+}
+
+.subt {
   font-size: 12px;
+  opacity: 0.75;
 }
 
-.queueimg{
-  border-radius: 2px;
+.queueimg {
+  flex: none;
+  border-radius: 3px;
+}
+
+@media (max-width: 1000px) {
+  .slidecontainer {
+    display: none;
+  }
+
+  .other-options-box {
+    gap: 12px;
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  // As small as YouTube allows, to leave more of a phone screen free
+  .videobox {
+    width: 200px;
+  }
+
+  .playerBox {
+    grid-template-rows: 54px 58px;
+    grid-template-columns: 54px 44px minmax(0, 1fr) 44px auto;
+    grid-template-areas:
+      "art text text text options"
+      "time time controls length length";
+  }
+
+  .current-song-img,
+  .current-song-img img {
+    width: 54px;
+    height: 54px;
+  }
+
+  .volumebtn {
+    display: none;
+  }
+
+  .cpt,
+  .dur {
+    padding-bottom: 4px;
+  }
+
+  .prog-bar-box {
+    grid-template-rows: 42px 12px;
+    grid-template-columns: 1fr 40px 1fr;
+    padding: 0 8px;
+
+    .playbuttonfilled img {
+      width: 40px;
+      height: 40px;
+    }
+  }
 }
 </style>

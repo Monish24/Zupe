@@ -1,14 +1,12 @@
 <template>
-    <div>
+    <div class="search-page">
         <div class="searchbar">
             <input v-model="searchQuery" v-on:input="searchSoon" @keyup.enter="search" class="searchinput" placeholder="Search Songs, Artists, Albums ...">
             <button @click="search" class="searchbtn"><img class="inpboximg" src="@/assets/img/search.png" alt="Search"></button>
             <div v-if="error" class="zupe-message" role="alert">{{ error }}</div>
         </div>
         <div class="search-page-container"> 
-            <img class="img-bg" src="@/assets/img/zupe_Back.png" width="1859px" height="830px"  alt="">
-        <div class="partiton-left"></div>
-        <div class="partition-right"></div>
+            <img class="img-bg" src="@/assets/img/zupe_Back.png" alt="">
         <div class="wrrap">
         <div class="searched-content-container" v-if="anyResults">
             <div class="top-results-container">
@@ -171,318 +169,318 @@ export default class searchboard extends Vue{
 }
 </script>
 
-<style scoped>
-
-@font-face {
-  font-family: "spoof";
-  src: url("../assets/Spoof-Regular.ttf");
-  font-weight: 200;
+<style scoped lang="scss">
+.search-page {
+  position: relative;
+  height: 100%;
 }
 
+.img-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-.search-page-container{
+.search-page-container {
+  height: 100%;
+}
+
+.searchbar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 2;
+  width: min(440px, 100% - 32px);
+  transform: translateX(-50%);
+}
+
+.searchinput {
+  width: 100%;
+  height: 44px;
+  padding: 0 48px 0 20px;
+  border: 2px solid transparent;
+  border-radius: 500px;
+  outline: none;
+  background: #685f85;
+  color: white;
+  font-size: 16px;
+  caret-color: white;
+  transition: border-color 0.15s linear;
+
+  &::placeholder {
     color: white;
-    overflow-y: scroll;
-    width: 1859px;
-    height: 830px;
-    position: relative;
-    left: 22px;
-    top: 70px;
+    opacity: 0.85;
+  }
+
+  &:focus {
+    border-color: var(--cream);
+  }
+
+  &:focus::placeholder {
+    color: transparent;
+  }
 }
 
-.img-bg{
-    position: fixed;
+.searchbtn {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
 
-/* .partition-left{
-
+.searchbar .zupe-message {
+  margin-top: 8px;
 }
 
-.partition-right{
-
-} */
-
-.searchbar{
-    position: absolute;
-    top: 10px;
-    left: 764px;
+.wrrap {
+  position: absolute;
+  top: 68px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-.searchinput:focus{
-    outline: none;
+.searched-content-container {
+  width: min(1390px, 100% - clamp(32px, 8vw, 160px));
+  margin: 0 auto;
+  padding-bottom: calc(32px + var(--video-space));
+
+  > div {
+    padding: 22px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  > div:last-child {
+    border-bottom: none;
+  }
 }
 
-.searchinput{
-    font-size: 16px;
-    font-family: "spoof";
-    color: white;
-    background-color: #685f85;
-    width: 364px;
-    height: 40px;
-    border-radius: 500px;
-    border: none;
-    padding-left: 10px;
-    z-index: 0;
-    caret-color: white;
+.searched-c-title {
+  padding-bottom: 14px;
+  font-size: 18px;
 }
 
-.searchinput::placeholder{
-    color: white;
-    font-family: "spoof";
-    font-size: 16px;
+.tr-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
 
-input:focus::placeholder {
-  color: transparent;
+.tr-card {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--card);
+  cursor: pointer;
+  transition: 0.1s linear;
+
+  &:hover {
+    background: #504966;
+    color: var(--cream);
+  }
+
+  &:nth-child(n + 4) {
+    display: none;
+  }
 }
 
-.searchbtn{
-    width: 30px;
-    height: 30px;
-    position: absolute;
-    top: 7px;
-    left: 325px;
-    background: none;
-	color: inherit;
-	border: none;
-	padding: 0;
-	font: inherit;
-	cursor: pointer;
-	outline: inherit;
+.tr-inner-card {
+  flex: none;
+  overflow: hidden;
+  width: 112px;
+  height: 112px;
+  border-radius: 8px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
 }
 
-.wrrap{
-    overflow: scroll;
-    width: 90vw;
+.tr-card-info {
+  min-width: 0;
+  line-height: 1.4;
 }
 
-.searched-content-container{
-    margin-bottom: 50px !important;
-    display: flex;
-    flex-direction: column;
-    gap: 34px;
-    width: 1390px;
-    height: 1500px;
-    position: relative;
-    left: 217px;
-    z-index: 1;
+.tr-artist-album {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
 }
 
-.top-results-container{
-    border-bottom: solid #3f3a50 1px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 250px;
-
+.bottom-zupe {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: var(--cream);
+  font-size: 12px;
 }
 
-.searched-c-title{
-    font-size: 17px;
-    height: 22px;
+.art-container,
+.albms-grid {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  padding-bottom: 6px;
 }
 
-.tr-container{
-    overflow: hidden;
-    grid-auto-flow: column;
-    display: grid;
-    grid-gap: 28px;
-    width: 1378px;
-    height: 200px;
+.art-card {
+  flex: none;
+  width: 138px;
+  cursor: pointer;
 }
 
-.tr-card{
-    background: #453f58;
-    border-radius: 8px;
-    width: 441px;
-    height: 152px;
-    padding-left: 20px;
-    padding-top: 21px;
-    transition: 0.1s linear;
+.art-image-container {
+  overflow: hidden;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+
+  img {
+    display: block;
+  }
 }
 
-.tr-card:hover{
-    color: #ffeea9;
+.art-image-container img,
+.albm-img img {
+  transition: filter 0.15s linear;
 }
 
-.tr-inner-card{
-    overflow: hidden;
-    border-radius: 8px;
-    background: inherit;
-    width: 112px;
-    height: 112px;
+.art-card:hover img,
+.albms-card:hover img {
+  filter: blur(3px);
 }
 
-.tr-card-info{
-    user-select: none;
-    display: table-cell;
-    vertical-align: middle;
-    width: 275px;
-    height: 100px;
-    position: relative;
-    top: -105px;
-    left: 130px;
+.name-artist {
+  padding-top: 8px;
+  font-size: 13px;
+  text-align: center;
 }
 
-.tr-artist-album{
-    color: #FFFFFFA3;
-    font-size: 12px;
+.songs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0 20px;
 }
 
-.bottom-zupe{
-    color: #ffeea9;
-    position: relative;
-    top: -110px;
-    left: 380px;
-    font-size: 12px;
+.searched-song-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  transition: 0.1s linear;
+
+  &:hover {
+    background: #3a3549;
+    color: var(--cream);
+  }
 }
 
-.searched-artists-container{
-    border-bottom: solid #3f3a50 1px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 250px;
+.sng-img-container {
+  flex: none;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
 }
 
-.art-container{
-    overflow: hidden;
-    position: relative;
-    left: 20px;
-    display: flex;
-    flex-flow: row;
-    gap: 30px;
-    width: 1336px;
-    height: 200px;
+.songinf-sng {
+  min-width: 0;
 }
 
-.art-card{
-    width: 140px;
-    height: 155px; 
+.name-sng,
+.artist-sng {
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.art-image-container{
-    overflow: hidden;
-    width: 138px;
-    height: 138px;
-    border-radius: 50%;
-    transition: 0.1s linear;
+.artist-sng,
+.albm-art-subtext {
+  font-size: 12px;
+  opacity: 0.7;
 }
 
-.art-image-container:hover{
-    filter: blur(3px);
+.albms-card {
+  flex: none;
+  width: 250px;
+  cursor: pointer;
 }
 
-.name-artist{
-    font-size: 13px;
-    text-align: center;
+.albm-img {
+  overflow: hidden;
+  height: 250px;
+  border-radius: 8px;
+
+  img {
+    display: block;
+  }
 }
 
-.searched-songs-container{
-    border-bottom: solid #3f3a50 1px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 270px;
+.albm-info {
+  padding-top: 8px;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
-.songs-grid{
-    display: grid;
-    grid-auto-flow: row;
-    grid-template-columns: auto auto auto auto;
-    grid-column-gap: 20px;
-    width: 1377px;
-    height: 220px;
+@media (max-width: 1000px) {
+  .tr-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .tr-card {
+    padding: 12px;
+  }
+
+  .tr-inner-card {
+    width: 72px;
+    height: 72px;
+  }
 }
 
-.searched-song-card{
-    border-top: solid #3f3a50 1px;
-    width: 330px;
-    height: 60px;
-    padding-top: 10px;
-    padding-left: 10px;
-    transition: 0.1s linear;
-}
+@media (max-width: 700px) {
+  .art-container,
+  .albms-grid {
+    gap: 16px;
+  }
 
-.searched-song-card:hover{
-    color: #ffeea9;
-}
+  .art-card {
+    zoom: 0.75;
+  }
 
-.sng-img-container{
-    overflow: hidden;
-    border-radius: 4px;
-    width: 40px;
-    height: 40px;
-}
+  .albms-card {
+    zoom: 0.65;
+    font-size: 20px;
+  }
 
-.sng-img-container:hover{
-    filter: blur(1px);
-}
+  .albms-card .albm-info {
+    font-size: 21px;
+  }
 
-.songinf-sng{
-    user-select: none;
-    position: relative;
-    width: 290px;
-    top: -37px;
-    left: 50px;
-}
-
-.name-sng{
-    font-size: 13px;
-}
-
-.artist-sng{
-    opacity: 0.7;
-    font-size: 12px;
-}
-
-.searched-albums-container{
-    overflow: hidden;
-    border-bottom: solid #3f3a50 1px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 390px;
-}
-
-.albms-grid{
-    position: relative;
-    left: 7px;
-    display: flex;
-    flex-direction: row;
-    gap: 30px;
-    width: 1370px;
-    height: 280px;
-}
-
-.albms-card{
-    width: 250px;
-    height: 280px;
-}
-
-.albm-img:hover{
-    filter: blur(5px);
-}
-
-.albm-img{
-    overflow: hidden;
-    border-radius: 8px;
-    width: 250px;
-    height: 250px;
-    transition: 0.1s linear;
-}
-
-
-.albm-art-subtext{
-    opacity: 0.7;
-    font-size: 12px;
-}
-
-.searched-playlists-container{
-    margin-top: -20px !important;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    height: 350px;
+  .albms-card .albm-art-subtext {
+    font-size: 18px;
+  }
 }
 </style>

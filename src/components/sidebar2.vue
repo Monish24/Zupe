@@ -1,9 +1,10 @@
 <template>
     <div class="messaging-container" :style="{transform: `translateX(${open2?'250':'0'}px)`}">
             <div class="sidebar2">
-                <input class="toggleOpencb2" @click="toggleOpen2" v-model="sidebar2cb" type="checkbox">
-                <input type="text" v-model="openclose2" placeholder="Open" class="toggleOpen2">
+                <input class="toggleOpencb2" @click="toggleOpen2" v-model="sidebar2cb" type="checkbox" aria-label="Open or close the side panel">
+                <span class="toggleOpen2">{{ openclose2 || "Open" }}</span>
             </div>
+            <p class="panel-empty">Nothing here yet.</p>
     </div>
 </template>
 
@@ -27,70 +28,63 @@ export default class sidebar2 extends Vue {
     }
 }
 </script>
-<style>
 
-.messaging-container{
-    background: #221f2b;
-    position: fixed;
-    width: 250px;
-    height: 879px;
-    top: 0px;
-    right: 0px;
-    z-index: 3;
-    transition: transform 600ms ease-in-out;
+<style scoped lang="scss">
+.messaging-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: var(--bar-height);
+  z-index: 3;
+  width: 250px;
+  background: var(--panel);
+  transition: transform 600ms ease-in-out;
 }
 
-.sidebar2{
-    background: #1c1924;
-    width: 30px;
-    height: 920px;
-    position: fixed;
-    top: 0px;
-    right: 250px;
+.panel-empty {
+  padding: 30px 18px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
-.toggleOpen2{
-    transition: transform 0.3s;
-    font-weight:lighter;
-    font-family: "spoof";
-    color: #ffeea9;
-    font-size: 20px;
-    -webkit-appearance: none;
-    border: none;
-    background-color: transparent;
-    resize: none;
-    outline: none;
-    pointer-events: none; 
-    -webkit-transform: rotate(-90deg);
-    -moz-transform: rotate(-90deg);
-    -o-transform: rotate(-90deg);
-    -ms-transform: rotate(-90deg);
-    transform: rotate(-90deg);
-    position: fixed;
-    top: 325px;
-    right: 133px;
-    z-index: 1;
+.sidebar2 {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--rail-width));
+  width: var(--rail-width);
+  background: var(--rail);
 }
 
-.toggleOpen2::placeholder{
-    font-family: "spoof";
-    color: #ffeea9;
-    font-size: 20px;
+.toggleOpen2,
+.toggleOpencb2 {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  transform: translateY(-50%);
 }
 
-.toggleOpencb2{   
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    padding: 10px;
-    position: fixed;
-    top: 415px;
-    right: 250px;
-    width: 26px;
-    height: 53.97px;
-    z-index: 2;
-	padding: 0;
-    transition: 00.3s;
+.toggleOpen2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  font-size: 18px;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  pointer-events: none;
 }
 
+.toggleOpencb2 {
+  appearance: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 238, 169, 0.12);
+  }
+}
 </style>
